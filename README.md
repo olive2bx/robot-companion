@@ -28,8 +28,18 @@ Petit robot animé en SVG pour une application companion. Fond transparent, anim
 | Recharger | `recharger` | `svg/robot-recharger.svg` | branché, batterie qui se remplit |
 | Courir | `courir` | `svg/robot-courir.svg` | court sur place, traits de vitesse |
 | Méditer | `mediter` | `svg/robot-mediter.svg` | lévite, halo |
+| Courrier | `courrier` | `svg/robot-courrier.svg` | apporte une enveloppe avec pastille |
+| Téléphoner | `telephoner` | `svg/robot-telephoner.svg` | parle au combiné |
+| Photographier | `photographier` | `svg/robot-photographier.svg` | appareil photo et flash |
+| Réparer | `reparer` | `svg/robot-reparer.svg` | casque de chantier, coups de marteau |
+| Montrer | `montrer` | `svg/robot-montrer.svg` | pointe du doigt vers la droite |
+| Magie | `magie` | `svg/robot-magie.svg` | haut-de-forme, baguette, étoiles |
+| Voler | `voler` | `svg/robot-voler.svg` | jetpack et nuages |
+| Noël | `noel` | `svg/robot-noel.svg` | bonnet, cadeau, neige |
+| Muscler | `muscler` | `svg/robot-muscler.svg` | haltères, bandeau, sueur |
+| Rire | `rire` | `svg/robot-rire.svg` | éclate de rire, larmes de joie |
 
-`svg/robot-complet.svg` réunit les 24 actions, avec transitions.
+`svg/robot-complet.svg` réunit les 34 actions, avec transitions.
 
 Ouvrir `apercu.html` dans un navigateur pour voir le robot changer d'action.
 

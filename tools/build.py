@@ -589,16 +589,240 @@ HELD['valider']='<g class="rbt-sw rbt-pr-ok"><rect class="rbt-hand" transform="r
 BACK={'courir':'<g class="rbt-sw rbt-pr-speed"><g class="rbt-l rbt-l-prop" stroke-width="4.5"><path class="rbt-sp" d="M20 84h24"/><path class="rbt-sp rbt-sp2" d="M14 128h34"/><path class="rbt-sp rbt-sp3" d="M24 168h22"/></g><g fill="#9AA3BF"><g transform="translate(76 212)"><circle class="rbt-du" r="6" opacity=".5"/></g><g transform="translate(84 208)"><circle class="rbt-du rbt-du2" r="5" opacity=".5"/></g></g></g>',
 'mediter':'<g class="rbt-sw rbt-bk-aura rbt-l rbt-l-prop" stroke-width="4">'+''.join(f'<circle class="rbt-au rbt-au{i+1}" style="transform-origin:120px 108px" cx="120" cy="108" r="{108-i*14}"/>' for i in range(3))+'</g>'}
 USE.update({'triste':('sad','frown'),'colere':('angry','frown'),'surpris':('open','wow'),'valider':('wink','smile'),'refuser':('open','frown'),'lire':('open','read'),'jouer':('open','grin'),'recharger':('closed','smile'),'courir':('open','open'),'mediter':('closed','smile')})
+# --- Accessoires et métiers -------------------------------------------------
+STATES.update({'courrier':'Robot qui apporte un message','telephoner':'Robot au téléphone','photographier':'Robot qui prend une photo','reparer':'Robot qui répare','montrer':'Robot qui montre du doigt','magie':'Robot magicien','voler':'Robot qui vole en jetpack','noel':'Robot de Noël','muscler':'Robot qui fait des haltères','rire':'Robot qui rit'})
+LABELS.update({'telephoner':'Téléphoner','photographier':'Photo','reparer':'Réparer','noel':'Noël'})
+S['courrier']=f'''
+@ .rbt-e-open,@ .rbt-m-grin,@ .rbt-pr-mail{{opacity:1}}
+@ .rbt-p-ar{{transform:rotate(18deg) scale(.84)}}
+@ .rbt-p-al{{transform:rotate(-18deg) scale(.84)}}
+@ .rbt-a-head{{animation:rbt-mail-head 2.4s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 2.4s linear infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 2.4s ease-in-out infinite}}
+@ .rbt-a-mail{{animation:rbt-mail 2.4s ease-in-out infinite}}
+@ .rbt-new{{animation:rbt-new 1.2s ease-in-out infinite}}
+@ .rbt-new-ring{{animation:rbt-new-ring 1.2s ease-out infinite}}
+{BLINK}
+{SWAY}
+@keyframes rbt-mail-head{{0%,to{{transform:rotate(-4deg)}}50%{{transform:rotate(4deg)}}}}
+@keyframes rbt-mail{{0%,40%,to{{transform:none}}12%{{transform:translateY(-6px) rotate(-3deg)}}26%{{transform:translateY(-3px) rotate(3deg)}}}}
+@keyframes rbt-new{{0%,60%,to{{transform:none}}30%{{transform:scale(1.2)}}}}
+@keyframes rbt-new-ring{{0%{{transform:scale(1);opacity:.8}}to{{transform:scale(2);opacity:0}}}}
+'''
+S['telephoner']=f'''
+@ .rbt-e-open,@ .rbt-m-voice,@ .rbt-pr-phone{{opacity:1}}
+@ .rbt-p-head{{transform:rotate(11deg)}}
+@ .rbt-p-eyes{{transform:translateY(-4px) scaleY(.9)}}
+@ .rbt-p-ar{{transform:translate(5px,-5px) rotate(-110deg)}}
+@ .rbt-p-al{{transform:rotate(20deg)}}
+@ .rbt-a-torso{{animation:rbt-breathe 2.4s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-call-look 4.8s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 3.2s linear infinite}}
+@ .rbt-a-al{{animation:rbt-call-hand 1.6s ease-in-out infinite}}
+@ .rbt-v{{animation:rbt-voice .5s ease-in-out infinite alternate}}
+@ .rbt-v2{{animation-duration:.34s}}@ .rbt-v3{{animation-duration:.42s;animation-delay:-.2s}}@ .rbt-v4{{animation-duration:.3s;animation-delay:-.1s}}
+@ .rbt-ph{{animation:rbt-signal 1.2s ease-out infinite}}
+@ .rbt-ph2{{animation-delay:.2s}}
+{BREATHE}
+{BLINK}
+@keyframes rbt-call-look{{0%,40%,to{{transform:translateX(-5px)}}50%,90%{{transform:translateX(5px)}}}}
+@keyframes rbt-call-hand{{0%,to{{transform:rotate(-12deg)}}50%{{transform:rotate(24deg)}}}}
+@keyframes rbt-voice{{from{{transform:scaleY(.35)}}to{{transform:scaleY(1.15)}}}}
+@keyframes rbt-signal{{0%,to{{opacity:0}}40%,60%{{opacity:1}}}}
+'''
+S['photographier']='''
+@ .rbt-e-wink,@ .rbt-hd-cam,@ .rbt-pr-flash{opacity:1}
+@ .rbt-p-eyes{transform:translateY(-10px) scaleY(.85)}
+@ .rbt-p-ar{transform:rotate(-150deg)}
+@ .rbt-p-al{transform:rotate(150deg)}
+@ .rbt-a-torso{animation:rbt-aim 3s ease-in-out infinite}
+@ .rbt-lens{animation:rbt-zoom 3s ease-in-out infinite}
+@ .rbt-flash{animation:rbt-flash-pop 3s ease-out infinite}
+@ .rbt-a-ant{animation:rbt-aim-ant 3s ease-in-out infinite}
+@keyframes rbt-aim{0%,to{transform:rotate(-4deg)}35%,62%{transform:rotate(3deg)}66%{transform:rotate(3deg) translateY(2px)}}
+@keyframes rbt-zoom{0%,20%,to{transform:none}32%{transform:scale(1.14)}44%,75%{transform:scale(1.06)}}
+@keyframes rbt-flash-pop{0%,60%,80%,to{transform:scale(0);opacity:0}65%{transform:scale(1.25);opacity:1}72%{transform:scale(1);opacity:.9}}
+@keyframes rbt-aim-ant{0%,to{transform:rotate(5deg)}35%,62%{transform:rotate(-4deg)}68%{transform:rotate(8deg)}}
+'''
+S['reparer']='''
+@ .rbt-e-open,@ .rbt-m-side,@ .rbt-hd-helmet,@ .rbt-pr-fix{opacity:1}
+@ .rbt-p-head{transform:rotate(7deg)}
+@ .rbt-p-eyes{transform:translate(7px,4px) scaleY(.85)}
+@ .rbt-p-ar{transform:rotate(-20deg)}
+@ .rbt-p-al{transform:rotate(8deg)}
+@ .rbt-a-ar{animation:rbt-hammer .9s infinite}
+@ .rbt-a-torso{animation:rbt-hammer-body .9s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-hammer-head .9s ease-in-out infinite}
+@ .rbt-nail{animation:rbt-nail .9s ease-out infinite}
+@ .rbt-spark{animation:rbt-spark .9s ease-out infinite both}
+@keyframes rbt-hammer{0%,to{transform:none;animation-timing-function:ease-out}50%{transform:rotate(-62deg);animation-timing-function:ease-in}}
+@keyframes rbt-hammer-body{0%,to{transform:rotate(2deg)}50%{transform:rotate(-2deg)}}
+@keyframes rbt-hammer-head{0%,to{transform:translateY(2px)}50%{transform:rotate(-3deg)}}
+@keyframes rbt-nail{0%{transform:translateY(3px)}20%,to{transform:none}}
+@keyframes rbt-spark{0%{transform:scale(.5);opacity:1}30%,to{transform:scale(1.25);opacity:0}}
+'''
+S['montrer']=f'''
+@ .rbt-e-open,@ .rbt-m-smile,@ .rbt-pr-point{{opacity:1}}
+@ .rbt-p-torso{{transform:rotate(3deg)}}
+@ .rbt-p-eyes{{transform:translateX(9px)}}
+@ .rbt-p-ar{{transform:rotate(-66deg)}}
+@ .rbt-p-al{{transform:rotate(-8deg)}}
+@ .rbt-a-ar{{animation:rbt-jab 1.2s ease-in-out infinite}}
+@ .rbt-a-head{{animation:rbt-point-head 2.4s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-point-look 4.8s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 2.4s linear infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 2.4s ease-in-out infinite}}
+@ .rbt-ch{{animation:rbt-chevron 1.2s ease-in-out infinite both}}
+@ .rbt-ch2{{animation-delay:.15s}}
+{BLINK}
+{SWAY}
+@keyframes rbt-jab{{0%,60%,to{{transform:none}}30%{{transform:translateX(7px)}}}}
+@keyframes rbt-point-head{{0%,to{{transform:none}}50%{{transform:rotate(4deg)}}}}
+@keyframes rbt-point-look{{0%,55%,85%,to{{transform:none}}60%,80%{{transform:translateX(-9px)}}}}
+@keyframes rbt-chevron{{0%,to{{opacity:.15}}40%{{opacity:1}}}}
+'''
+S['magie']='''
+@ .rbt-e-wink,@ .rbt-m-smile,@ .rbt-hd-tophat,@ .rbt-pr-magic{opacity:1}
+@ .rbt-p-ant{opacity:0}
+@ .rbt-p-ar{transform:translate(3px,-2px) rotate(-96deg)}
+@ .rbt-p-al{transform:rotate(40deg)}
+@ .rbt-a-ar{animation:rbt-wand 2s ease-in-out infinite}
+@ .rbt-a-al{animation:rbt-flourish 2s ease-in-out infinite}
+@ .rbt-a-torso{animation:rbt-abra 2s ease-in-out infinite}
+@ .rbt-hd-tophat g{animation:rbt-hat-tip 2s ease-in-out infinite}
+@ .rbt-tip{animation:rbt-tip 1s ease-in-out infinite}
+@ .rbt-r{animation:rbt-rise 2s linear infinite both}
+@ .rbt-r2{animation-delay:-1s}@ .rbt-r3{animation-delay:-1.5s}
+@keyframes rbt-wand{0%,to{transform:rotate(-12deg)}25%{transform:rotate(20deg)}50%{transform:rotate(-4deg)}75%{transform:rotate(24deg)}}
+@keyframes rbt-flourish{0%,to{transform:none}50%{transform:rotate(16deg)}}
+@keyframes rbt-abra{0%,to{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes rbt-hat-tip{0%,50%,to{transform:none}25%{transform:translateY(-5px) rotate(-5deg)}}
+@keyframes rbt-tip{0%,to{transform:scale(.8)}50%{transform:scale(1.4)}}
+'''+RISE+'\n'
+S['voler']=f'''
+@ .rbt-e-open,@ .rbt-m-grin,@ .rbt-tb-jet,@ .rbt-pr-sky{{opacity:1}}
+@ .rbt-p-torso{{transform:rotate(5deg)}}
+@ .rbt-p-eyes{{transform:translate(3px,-4px)}}
+@ .rbt-p-ar{{transform:translate(5px,-3px) rotate(-116deg)}}
+@ .rbt-p-al{{transform:rotate(10deg)}}
+@ .rbt-p-ant{{transform:rotate(-16deg)}}
+@ .rbt-a-hop{{animation:rbt-fly 2.4s ease-in-out infinite}}
+@ .rbt-shadow{{animation:rbt-fly-shadow 2.4s ease-in-out infinite}}
+@ .rbt-a-torso{{animation:rbt-fly-body 2.4s ease-in-out infinite}}
+@ .rbt-a-al{{animation:rbt-fly-arm 1.2s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 3.6s linear infinite}}
+@ .rbt-a-fl{{animation:rbt-dangle-foot 1.2s ease-in-out infinite}}
+@ .rbt-a-fr{{animation:rbt-dangle-foot 1.2s -.6s ease-in-out infinite}}
+@ .rbt-flame{{animation:rbt-flame .16s linear infinite alternate}}
+@ .rbt-cl{{animation:rbt-cloud 2.4s linear infinite both}}
+@ .rbt-cl2{{animation-delay:-.8s}}@ .rbt-cl3{{animation-delay:-1.6s}}
+{BLINK}
+@keyframes rbt-fly{{0%,to{{transform:translateY(-16px)}}50%{{transform:translateY(-26px)}}}}
+@keyframes rbt-fly-shadow{{0%,to{{transform:scale(.65)}}50%{{transform:scale(.5)}}}}
+@keyframes rbt-fly-body{{0%,to{{transform:rotate(-4deg)}}50%{{transform:rotate(3deg)}}}}
+@keyframes rbt-fly-arm{{0%,to{{transform:none}}50%{{transform:rotate(12deg)}}}}
+@keyframes rbt-dangle-foot{{0%,to{{transform:rotate(-7deg)}}50%{{transform:rotate(9deg)}}}}
+@keyframes rbt-flame{{from{{transform:scale(.85,.75)}}to{{transform:scale(1.05,1.15)}}}}
+@keyframes rbt-cloud{{0%{{transform:translateY(-70px);opacity:0}}25%,75%{{opacity:.8}}to{{transform:translateY(70px);opacity:0}}}}
+'''
+S['noel']=f'''
+@ .rbt-e-happy,@ .rbt-m-smile,@ .rbt-hd-santa,@ .rbt-pr-xmas{{opacity:1}}
+@ .rbt-p-ant{{opacity:0}}
+@ .rbt-p-ar{{transform:rotate(18deg) scale(.84)}}
+@ .rbt-p-al{{transform:rotate(-18deg) scale(.84)}}
+@ .rbt-a-head{{animation:rbt-jingle 2s ease-in-out infinite}}
+@ .rbt-pom{{animation:rbt-pom 2s ease-in-out infinite}}
+@ .rbt-a-gift{{animation:rbt-gift 2s ease-in-out infinite}}
+@ .rbt-sn{{animation:rbt-snow 5s linear infinite both}}
+@keyframes rbt-jingle{{0%,to{{transform:rotate(-5deg)}}50%{{transform:rotate(5deg)}}}}
+@keyframes rbt-pom{{0%,to{{transform:rotate(7deg)}}50%{{transform:rotate(-9deg)}}}}
+@keyframes rbt-gift{{0%,40%,to{{transform:none}}10%,30%{{transform:rotate(-3deg)}}20%{{transform:translateY(-3px) rotate(3deg)}}}}
+@keyframes rbt-snow{{0%{{transform:translate(0,-10px);opacity:0}}10%,88%{{opacity:1}}35%{{transform:translate(8px,66px)}}70%{{transform:translate(-4px,144px)}}to{{transform:translate(5px,212px);opacity:0}}}}
+'''
+S['muscler']='''
+@ .rbt-e-open,@ .rbt-m-zig,@ .rbt-hd-band,@ .rbt-hl-bell,@ .rbt-pr-sweat{opacity:1}
+@ .rbt-p-eyes{transform:translateY(1px) scaleY(.66)}
+@ .rbt-p-ar{transform:rotate(-34deg)}
+@ .rbt-p-al{transform:rotate(34deg)}
+@ .rbt-a-ar{animation:rbt-curl-r 1.6s ease-in-out infinite}
+@ .rbt-a-al{animation:rbt-curl-l 1.6s ease-in-out infinite}
+@ .rbt-bell-r{animation:rbt-curl-l 1.6s ease-in-out infinite}
+@ .rbt-bell-l{animation:rbt-curl-r 1.6s ease-in-out infinite}
+@ .rbt-a-torso{animation:rbt-effort 1.6s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-effort-head .2s linear infinite alternate}
+@ .rbt-sw1{animation:rbt-sweat 1.6s ease-out infinite both}
+@ .rbt-sw2{animation-delay:-.8s}
+@keyframes rbt-curl-r{0%,to{transform:rotate(16deg)}50%{transform:rotate(-46deg)}}
+@keyframes rbt-curl-l{0%,to{transform:rotate(-16deg)}50%{transform:rotate(46deg)}}
+@keyframes rbt-effort{0%,to{transform:scale(1.03,.96)}50%{transform:scale(.98,1.03)}}
+@keyframes rbt-effort-head{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+@keyframes rbt-sweat{0%{transform:scale(.3);opacity:0}25%{opacity:1}to{transform:translateY(20px);opacity:0}}
+'''
+S['rire']='''
+@ .rbt-e-happy,@ .rbt-m-laugh,@ .rbt-pr-tears{opacity:1}
+@ .rbt-p-eyes{transform:translateY(-6px)}
+@ .rbt-p-ar{transform:rotate(80deg) scale(.86)}
+@ .rbt-p-al{transform:rotate(-72deg) scale(.9)}
+@ .rbt-a-hop{animation:rbt-giggle .3s ease-in-out infinite}
+@ .rbt-a-torso{animation:rbt-laugh 2.4s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-laugh-head .3s ease-in-out infinite}
+@ .rbt-a-mouth{animation:rbt-laugh-mouth .3s ease-in-out infinite}
+@ .rbt-a-ant{animation:rbt-laugh-ant .3s ease-in-out infinite}
+@ .rbt-a-fl{animation:rbt-laugh-foot .6s ease-in-out infinite}
+@ .rbt-jl{animation:rbt-joy-l 1.2s ease-out infinite both}
+@ .rbt-jr{animation:rbt-joy-r 1.2s ease-out infinite both}
+@ .rbt-jb{animation-delay:-.6s}
+@keyframes rbt-giggle{0%,to{transform:none}50%{transform:translateY(-3px)}}
+@keyframes rbt-laugh{0%,to{transform:rotate(-7deg)}50%{transform:rotate(6deg)}}
+@keyframes rbt-laugh-head{0%,to{transform:none}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes rbt-laugh-mouth{0%,to{transform:scale(1,.8)}50%{transform:scale(1.05,1.1)}}
+@keyframes rbt-laugh-ant{0%,to{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes rbt-laugh-foot{0%,50%,to{transform:none}25%{transform:rotate(-14deg)}}
+@keyframes rbt-joy-l{0%{transform:scale(.3);opacity:0}20%{opacity:1}45%{transform:translate(-14px,-10px)}to{transform:translate(-24px,24px);opacity:0}}
+@keyframes rbt-joy-r{0%{transform:scale(.3);opacity:0}20%{opacity:1}45%{transform:translate(14px,-10px)}to{transform:translate(24px,24px);opacity:0}}
+'''
+M.update({'laugh':'<g class="rbt-sw rbt-m-laugh"><path class="rbt-light" d="M104 100h32a16 16 0 0 1-32 0z"/><path class="rbt-accent" d="M108.5 109a11.5 8 0 0 1 23 0a16 16 0 0 1-23 0z"/></g>','none':''})
+STAR='<path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/>'
+CLOUD='<path fill="#B4C1E6" d="M-16 8a8 8 0 0 1 2 -15a11 11 0 0 1 20 1a7 7 0 0 1 2 14z"/>'
+FLAKES=((18,30,4,0),(40,96,3,-1.3),(30,160,3.5,-2.6),(62,12,3,-3.7),(200,24,3.5,-.7),(222,80,4,-1.9),(206,140,3,-3.1),(226,180,3.5,-4.3),(176,8,3,-2.2))
+TEAR='M0 -6q6 8 0 11q-6 -3 0 -11z'
+P.update({'courrier':'<g class="rbt-sw rbt-pr-mail"><g class="rbt-a-mail" style="transform-origin:120px 184px"><rect class="rbt-light" x="83" y="157" width="74" height="46" rx="7" stroke="#8794C2" stroke-width="3"/><path class="rbt-l" stroke="#8794C2" stroke-width="3" d="M86 200l25 -22M154 200l-25 -22M85 161l30 23q5 4 10 0l30 -23"/><g style="transform-origin:154px 158px" class="rbt-new-ring"><circle class="rbt-l rbt-l-accent" stroke-width="2.5" cx="154" cy="158" r="9"/></g><circle class="rbt-new rbt-accent" style="transform-origin:154px 158px" cx="154" cy="158" r="9"/></g></g>',
+'telephoner':'<g class="rbt-sw rbt-pr-phone rbt-l rbt-l-prop" stroke-width="4"><path class="rbt-ph" d="M211 76q8 7 9 18"/><path class="rbt-ph rbt-ph2" d="M219 65q12 11 13 28"/></g>',
+'photographier':'<g class="rbt-sw rbt-pr-flash"><g transform="translate(146 88)"><g class="rbt-flash"><path fill="#FFE27A" d="M0 -40L7 -14L28 -28L14 -7L40 0L14 7L28 28L7 14L0 40L-7 14L-28 28L-14 7L-40 0L-14 -7L-28 -28L-7 -14Z"/><circle r="11" fill="#fff"/></g></g></g>',
+'reparer':'<g class="rbt-sw rbt-pr-fix"><path class="rbt-nail rbt-l" stroke="#5B6A97" stroke-width="4" d="M213 183v8M208 182h10"/><rect fill="#A9B5DA" x="194" y="187" width="38" height="28" rx="6"/><path fill="#8794C2" d="M194 205h38v4a6 6 0 0 1-6 6h-26a6 6 0 0 1-6-6z"/><path class="rbt-spark rbt-l" style="transform-origin:213px 182px" stroke="#FFC93D" stroke-width="4" d="M196 176l-7 -5M203 167l-4 -8M223 167l4 -8M230 176l6 -5"/></g>',
+'montrer':'<g class="rbt-sw rbt-pr-point rbt-l rbt-l-accent" stroke-width="5"><path class="rbt-ch" d="M221 144l7 8l-7 8"/><path class="rbt-ch rbt-ch2" d="M230 144l7 8l-7 8"/></g>',
+'magie':rising('magic',STAR),
+'voler':'<g class="rbt-sw rbt-pr-sky">'+''.join(f'<g transform="translate({x} {y}) scale({k})"><g class="rbt-cl rbt-cl{i+1}">{CLOUD}</g></g>' for i,(x,y,k) in enumerate(((24,80,1),(216,120,.9),(30,170,.7))))+'</g>',
+'noel':'<g class="rbt-sw rbt-pr-xmas"><g class="rbt-a-gift" style="transform-origin:120px 204px"><rect fill="#2FBF8A" x="92" y="168" width="56" height="37" rx="5"/><rect fill="#27A677" x="87" y="160" width="66" height="13" rx="4"/><path class="rbt-light" d="M115 160h10v45h-10z"/><path class="rbt-l rbt-l-accent" stroke-width="5" d="M120 159q-18 -2 -15 -10q6 -6 15 10q9 -16 15 -10q3 8 -15 10"/></g>'+''.join(f'<g transform="translate({x} 0)"><circle class="rbt-sn" style="animation-delay:{d}s" transform="translate(0 {y})" r="{q}" fill="#B4C1E6"/></g>' for x,y,q,d in FLAKES)+'</g>',
+'muscler':'<g class="rbt-sw rbt-pr-sweat" fill="#8CCBF2">'+f'<g transform="translate(46 62)"><path class="rbt-sw1" d="{TEAR}"/></g><g transform="translate(196 58)"><path class="rbt-sw1 rbt-sw2" d="{TEAR}"/></g></g>',
+'rire':'<g class="rbt-sw rbt-pr-tears" fill="#8CCBF2">'+''.join(f'<g transform="translate({x} 84)"><path class="{c}{e}" d="{TEAR}"/></g>' for x,c in ((48,'rbt-jl'),(192,'rbt-jr')) for e in ('',' rbt-jb'))+'</g>'})
+def bell(x): return f'<rect fill="#5B6A97" x="{x-20}" y="181" width="40" height="6" rx="3"/><g fill="#8794C2"><rect x="{x-24}" y="167" width="11" height="34" rx="4"/><rect x="{x+13}" y="167" width="11" height="34" rx="4"/></g>'
+HELD.update({'telephoner':'<g class="rbt-sw rbt-pr-phone"><g transform="rotate(116 174 184)"><path class="rbt-l rbt-l-accent" stroke-width="9" d="M166 164q14 20 0 40"/><path class="rbt-l rbt-l-accent" stroke-width="13" d="M164 163l-3 2M164 205l-3 -2"/></g></g>',
+'reparer':'<g class="rbt-sw rbt-pr-fix"><g transform="rotate(10 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="6" d="M168 184h32"/><rect fill="#8794C2" x="196" y="171" width="14" height="25" rx="4"/></g></g>',
+'montrer':'<g class="rbt-sw rbt-pr-point"><rect class="rbt-hand" transform="rotate(66 174 184)" x="176" y="179" width="20" height="10" rx="5"/></g>',
+'magie':'<g class="rbt-sw rbt-pr-magic"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#1E2943" stroke-width="5" d="M174 184h24"/><path class="rbt-l" stroke="#A9B5DA" stroke-width="5" d="M198 184h5"/><g transform="translate(208 184)"><g class="rbt-tip">'+STAR+'</g></g></g></g>',
+'muscler':'<g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-r" style="transform-origin:174px 184px"><g transform="rotate(34 174 184)">'+bell(174)+'</g></g></g>'})
+# Main gauche, tête et dos.
+HELD_L={'muscler':'<g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-l" style="transform-origin:66px 184px"><g transform="rotate(-34 66 184)">'+bell(66)+'</g></g></g>'}
+HEAD={'photographier':'<g class="rbt-sw rbt-hd-cam"><rect fill="#5B6A97" x="108" y="90" width="24" height="12" rx="4"/><rect fill="#46527A" x="90" y="96" width="60" height="37" rx="8"/><rect class="rbt-accent" x="90" y="104" width="60" height="5"/><rect fill="#FFE27A" x="137" y="98.5" width="9" height="4.5" rx="1.5"/><g class="rbt-lens" style="transform-origin:120px 115px"><circle fill="#A9B5DA" cx="120" cy="115" r="14"/><circle class="rbt-screen" cx="120" cy="115" r="10"/><circle fill="#fff" opacity=".7" cx="116" cy="111" r="3"/></g></g>',
+'reparer':'<g class="rbt-sw rbt-hd-helmet"><path class="rbt-accent" d="M76 62a44 30 0 0 1 88 0z"/><path fill="#fff" opacity=".45" d="M112 33.5a44 30 0 0 1 16 0v27h-16z"/><rect fill="#D9483C" x="66" y="58" width="108" height="9" rx="4.5"/></g>',
+'magie':'<g class="rbt-sw rbt-hd-tophat"><g style="transform-origin:120px 58px"><path fill="#33406B" d="M92 8h56l-5 48h-46z"/><path class="rbt-accent" d="M95.8 42h48.4l-1.4 13h-45.6z"/><rect fill="#33406B" x="76" y="53" width="88" height="10" rx="5"/></g></g>',
+'noel':'<g class="rbt-sw rbt-hd-santa"><path class="rbt-accent" d="M76 60Q82 12 126 12Q164 13 175 44L164 60Z"/><g class="rbt-pom" style="transform-origin:160px 34px"><circle fill="#fff" stroke="#A9B5DA" stroke-width="2" cx="173" cy="45" r="10"/></g><rect fill="#fff" stroke="#A9B5DA" stroke-width="2" x="68" y="52" width="104" height="16" rx="8"/></g>',
+'muscler':'<g class="rbt-sw rbt-hd-band"><path class="rbt-accent" d="M80 58Q120 48 160 58L170 69Q120 59 70 69Z"/><path class="rbt-accent" d="M72 62L54 54L57 65L48 73L70 70Z"/></g>'}
+JET='<g transform="translate({x} 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g>'
+TORSO={'voler':'<g class="rbt-sw rbt-tb-jet">'+JET.format(x=76)+JET.format(x=164)+'</g>'}
+USE.update({'courrier':('open','grin'),'telephoner':('open','voice'),'photographier':('wink','none'),'reparer':('open','side'),'montrer':('open','smile'),'magie':('wink','smile'),'voler':('open','grin'),'noel':('happy','smile'),'muscler':('open','zig'),'rire':('happy','laugh')})
 def markup(states):
     e=''.join(EYES[k] for k in EYES if any(k in ((USE[s][0],) if isinstance(USE[s][0],str) else USE[s][0]) for s in states))
     m=''.join(M[k] for k in M if any(USE[s][1]==k for s in states))
     p='\n'.join(P[s] for s in states if s in P)
     b=''.join(BACK[s] for s in states if s in BACK)
+    hl,hd,tb=(''.join(D[s] for s in states if s in D) for D in (HELD_L,HEAD,TORSO))
     h=''.join(HELD[s] for s in states if s in HELD)
     return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
 {b}<g class="rbt-a-hop">
 <g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
-<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">{tb}
 <rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
 <rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
 <path class="rbt-shell" d="M109 134h22a27 27 0 0 1 27 27v4a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-4a27 27 0 0 1 27-27z"/>
@@ -610,9 +834,9 @@ def markup(states):
 <path class="rbt-shell" d="M97 54h46a35 35 0 0 1 35 35v4a35 35 0 0 1-35 35H97a35 35 0 0 1-35-35v-4a35 35 0 0 1 35-35z"/>
 <rect class="rbt-screen" x="74" y="67" width="92" height="54" rx="25"/>
 <g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes">{e}</g></g></g>
-<g class="rbt-a-mouth rbt-o-mouth">{m}</g>
+<g class="rbt-a-mouth rbt-o-mouth">{m}</g>{hd}
 </g></g>
-<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/>{hl}<circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
 <g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/>{h}<circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
 </g></g>
 <g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>
@@ -639,7 +863,7 @@ btn=''.join(f'<button data-s="{s}" aria-pressed="{str(s=="attendre").lower()}">{
 open('apercu.html','w',encoding='utf-8').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu du robot</title><style>
 :root{{color-scheme:light dark;--b:#EDF1FA;--t:#1E2943;--c:#fff}}@media(prefers-color-scheme:dark){{:root{{--b:#141B2E;--t:#EDF1FA;--c:#25304D}}}}
 body{{margin:0;min-height:100vh;box-sizing:border-box;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--b);color:var(--t);font:600 16px system-ui,sans-serif}}
-.rbt{{width:min(78vw,380px);height:auto}}nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,380px)}}
+.rbt{{width:min(78vw,340px);height:auto;position:sticky;top:0;z-index:1;background:var(--b);box-shadow:-40vw 0 var(--b),40vw 0 var(--b);flex:none}}nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,380px)}}
 button{{font:inherit;color:inherit;background:var(--c);border:2px solid transparent;border-radius:14px;padding:12px 4px;font-size:14px;cursor:pointer}}button[aria-pressed=true]{{border-color:#FFB43D}}button:focus-visible{{outline:3px solid #7F8FD0}}
 </style></head><body>{full}<nav>{btn}</nav><script>
 const r=document.querySelector('.rbt'),b=[...document.querySelectorAll('button')];
