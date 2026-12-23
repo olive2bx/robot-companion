@@ -18,6 +18,7 @@ BASE='''
 .rbt-l-limb{stroke:var(--limb)}.rbt-l-glow{stroke:var(--glow)}.rbt-l-prop{stroke:var(--prop)}.rbt-l-accent{stroke:var(--accent)}
 .rbt-pose,.rbt-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
 .rbt-sw{opacity:0}
+.rbt-a-hop,.rbt-shadow{transition:transform .45s}
 .rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}.rbt-o-fr{transform-origin:148px 214px}
 .rbt-o-torso{transform-origin:120px 198px}.rbt-o-head{transform-origin:120px 134px}.rbt-o-ant{transform-origin:120px 56px}
 .rbt-o-al{transform-origin:84px 150px}.rbt-o-ar{transform-origin:156px 150px}.rbt-o-eyes{transform-origin:120px 93px}
@@ -812,12 +813,243 @@ HEAD={'photographier':'<g class="rbt-sw rbt-hd-cam"><rect fill="#5B6A97" x="108"
 JET='<g transform="translate({x} 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g>'
 TORSO={'voler':'<g class="rbt-sw rbt-tb-jet">'+JET.format(x=76)+JET.format(x=164)+'</g>'}
 USE.update({'courrier':('open','grin'),'telephoner':('open','voice'),'photographier':('wink','none'),'reparer':('open','side'),'montrer':('open','smile'),'magie':('wink','smile'),'voler':('open','grin'),'noel':('happy','smile'),'muscler':('open','zig'),'rire':('happy','laugh')})
+# --- Utilitaires et loisirs -------------------------------------------------
+STATES.update({'telecharger':'Robot qui télécharge','alarme':'Robot avec un réveil qui sonne','proteger':'Robot qui protège','presenter':'Robot qui présente un graphique','cuisiner':'Robot qui cuisine','arroser':'Robot qui arrose une plante','guitare':'Robot qui joue de la guitare','parapluie':'Robot sous un parapluie','froid':'Robot qui a froid','anniversaire':'Robot qui fête un anniversaire'})
+LABELS.update({'telecharger':'Télécharger','proteger':'Protéger','presenter':'Présenter'})
+HOLD='''
+@ .rbt-p-ar{transform:rotate(18deg) scale(.84)}
+@ .rbt-p-al{transform:rotate(-18deg) scale(.84)}'''
+S['telecharger']='''
+@ .rbt-e-open,@ .rbt-m-smile,@ .rbt-pr-dl{opacity:1}'''+HOLD+f'''
+@ .rbt-p-head{{transform:translateY(3px)}}
+@ .rbt-p-eyes{{transform:translateY(5px) scaleY(.8)}}
+@ .rbt-a-look{{animation:rbt-dl-look 4s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 4s linear infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 2s ease-in-out infinite}}
+@ .rbt-bulb{{animation:rbt-dl-bulb 1s ease-in-out infinite}}
+@ .rbt-dl-arrow{{animation:rbt-dl-arrow 1s ease-in infinite}}
+@ .rbt-dl-bar{{animation:rbt-dl-bar 4s ease-in-out infinite}}
+{BLINK}
+{SWAY}
+@keyframes rbt-dl-look{{0%,to{{transform:translateX(-5px)}}85%{{transform:translateX(6px)}}}}
+@keyframes rbt-dl-bulb{{0%,to{{opacity:1}}50%{{opacity:.4}}}}
+@keyframes rbt-dl-arrow{{0%{{transform:translateY(-7px);opacity:0}}30%,70%{{opacity:1}}to{{transform:translateY(4px);opacity:0}}}}
+@keyframes rbt-dl-bar{{0%{{transform:scaleX(.06)}}30%{{transform:scaleX(.35)}}45%{{transform:scaleX(.42)}}80%,to{{transform:scaleX(1)}}}}
+'''
+S['alarme']='''
+@ .rbt-e-open,@ .rbt-m-open,@ .rbt-pr-clock{opacity:1}'''+HOLD+'''
+@ .rbt-p-eyes{transform:scale(1.12)}
+@ .rbt-a-torso{animation:rbt-ring-body .12s linear infinite alternate}
+@ .rbt-a-head{animation:rbt-ring-head 1s ease-in-out infinite}
+@ .rbt-a-ant{animation:rbt-ring-ant .24s ease-in-out infinite alternate}
+@ .rbt-a-clock{animation:rbt-ring .12s linear infinite alternate}
+@ .rbt-bulb{animation:rbt-ring-bulb .5s steps(1) infinite}
+@ .rbt-rg{animation:rbt-ring-wave .6s ease-out infinite}
+@ .rbt-rg2{animation-delay:.12s}
+@keyframes rbt-ring-body{from{transform:translateX(-.7px)}to{transform:translateX(.7px)}}
+@keyframes rbt-ring-head{0%,to{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rbt-ring-ant{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes rbt-ring{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes rbt-ring-bulb{0%,to{opacity:1}50%{opacity:.35}}
+@keyframes rbt-ring-wave{0%,to{opacity:0}40%{opacity:1}}
+'''
+S['proteger']='''
+@ .rbt-e-angry,@ .rbt-m-smile,@ .rbt-pr-shield{opacity:1}'''+HOLD+f'''
+@ .rbt-a-head{{animation:rbt-guard-head 3s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-guard-look 3s ease-in-out infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 3s ease-in-out infinite}}
+@ .rbt-a-shield{{animation:rbt-guard 1.5s ease-in-out infinite}}
+@ .rbt-tl{{animation:rbt-threat-l 1.5s ease-in infinite both}}
+@ .rbt-tr{{animation:rbt-threat-r 1.5s -.75s ease-in infinite both}}
+{SWAY}
+@keyframes rbt-guard-head{{0%,to{{transform:rotate(-3deg)}}50%{{transform:rotate(3deg)}}}}
+@keyframes rbt-guard-look{{0%,40%,to{{transform:translateX(-6px)}}50%,90%{{transform:translateX(6px)}}}}
+@keyframes rbt-guard{{0%,20%,50%,70%,to{{transform:none}}8%{{transform:translateX(2px) scale(1.05)}}58%{{transform:translateX(-2px) scale(1.05)}}}}
+@keyframes rbt-threat-l{{0%{{transform:none;opacity:0}}20%{{opacity:1}}60%{{transform:translateX(44px);opacity:1;animation-timing-function:ease-out}}to{{transform:translate(18px,-34px) rotate(-200deg);opacity:0}}}}
+@keyframes rbt-threat-r{{0%{{transform:none;opacity:0}}20%{{opacity:1}}60%{{transform:translateX(-44px);opacity:1;animation-timing-function:ease-out}}to{{transform:translate(-18px,-34px) rotate(200deg);opacity:0}}}}
+'''
+S['presenter']=f'''
+@ .rbt-e-open,@ .rbt-m-voice,@ .rbt-pr-board{{opacity:1}}
+@ .rbt-a-hop,@ .rbt-shadow{{transform:translateX(-44px)}}
+@ .rbt-p-eyes{{transform:translate(5px,-4px) scaleY(.9)}}
+@ .rbt-p-ar{{transform:rotate(-82deg)}}
+@ .rbt-p-al{{transform:rotate(8deg)}}
+@ .rbt-a-torso{{animation:rbt-breathe 2.4s ease-in-out infinite}}
+@ .rbt-a-head{{animation:rbt-pitch-head 4s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-pitch-look 4s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 4s linear infinite}}
+@ .rbt-a-ar{{animation:rbt-pitch-arm 4s ease-in-out infinite}}
+@ .rbt-a-al{{animation:rbt-pitch-left 2s ease-in-out infinite}}
+@ .rbt-v{{animation:rbt-voice .5s ease-in-out infinite alternate}}
+@ .rbt-v2{{animation-duration:.34s}}@ .rbt-v3{{animation-duration:.42s;animation-delay:-.2s}}@ .rbt-v4{{animation-duration:.3s;animation-delay:-.1s}}
+@ .rbt-g{{animation:rbt-grow1 4s ease-out infinite}}
+@ .rbt-g2{{animation-name:rbt-grow2}}@ .rbt-g3{{animation-name:rbt-grow3}}
+{BREATHE}
+{BLINK}
+@keyframes rbt-pitch-head{{0%,to{{transform:rotate(-2deg)}}50%{{transform:rotate(4deg)}}}}
+@keyframes rbt-pitch-look{{0%,60%,to{{transform:translateX(3px)}}68%,92%{{transform:translateX(-10px)}}}}
+@keyframes rbt-pitch-arm{{0%,to{{transform:rotate(7deg)}}30%{{transform:rotate(-2deg)}}60%{{transform:rotate(-10deg)}}}}
+@keyframes rbt-pitch-left{{0%,to{{transform:none}}50%{{transform:rotate(22deg)}}}}
+@keyframes rbt-voice{{from{{transform:scaleY(.35)}}to{{transform:scaleY(1.15)}}}}
+@keyframes rbt-grow1{{0%{{transform:scaleY(.05)}}18%,to{{transform:scaleY(1)}}}}
+@keyframes rbt-grow2{{0%,18%{{transform:scaleY(.05)}}36%,to{{transform:scaleY(1)}}}}
+@keyframes rbt-grow3{{0%,36%{{transform:scaleY(.05)}}56%,to{{transform:scaleY(1)}}}}
+'''
+S['cuisiner']='''
+@ .rbt-e-open,@ .rbt-m-smile,@ .rbt-hd-chef,@ .rbt-pr-pan{opacity:1}
+@ .rbt-a-hop,@ .rbt-shadow{transform:translateX(-22px)}
+@ .rbt-p-ant{opacity:0}
+@ .rbt-p-eyes{transform:translateX(8px)}
+@ .rbt-p-ar{transform:rotate(-44deg) scale(.8)}
+@ .rbt-p-al{transform:rotate(-8deg)}
+@ .rbt-a-ar{animation:rbt-toss-arm 2s ease-in-out infinite}
+@ .rbt-pan{animation:rbt-toss-pan 2s ease-in-out infinite}
+@ .rbt-cake{animation:rbt-toss 2s infinite}
+@ .rbt-a-look{animation:rbt-toss-look 2s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-toss-head 2s ease-in-out infinite}
+@ .rbt-hd-chef g{animation:rbt-toque 2s ease-in-out infinite}
+@keyframes rbt-toss-arm{0%,30%,85%,to{transform:none}14%{transform:rotate(12deg)}22%{transform:rotate(-14deg)}76%{transform:rotate(6deg)}}
+@keyframes rbt-toss-pan{0%,30%,85%,to{transform:none}14%{transform:rotate(-12deg)}22%{transform:rotate(14deg)}76%{transform:rotate(-6deg)}}
+@keyframes rbt-toss{0%,20%{transform:none;animation-timing-function:ease-out}46%{transform:translateY(-92px) rotate(180deg);animation-timing-function:ease-in}74%,to{transform:rotate(360deg)}}
+@keyframes rbt-toss-look{0%,20%,78%,to{transform:translateY(5px)}46%{transform:translateY(-6px)}}
+@keyframes rbt-toss-head{0%,20%,78%,to{transform:rotate(5deg)}46%{transform:rotate(-3deg)}}
+@keyframes rbt-toque{0%,to{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+'''
+S['arroser']=f'''
+@ .rbt-e-happy,@ .rbt-m-smile,@ .rbt-pr-plant{{opacity:1}}
+@ .rbt-a-hop,@ .rbt-shadow{{transform:translateX(-32px)}}
+@ .rbt-p-head{{transform:rotate(7deg)}}
+@ .rbt-p-ar{{transform:rotate(-76deg)}}
+@ .rbt-p-al{{transform:rotate(-8deg)}}
+@ .rbt-a-torso{{animation:rbt-breathe 2.5s ease-in-out infinite}}
+@ .rbt-a-head{{animation:rbt-water-head 5s ease-in-out infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 2.5s ease-in-out infinite}}
+@ .rbt-can{{animation:rbt-pour 5s ease-in-out infinite}}
+@ .rbt-wd{{animation:rbt-water-drop .6s linear infinite both}}
+@ .rbt-wd2{{animation-delay:-.2s}}@ .rbt-wd3{{animation-delay:-.4s}}
+@ .rbt-water{{animation:rbt-water 5s linear infinite}}
+@ .rbt-stem{{animation:rbt-sprout 5s ease-out infinite}}
+@ .rbt-flower{{animation:rbt-bloom 5s ease-out infinite}}
+{BREATHE}
+{SWAY}
+@keyframes rbt-water-head{{0%,to{{transform:none}}50%{{transform:rotate(4deg)}}}}
+@keyframes rbt-pour{{0%,68%,to{{transform:none}}12%,56%{{transform:rotate(24deg)}}}}
+@keyframes rbt-water{{0%,11%,58%,to{{opacity:0}}14%,55%{{opacity:1}}}}
+@keyframes rbt-water-drop{{0%{{transform:none;opacity:0}}20%,80%{{opacity:1}}to{{transform:translateY(30px);opacity:0}}}}
+@keyframes rbt-sprout{{0%,14%{{transform:scale(.25)}}55%,94%{{transform:scale(1)}}to{{transform:scale(.25)}}}}
+@keyframes rbt-bloom{{0%,50%{{transform:scale(0)}}62%{{transform:scale(1.2)}}68%,92%{{transform:scale(1)}}97%,to{{transform:scale(0)}}}}
+'''
+S['guitare']='''
+@ .rbt-e-happy,@ .rbt-m-grin,@ .rbt-ft-guitar,@ .rbt-pr-tune{opacity:1}
+@ .rbt-p-ar{transform:rotate(-74deg) scale(.72)}
+@ .rbt-p-al{transform:rotate(-66deg)}
+@ .rbt-a-hop{animation:rbt-strum-hop .5s ease-in-out infinite}
+@ .rbt-a-torso{animation:rbt-strum-body 1s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-strum-head .5s ease-in-out infinite}
+@ .rbt-a-ant{animation:rbt-strum-ant .5s ease-in-out infinite}
+@ .rbt-a-al{animation:rbt-strum .25s ease-in-out infinite alternate}
+@ .rbt-a-ar{animation:rbt-fret 2s steps(1) infinite}
+@ .rbt-a-fr{animation:rbt-strum-foot .5s ease-in-out infinite}
+@ .rbt-r{animation:rbt-rise 2s linear infinite both}
+@ .rbt-r2{animation-delay:-1s}@ .rbt-r3{animation-delay:-1.5s}
+@keyframes rbt-strum-hop{0%,to{transform:none}50%{transform:translateY(-2px)}}
+@keyframes rbt-strum-body{0%,to{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rbt-strum-head{0%,to{transform:rotate(-3deg)}50%{transform:translateY(3px) rotate(4deg)}}
+@keyframes rbt-strum-ant{0%,to{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes rbt-strum{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+@keyframes rbt-fret{0%,to{transform:none}25%{transform:translate(-5px,3px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
+@keyframes rbt-strum-foot{0%,to{transform:none}50%{transform:rotate(14deg)}}
+'''+RISE+'\n'
+S['parapluie']=f'''
+@ .rbt-e-open,@ .rbt-m-smile,@ .rbt-bk-umbrella{{opacity:1}}
+@ .rbt-p-ant{{opacity:0}}
+@ .rbt-p-eyes{{transform:translateY(-3px)}}
+@ .rbt-p-ar{{transform:rotate(-104deg)}}
+@ .rbt-p-al{{transform:rotate(-8deg)}}
+@ .rbt-a-head{{animation:rbt-rain-head 4s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-rain-look 4s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 4s linear infinite}}
+@ .rbt-a-al{{animation:rbt-rain-arm 4s ease-in-out infinite}}
+@ .rbt-a-fl{{animation:rbt-splash 2s ease-in-out infinite}}
+@ .rbt-umb{{animation:rbt-umb 4s ease-in-out infinite}}
+@ .rbt-ra{{animation:rbt-rain .8s linear infinite both}}
+{BLINK}
+@keyframes rbt-rain-head{{0%,to{{transform:rotate(-3deg)}}50%{{transform:rotate(3deg)}}}}
+@keyframes rbt-rain-look{{0%,40%,to{{transform:translateX(-6px)}}50%,90%{{transform:translateX(6px)}}}}
+@keyframes rbt-rain-arm{{0%,20%,60%,to{{transform:none}}30%,50%{{transform:rotate(50deg)}}}}
+@keyframes rbt-splash{{0%,40%,to{{transform:none}}20%{{transform:rotate(-14deg)}}}}
+@keyframes rbt-umb{{0%,to{{transform:rotate(-1.5deg)}}50%{{transform:rotate(1.5deg)}}}}
+@keyframes rbt-rain{{0%{{transform:translateY(-14px);opacity:0}}20%,75%{{opacity:1}}to{{transform:translateY(46px);opacity:0}}}}
+'''
+S['froid']='''
+@ .rbt-e-open,@ .rbt-m-zig,@ .rbt-ft-scarf,@ .rbt-pr-frost{opacity:1}
+@ .rbt-p-head{transform:translateY(5px)}
+@ .rbt-p-eyes{transform:translateY(-1px) scaleY(.7)}
+@ .rbt-p-ar{transform:rotate(91deg)}
+@ .rbt-p-al{transform:rotate(-78deg)}
+@ .rbt-a-torso{animation:rbt-shiver .1s linear infinite alternate}
+@ .rbt-a-head{animation:rbt-shiver-head .13s linear infinite alternate}
+@ .rbt-a-mouth{animation:rbt-chatter .16s linear infinite alternate}
+@ .rbt-a-ant{animation:rbt-shiver-ant .12s linear infinite alternate}
+@ .rbt-a-fl{animation:rbt-shiver-foot .4s ease-in-out infinite}
+@ .rbt-a-fr{animation:rbt-shiver-foot .4s -.2s ease-in-out infinite}
+@ .rbt-breath{animation:rbt-breath 2.4s ease-out infinite both}
+@ .rbt-sn{animation:rbt-snow 5s linear infinite both}
+@keyframes rbt-shiver{from{transform:translateX(-1.3px)}to{transform:translateX(1.3px)}}
+@keyframes rbt-shiver-head{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes rbt-chatter{from{transform:translateY(-1px) scaleY(.7)}to{transform:translateY(1px) scaleY(1.2)}}
+@keyframes rbt-shiver-ant{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes rbt-shiver-foot{0%,50%,to{transform:none}25%{transform:translateY(-3px)}}
+@keyframes rbt-breath{0%,20%{transform:scale(.3);opacity:0}35%{opacity:.85}to{transform:translate(22px,-12px) scale(1.4);opacity:0}}
+@keyframes rbt-snow{0%{transform:translate(0,-10px);opacity:0}10%,88%{opacity:1}35%{transform:translate(8px,66px)}70%{transform:translate(-4px,144px)}to{transform:translate(5px,212px);opacity:0}}
+'''
+S['anniversaire']='''
+@ .rbt-e-happy,@ .rbt-m-grin,@ .rbt-hd-party,@ .rbt-pr-bday{opacity:1}'''+HOLD+'''
+@ .rbt-p-ant{opacity:0}
+@ .rbt-a-head{animation:rbt-blow-head 4s ease-in-out infinite}
+@ .rbt-m-grin{animation:rbt-blow-grin 4s linear infinite}
+@ .rbt-m-o{animation:rbt-blow-o 4s linear infinite}
+@ .rbt-fire{animation:rbt-candle 4s linear infinite}
+@ .rbt-fire path{animation:rbt-flicker-fire .3s ease-in-out infinite alternate}
+@ .rbt-wisp{animation:rbt-wisp 4s ease-out infinite both}
+@ .rbt-cf{animation:rbt-bday-confetti 4s linear infinite both}
+@keyframes rbt-blow-head{0%,to{transform:rotate(-4deg)}22%{transform:rotate(4deg)}36%{transform:translateY(-3px)}44%,54%{transform:translateY(9px)}70%{transform:rotate(-4deg)}85%{transform:rotate(4deg)}}
+@keyframes rbt-blow-grin{0%,33%,60%,to{opacity:1}36%,57%{opacity:0}}
+@keyframes rbt-blow-o{0%,33%,60%,to{opacity:0}36%,57%{opacity:1}}
+@keyframes rbt-candle{0%,46%,96%,to{opacity:1}50%,93%{opacity:0}}
+@keyframes rbt-flicker-fire{from{transform:scale(.85,.9) rotate(-6deg)}to{transform:scale(1.05,1.15) rotate(6deg)}}
+@keyframes rbt-wisp{0%,49%{transform:none;opacity:0}54%{opacity:.8}80%,to{transform:translateY(-22px) scale(1.4);opacity:0}}
+@keyframes rbt-bday-confetti{0%,54%{transform:translateY(-8px);opacity:0}58%,88%{opacity:1}to{transform:translate(8px,190px) rotate(560deg);opacity:0}}
+'''
+def flakes(): return ''.join(f'<g transform="translate({x} 0)"><circle class="rbt-sn" style="animation-delay:{d}s" transform="translate(0 {y})" r="{q}" fill="#B4C1E6"/></g>' for x,y,q,d in FLAKES)
+def confetti(): return ''.join(f'<g transform="translate({x} {y*.25-14:.0f})"><rect class="rbt-cf rbt-{c}" style="animation-delay:{-3.6-d*.18:.2f}s" transform="translate(0 {y*.7:.0f}) rotate({y*3%180})" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g>' for x,y,c,d in CONF)
+SPIKE='M0 -9L3 -3L9 0L3 3L0 9L-3 3L-9 0L-3 -3Z'
+P.update({'telecharger':'<g class="rbt-sw rbt-pr-dl"><rect class="rbt-screen" x="80" y="158" width="80" height="46" rx="9" stroke="#8794C2" stroke-width="3"/><path class="rbt-dl-arrow rbt-l rbt-l-accent" stroke-width="4.5" d="M120 165v13M113.5 172.5l6.5 6.5l6.5 -6.5"/><rect fill="#46527A" x="90" y="189" width="60" height="7" rx="3.5"/><rect class="rbt-dl-bar rbt-glow" style="transform-origin:90px 192px" x="90" y="189" width="60" height="7" rx="3.5"/></g>',
+'alarme':'<g class="rbt-sw rbt-pr-clock"><g class="rbt-l rbt-l-accent" stroke-width="4"><path class="rbt-rg" d="M66 150q-7 9 -6 20M174 150q7 9 6 20"/><path class="rbt-rg rbt-rg2" d="M52 142q-11 14 -9 32M188 142q11 14 9 32"/></g><g class="rbt-a-clock" style="transform-origin:120px 182px"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M105 202l-5 6M135 202l5 6M120 156v-6"/><circle class="rbt-limb" cx="102" cy="160" r="9"/><circle class="rbt-limb" cx="138" cy="160" r="9"/><circle class="rbt-accent" cx="120" cy="182" r="26"/><circle class="rbt-light" cx="120" cy="182" r="19"/><path class="rbt-l" stroke="#1E2943" stroke-width="4" d="M120 170v12l8 5"/></g></g>',
+'proteger':f'<g class="rbt-sw rbt-pr-shield"><g transform="translate(22 172)"><path class="rbt-tl rbt-accent" d="{SPIKE}"/></g><g transform="translate(218 172)"><path class="rbt-tr rbt-accent" d="{SPIKE}"/></g><g class="rbt-a-shield" style="transform-origin:120px 182px"><path class="rbt-light" stroke="#5B6A97" stroke-width="3" d="M120 146q16 10 38 10q2 40 -38 57q-40 -17 -38 -57q22 0 38 -10z"/><path class="rbt-prop-f" d="M120 154q14 8 30 9q0 29 -30 42q-30 -13 -30 -42q16 -1 30 -9z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M113 176v-4a7 7 0 0 1 14 0v4"/><rect class="rbt-light" x="108" y="175" width="24" height="18" rx="4"/><circle class="rbt-screen" cx="120" cy="184" r="3"/></g></g>',
+'presenter':'<g class="rbt-sw rbt-pr-board"><path class="rbt-l" stroke="#8794C2" stroke-width="5" d="M178 112l-8 102M214 112l8 102"/><rect class="rbt-light" x="160" y="30" width="74" height="84" rx="8" stroke="#8794C2" stroke-width="4"/><rect class="rbt-g rbt-prop-f" style="transform-origin:180px 104px" x="173" y="80" width="13" height="24" rx="3"/><rect class="rbt-g rbt-g2 rbt-shell" style="transform-origin:197px 104px" x="191" y="64" width="13" height="40" rx="3"/><rect class="rbt-g rbt-g3 rbt-accent" style="transform-origin:215px 104px" x="209" y="46" width="13" height="58" rx="3"/></g>',
+'arroser':'<g class="rbt-sw rbt-pr-plant"><g class="rbt-water" fill="#6FB7EA">'+''.join(f'<rect class="rbt-wd rbt-wd{i+1}" x="{198+i*6}" y="{158+i%2*3}" width="3.5" height="8" rx="1.7"/>' for i in range(3))+'</g><g transform="translate(5 0)"><g class="rbt-stem" style="transform-origin:206px 194px"><path class="rbt-l" stroke="#2FBF8A" stroke-width="4.5" d="M206 194v-24"/><path fill="#2FBF8A" d="M206 188q-14 1 -15 -10q13 -1 15 10zM206 183q13 0 14 -10q-13 -1 -14 10z"/></g><g class="rbt-flower" style="transform-origin:206px 166px"><g class="rbt-accent">'+''.join(f'<circle cx="{206+7*math.cos(a*1.2566-1.57):.1f}" cy="{166+7*math.sin(a*1.2566-1.57):.1f}" r="5.5"/>' for a in range(5))+'</g><circle fill="#FFE27A" cx="206" cy="166" r="4.5"/></g><path fill="#C9764A" d="M191 196h30l-4 18a4 4 0 0 1-4 3h-14a4 4 0 0 1-4-3z"/><rect fill="#DD8A5C" x="188" y="191" width="36" height="8" rx="3"/></g></g>',
+'guitare':rising('tune',NOTE),
+'froid':'<g class="rbt-sw rbt-pr-frost">'+flakes()+'<g transform="translate(146 118)"><circle class="rbt-breath" r="8" fill="#C3CDEB" opacity=".7"/></g></g>',
+'anniversaire':'<g class="rbt-sw rbt-pr-bday">'+confetti()+''.join(f'<rect class="rbt-{c}" x="{x-2.5}" y="157" width="5" height="16" rx="2"/><g class="rbt-fire" transform="translate({x} 155)"><path class="rbt-accent" d="M0 -17q11 12 0 18q-11 -6 0 -18z"/><path fill="#FFE27A" d="M0 -8q5 6 0 9q-5 -3 0 -9z"/></g><g transform="translate({x} 150)"><circle class="rbt-wisp" r="3.5" fill="#9AA3BF" opacity="0"/></g>' for x,c in ((103,'prop-f'),(120,'glow'),(137,'prop-f')))+'<rect fill="#A9B5DA" x="76" y="203" width="88" height="6" rx="3"/><rect fill="#B5714B" x="86" y="172" width="68" height="32" rx="6"/><path class="rbt-light" d="M86 178a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v7q-5 7 -9.5 0q-5 8 -10 0q-5 7 -10 0q-5 8 -10 0q-5 7 -10 0q-5 8 -10 0q-4 6 -8.5 0z"/><rect class="rbt-accent" x="86" y="193" width="68" height="4"/></g>'})
+HELD.update({'presenter':'<g class="rbt-sw rbt-pr-board"><path class="rbt-l" transform="rotate(30 174 184)" stroke="#B98352" stroke-width="5" d="M174 184h34"/></g>',
+'cuisiner':'<g class="rbt-sw rbt-pr-pan"><g class="rbt-pan" style="transform-origin:174px 184px"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="7" d="M172 184h28"/><g class="rbt-cake" style="transform-origin:226px 174px"><rect fill="#E9A24D" x="204" y="169" width="44" height="10" rx="5"/><rect fill="#FFE0A0" x="207" y="169" width="38" height="4.5" rx="2"/></g><path class="rbt-limb" d="M196 178h60q0 15 -13 15h-34q-13 0 -13 -15z"/></g></g></g>',
+'arroser':'<g class="rbt-sw rbt-pr-plant"><g class="rbt-can" style="transform-origin:174px 184px"><g transform="rotate(76 174 184)"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M162 198q0 -14 12 -14t14 14"/><path class="rbt-l rbt-l-prop" stroke-width="6" d="M188 212L206 192"/><path class="rbt-l rbt-l-prop" stroke-width="5" d="M201 187l11 10"/><rect class="rbt-prop-f" x="156" y="196" width="36" height="25" rx="6"/><rect class="rbt-light" x="156" y="204" width="36" height="5"/></g></g></g>'})
+HEAD.update({'cuisiner':'<g class="rbt-sw rbt-hd-chef"><g style="transform-origin:120px 60px"><path fill="#fff" stroke="#A9B5DA" stroke-width="2.5" stroke-linejoin="round" d="M88 60V38a16 16 0 0 1 6 -31a28 24 0 0 1 52 0a16 16 0 0 1 6 31v22z"/><path fill="none" stroke="#A9B5DA" stroke-width="2.5" stroke-linecap="round" d="M88 50h64M108 40v-10M132 40v-10"/></g></g>',
+'anniversaire':'<g class="rbt-sw rbt-hd-party"><path class="rbt-prop-f" d="M120 6L146 58Q120 66 94 58Z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="5" d="M112 26l17 5M104 42l33 9"/><circle class="rbt-accent" cx="120" cy="6" r="7.5"/></g>'})
+# Accessoires devant le torse mais derrière les bras.
+FRONT={'guitare':'<g class="rbt-sw rbt-ft-guitar"><g transform="rotate(-24 110 180)"><rect fill="#8A5A3C" x="124" y="175" width="66" height="10" rx="3"/><rect fill="#6E452C" x="186" y="172" width="17" height="16" rx="4"/><circle class="rbt-accent" cx="98" cy="180" r="24"/><circle class="rbt-accent" cx="124" cy="180" r="17"/><circle class="rbt-screen" cx="115" cy="180" r="8"/><rect fill="#8A5A3C" x="84" y="174" width="6" height="12" rx="2"/><path fill="none" stroke="#FFF6E3" stroke-width="1.5" d="M88 177.5h100M88 182.5h100"/></g></g>',
+'froid':'<g class="rbt-sw rbt-ft-scarf"><path fill="#D9483C" d="M94 138l20 2l-3 38q-9 4 -17 0z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M96 166l14 1"/><rect class="rbt-accent" x="80" y="126" width="80" height="19" rx="9.5"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M100 130l-3 11M121 130v11M141 130l3 11"/></g>'}
+RAIN=((14,60,0),(30,120,-.3),(48,170,-.55),(22,180,-.15),(228,120,-.4),(214,170,-.1),(236,70,-.65),(44,80,-.7))
+BACK['parapluie']='<g class="rbt-sw rbt-bk-umbrella"><g class="rbt-l rbt-l-prop" stroke-width="3.5">'+''.join(f'<path class="rbt-ra" style="animation-delay:{d}s" d="M{x} {y}v9"/>' for x,y,d in RAIN)+'</g><g class="rbt-umb" style="transform-origin:185px 126px"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M185 134L163 8"/><g transform="translate(12 4) scale(.93) rotate(-10 160 40)"><path class="rbt-accent" d="M72 46a84 52 0 0 1 168 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0z"/><path fill="#fff" opacity=".28" d="M128 46Q130 10 156 -6Q182 10 184 46q-14 -11 -28 0q-14 -11 -28 0z"/></g></g></g>'
+USE.update({'telecharger':('open','smile'),'alarme':('open','open'),'proteger':('angry','smile'),'presenter':('open','voice'),'cuisiner':('open','smile'),'arroser':('happy','smile'),'guitare':('happy','grin'),'parapluie':('open','smile'),'froid':('open','zig'),'anniversaire':('happy',('grin','o'))})
+def uses(s,i,k): return k==USE[s][i] if isinstance(USE[s][i],str) else k in USE[s][i]
 def markup(states):
-    e=''.join(EYES[k] for k in EYES if any(k in ((USE[s][0],) if isinstance(USE[s][0],str) else USE[s][0]) for s in states))
-    m=''.join(M[k] for k in M if any(USE[s][1]==k for s in states))
+    e=''.join(EYES[k] for k in EYES if any(uses(s,0,k) for s in states))
+    m=''.join(M[k] for k in M if any(uses(s,1,k) for s in states))
     p='\n'.join(P[s] for s in states if s in P)
     b=''.join(BACK[s] for s in states if s in BACK)
-    hl,hd,tb=(''.join(D[s] for s in states if s in D) for D in (HELD_L,HEAD,TORSO))
+    hl,hd,tb,ft=(''.join(D[s] for s in states if s in D) for D in (HELD_L,HEAD,TORSO,FRONT))
     h=''.join(HELD[s] for s in states if s in HELD)
     return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
 {b}<g class="rbt-a-hop">
@@ -836,7 +1068,7 @@ def markup(states):
 <g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes">{e}</g></g></g>
 <g class="rbt-a-mouth rbt-o-mouth">{m}</g>{hd}
 </g></g>
-<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/>{hl}<circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+{ft}<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/>{hl}<circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
 <g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/>{h}<circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
 </g></g>
 <g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>

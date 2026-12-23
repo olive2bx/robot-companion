@@ -38,8 +38,18 @@ Petit robot animé en SVG pour une application companion. Fond transparent, anim
 | Noël | `noel` | `svg/robot-noel.svg` | bonnet, cadeau, neige |
 | Muscler | `muscler` | `svg/robot-muscler.svg` | haltères, bandeau, sueur |
 | Rire | `rire` | `svg/robot-rire.svg` | éclate de rire, larmes de joie |
+| Télécharger | `telecharger` | `svg/robot-telecharger.svg` | écran avec barre de progression |
+| Alarme | `alarme` | `svg/robot-alarme.svg` | réveil qui sonne |
+| Protéger | `proteger` | `svg/robot-proteger.svg` | bouclier qui repousse des attaques |
+| Présenter | `presenter` | `svg/robot-presenter.svg` | graphique au tableau |
+| Cuisiner | `cuisiner` | `svg/robot-cuisiner.svg` | toque, fait sauter une crêpe |
+| Arroser | `arroser` | `svg/robot-arroser.svg` | fait pousser une fleur |
+| Guitare | `guitare` | `svg/robot-guitare.svg` | joue, notes de musique |
+| Parapluie | `parapluie` | `svg/robot-parapluie.svg` | s'abrite de la pluie |
+| Froid | `froid` | `svg/robot-froid.svg` | écharpe, grelotte sous la neige |
+| Anniversaire | `anniversaire` | `svg/robot-anniversaire.svg` | souffle les bougies, confettis |
 
-`svg/robot-complet.svg` réunit les 34 actions, avec transitions.
+`svg/robot-complet.svg` réunit les 44 actions, avec transitions.
 
 Ouvrir `apercu.html` dans un navigateur pour voir le robot changer d'action.
 
