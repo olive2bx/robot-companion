@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="rbt" data-state="noter" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Robot qui donne une note">
+<style>
+.rbt{--shell:var(--rbt-shell,#FFB43D);--shade:var(--rbt-shade,#EE9328);--limb:var(--rbt-limb,#5B6A97);--screen:var(--rbt-screen,#1E2943);--glow:var(--rbt-glow,#7DF3E1);--accent:var(--rbt-accent,#FF6B5E);--prop:var(--rbt-prop,#7F8FD0);overflow:visible}
+.rbt g,.rbt path,.rbt rect,.rbt circle,.rbt ellipse{transform-box:view-box}
+.rbt-shell{fill:var(--shell)}.rbt-shade{fill:var(--shade)}.rbt-limb{fill:var(--limb)}.rbt-screen{fill:var(--screen)}.rbt-glow{fill:var(--glow)}.rbt-accent{fill:var(--accent)}.rbt-prop-f{fill:var(--prop)}.rbt-light{fill:#FFF6E3}
+.rbt-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rbt-l-limb{stroke:var(--limb)}.rbt-l-glow{stroke:var(--glow)}.rbt-l-prop{stroke:var(--prop)}.rbt-l-accent{stroke:var(--accent)}
+.rbt-pose,.rbt-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.rbt-sw{opacity:0}
+.rbt-a-hop,.rbt-shadow{transition:transform .45s}
+.rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}.rbt-o-fr{transform-origin:148px 214px}
+.rbt-o-torso,.rbt-p-torso{transform-origin:120px 198px}.rbt-o-head{transform-origin:120px 134px}.rbt-o-ant{transform-origin:120px 56px}
+.rbt-o-al{transform-origin:84px 150px}.rbt-o-ar{transform-origin:156px 150px}.rbt-o-eyes{transform-origin:120px 93px}
+.rbt-o-fl{transform-origin:92px 214px}.rbt-o-shadow{transform-origin:120px 217px}.rbt-o-bulb{transform-origin:130px 27px}
+.rbt-o-mouth{transform-origin:120px 111px}.rbt-o-gear{transform-origin:38px 62px}.rbt-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.rbt *{animation:none!important;transition:none!important}}
+.rbt[data-state="noter"] .rbt-e-star,.rbt[data-state="noter"] .rbt-m-grin,.rbt[data-state="noter"] .rbt-x-noter{opacity:1}
+.rbt[data-state="noter"] .rbt-p-ar{transform:rotate(6.1deg) scale(0.84)}
+.rbt[data-state="noter"] .rbt-p-al{transform:rotate(-6.1deg) scale(0.84)}
+.rbt[data-state="noter"] .rbt-a-hop{animation:rbt-k-my 0.8s ease-in-out infinite both;--a:0px;--b:-4px}
+.rbt[data-state="noter"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="noter"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="noter"] .rbt-noter-0{animation:rbt-k-pop 3.4s ease-in-out -3.4s infinite both;transform-origin:78px 181px}
+.rbt[data-state="noter"] .rbt-noter-1{animation:rbt-k-pop 3.4s ease-in-out -3.15s infinite both;transform-origin:99px 181px}
+.rbt[data-state="noter"] .rbt-noter-2{animation:rbt-k-pop 3.4s ease-in-out -2.9s infinite both;transform-origin:120px 181px}
+.rbt[data-state="noter"] .rbt-noter-3{animation:rbt-k-pop 3.4s ease-in-out -2.65s infinite both;transform-origin:141px 181px}
+.rbt[data-state="noter"] .rbt-noter-4{animation:rbt-k-pop 3.4s ease-in-out -2.4s infinite both;transform-origin:162px 181px}
+@keyframes rbt-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes rbt-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+@keyframes rbt-k-pop{0%,25%{transform:scale(0)}37%{transform:scale(1.2)}45%,92%{transform:scale(1)}to{transform:scale(0)}}
+@keyframes rbt-breathe{50%{transform:scale(1.015,.98)}}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="rbt-a-hop">
+<g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
+<rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
+<rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
+<path class="rbt-shell" d="M109 134h22a27 27 0 0 1 27 27v4a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-4a27 27 0 0 1 27-27z"/>
+<rect class="rbt-light" x="103" y="152" width="34" height="26" rx="11"/><circle class="rbt-led rbt-accent" cx="120" cy="165" r="5.5"/>
+<g class="rbt-pose rbt-p-head rbt-o-head"><g class="rbt-a-head rbt-o-head">
+<g class="rbt-pose rbt-p-ant rbt-o-ant"><g class="rbt-a-ant rbt-o-ant"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M120 58q-1-16 9-28"/><circle class="rbt-bulb rbt-accent rbt-o-bulb" cx="130" cy="27" r="8"/></g></g>
+<rect class="rbt-limb" x="52" y="80" width="22" height="28" rx="9"/><rect class="rbt-limb" x="166" y="80" width="22" height="28" rx="9"/>
+<rect class="rbt-shade" x="62" y="54" width="116" height="80" rx="35"/>
+<path class="rbt-shell" d="M97 54h46a35 35 0 0 1 35 35v4a35 35 0 0 1-35 35H97a35 35 0 0 1-35-35v-4a35 35 0 0 1 35-35z"/>
+<rect class="rbt-screen" x="74" y="67" width="92" height="54" rx="25"/>
+<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-star rbt-glow"><path transform="translate(99 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/><path transform="translate(141 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/></g></g></g></g>
+<g class="rbt-a-mouth rbt-o-mouth"><path class="rbt-sw rbt-m-grin rbt-accent" d="M109 104h22a11 11 0 0 1-22 0z"/></g>
+</g></g>
+<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>
+<g class="rbt-pose rbt-p-fr"><rect class="rbt-a-fr rbt-o-fr rbt-shade" x="123" y="199" width="28" height="17" rx="8.5"/></g>
+</g>
+<g class="rbt-sw rbt-x-noter"><rect class="rbt-screen" x="62" y="164" width="116" height="34" rx="10" stroke="#8794C2" stroke-width="3"/><g class="rbt-noter-0"><g transform="translate(78 181)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z"/></g></g><g class="rbt-noter-1"><g transform="translate(99 181)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z"/></g></g><g class="rbt-noter-2"><g transform="translate(120 181)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z"/></g></g><g class="rbt-noter-3"><g transform="translate(141 181)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z"/></g></g><g class="rbt-noter-4"><g transform="translate(162 181)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z"/></g></g></g>
+</g>
+</svg>

@@ -2,110 +2,7 @@
 
 Petit robot animé en SVG pour une application companion. Fond transparent, animations CSS en boucle, aucune dépendance.
 
-| Action | `data-state` | Fichier | Description |
-| --- | --- | --- | --- |
-| Attendre | `attendre` | `svg/robot-attendre.svg` | respire, cligne des yeux, tape du pied |
-| Dormir | `dormir` | `svg/robot-dormir.svg` | assis, tête penchée, « Z » |
-| Interpeller | `interpeller` | `svg/robot-interpeller.svg` | sautille, fait signe, bulle « ! » |
-| Travailler | `travailler` | `svg/robot-travailler.svg` | tape sur un portable |
-| Saluer | `saluer` | `svg/robot-saluer.svg` | fait coucou, yeux souriants |
-| Fêter | `feter` | `svg/robot-feter.svg` | saute bras en l'air, confettis |
-| Réfléchir | `reflechir` | `svg/robot-reflechir.svg` | main au menton, bulle « … » |
-| Écouter | `ecouter` | `svg/robot-ecouter.svg` | main à l'oreille, ondes sonores |
-| Parler | `parler` | `svg/robot-parler.svg` | bouche en égaliseur, bulle de texte |
-| Chercher | `chercher` | `svg/robot-chercher.svg` | balaie avec une loupe |
-| Danser | `danser` | `svg/robot-danser.svg` | se balance, notes de musique |
-| Pause café | `pause-cafe` | `svg/robot-pause-cafe.svg` | boit une tasse fumante |
-| Aimer | `aimer` | `svg/robot-aimer.svg` | yeux en cœur |
-| Erreur | `erreur` | `svg/robot-erreur.svg` | yeux en croix, fumée, alerte |
-| Triste | `triste` | `svg/robot-triste.svg` | larme, nuage de pluie |
-| Colère | `colere` | `svg/robot-colere.svg` | tape des pieds, vapeur aux oreilles |
-| Surpris | `surpris` | `svg/robot-surpris.svg` | sursaute, bouche bée |
-| Valider | `valider` | `svg/robot-valider.svg` | pouce levé, clin d'œil, coche |
-| Refuser | `refuser` | `svg/robot-refuser.svg` | bras croisés, fait non de la tête |
-| Lire | `lire` | `svg/robot-lire.svg` | lunettes et livre, tourne les pages |
-| Jouer | `jouer` | `svg/robot-jouer.svg` | manette de jeu |
-| Recharger | `recharger` | `svg/robot-recharger.svg` | branché, batterie qui se remplit |
-| Courir | `courir` | `svg/robot-courir.svg` | court sur place, traits de vitesse |
-| Méditer | `mediter` | `svg/robot-mediter.svg` | lévite, halo |
-| Courrier | `courrier` | `svg/robot-courrier.svg` | apporte une enveloppe avec pastille |
-| Téléphoner | `telephoner` | `svg/robot-telephoner.svg` | parle au combiné |
-| Photographier | `photographier` | `svg/robot-photographier.svg` | appareil photo et flash |
-| Réparer | `reparer` | `svg/robot-reparer.svg` | casque de chantier, coups de marteau |
-| Montrer | `montrer` | `svg/robot-montrer.svg` | pointe du doigt vers la droite |
-| Magie | `magie` | `svg/robot-magie.svg` | haut-de-forme, baguette, étoiles |
-| Voler | `voler` | `svg/robot-voler.svg` | jetpack et nuages |
-| Noël | `noel` | `svg/robot-noel.svg` | bonnet, cadeau, neige |
-| Muscler | `muscler` | `svg/robot-muscler.svg` | haltères, bandeau, sueur |
-| Rire | `rire` | `svg/robot-rire.svg` | éclate de rire, larmes de joie |
-| Télécharger | `telecharger` | `svg/robot-telecharger.svg` | écran avec barre de progression |
-| Alarme | `alarme` | `svg/robot-alarme.svg` | réveil qui sonne |
-| Protéger | `proteger` | `svg/robot-proteger.svg` | bouclier qui repousse des attaques |
-| Présenter | `presenter` | `svg/robot-presenter.svg` | graphique au tableau |
-| Cuisiner | `cuisiner` | `svg/robot-cuisiner.svg` | toque, fait sauter une crêpe |
-| Arroser | `arroser` | `svg/robot-arroser.svg` | fait pousser une fleur |
-| Guitare | `guitare` | `svg/robot-guitare.svg` | joue, notes de musique |
-| Parapluie | `parapluie` | `svg/robot-parapluie.svg` | s'abrite de la pluie |
-| Froid | `froid` | `svg/robot-froid.svg` | écharpe, grelotte sous la neige |
-| Anniversaire | `anniversaire` | `svg/robot-anniversaire.svg` | souffle les bougies, confettis |
-| Timide | `timide` | `svg/robot-timide.svg` | joues roses, regarde ses pieds |
-| Fier | `fier` | `svg/robot-fier.svg` | bombe le torse, médaille d'or |
-| Bâiller | `bailler` | `svg/robot-bailler.svg` | s'étire, grand bâillement |
-| Perplexe | `perplexe` | `svg/robot-perplexe.svg` | hausse les épaules, « ? » |
-| Idée | `idee` | `svg/robot-idee.svg` | ampoule qui s'allume, doigt levé |
-| Peur | `peur` | `svg/robot-peur.svg` | tremble devant un petit fantôme |
-| Ennui | `ennui` | `svg/robot-ennui.svg` | soupire, tête dans la main |
-| Câlin | `calin` | `svg/robot-calin.svg` | ouvre grand les bras |
-| Applaudir | `applaudir` | `svg/robot-applaudir.svg` | bat des mains |
-| Silence | `silence` | `svg/robot-silence.svg` | doigt sur la bouche |
-| Malade | `malade` | `svg/robot-malade.svg` | thermomètre et poche de glace |
-| Étourdi | `etourdi` | `svg/robot-etourdi.svg` | yeux en spirale, étoiles qui tournent |
-| Dépité | `depite` | `svg/robot-depite.svg` | se cache le visage dans la main |
-| Supplier | `supplier` | `svg/robot-supplier.svg` | grands yeux, mains jointes |
-| Cool | `cool` | `svg/robot-cool.svg` | lunettes de soleil, bras croisés |
-| Bisou | `bisou` | `svg/robot-bisou.svg` | souffle un cœur |
-| Pirate | `pirate` | `svg/robot-pirate.svg` | tricorne, cache-œil et sabre |
-| Ninja | `ninja` | `svg/robot-ninja.svg` | cagoule, sabre au dos, shurikens |
-| Super-héros | `super-heros` | `svg/robot-super-heros.svg` | cape au vent, poing levé |
-| Astronaute | `astronaute` | `svg/robot-astronaute.svg` | flotte en apesanteur |
-| Roi | `roi` | `svg/robot-roi.svg` | couronne, sceptre et cape |
-| Halloween | `halloween` | `svg/robot-halloween.svg` | chapeau de sorcière et citrouille |
-| Scientifique | `scientifique` | `svg/robot-scientifique.svg` | fiole qui bouillonne |
-| Pompier | `pompier` | `svg/robot-pompier.svg` | casque, lance à eau, petit feu |
-| Peindre | `peindre` | `svg/robot-peindre.svg` | béret, palette et chevalet |
-| Servir | `servir` | `svg/robot-servir.svg` | plateau et cloche, nœud papillon |
-| Diplôme | `diplome` | `svg/robot-diplome.svg` | toque carrée et confettis |
-| Skate | `skate` | `svg/robot-skate.svg` | roule et tente un ollie |
-| Surf | `surf` | `svg/robot-surf.svg` | en équilibre sur la vague |
-| Basket | `basket` | `svg/robot-basket.svg` | dribble |
-| Football | `football` | `svg/robot-football.svg` | jongle du pied |
-| Jongler | `jongler` | `svg/robot-jongler.svg` | trois balles en l'air |
-| Pêcher | `pecher` | `svg/robot-pecher.svg` | bob, canne à pêche, ça mord |
-| Écrire | `ecrire` | `svg/robot-ecrire.svg` | prend des notes au crayon |
-| Chanter | `chanter` | `svg/robot-chanter.svg` | micro et notes de musique |
-| Batterie | `batterie` | `svg/robot-batterie.svg` | joue de la batterie |
-| Musique | `casque` | `svg/robot-casque.svg` | casque audio, égaliseur |
-| Ballon | `ballon` | `svg/robot-ballon.svg` | emporté par un ballon rouge |
-| Glace | `glace` | `svg/robot-glace.svg` | se régale |
-| Cinéma | `cinema` | `svg/robot-cinema.svg` | lunettes 3D et popcorn |
-| Bulles | `bulles` | `svg/robot-bulles.svg` | bulles de savon |
-| Corde à sauter | `corde` | `svg/robot-corde.svg` | bondit en rythme |
-| Camping | `camping` | `svg/robot-camping.svg` | guimauve au feu de camp |
-| Selfie | `selfie` | `svg/robot-selfie.svg` | sourire et flash |
-| Synchroniser | `synchroniser` | `svg/robot-synchroniser.svg` | nuage et flèches qui tournent |
-| Envoyer | `envoyer` | `svg/robot-envoyer.svg` | lance un avion en papier |
-| Verrouiller | `verrouiller` | `svg/robot-verrouiller.svg` | cadenas qui se ferme |
-| Patienter | `patienter` | `svg/robot-patienter.svg` | sablier qui se retourne |
-| Nettoyer | `nettoyer` | `svg/robot-nettoyer.svg` | passe le balai |
-| Supprimer | `supprimer` | `svg/robot-supprimer.svg` | jette une feuille à la corbeille |
-| Sauvegarder | `sauvegarder` | `svg/robot-sauvegarder.svg` | disquette et coche |
-| Déployer | `deployer` | `svg/robot-deployer.svg` | fait décoller une fusée |
-| Déboguer | `deboguer` | `svg/robot-deboguer.svg` | filet contre insecte |
-| Wi-Fi | `wifi` | `svg/robot-wifi.svg` | l'antenne capte le réseau |
-| Viser | `viser` | `svg/robot-viser.svg` | fléchette au centre de la cible |
-| Calendrier | `calendrier` | `svg/robot-calendrier.svg` | tourne les pages, jour coché |
-
-`svg/robot-complet.svg` réunit les 100 actions, avec transitions.
+Chaque action a son fichier `svg/robot-<data-state>.svg`. `svg/robot-complet.svg` les réunit toutes, avec transitions.
 
 Démo en ligne : <https://olive2bx.github.io/robot-companion/> (ou ouvrir `index.html` dans un navigateur).
 
@@ -117,7 +14,7 @@ Un fichier par action :
 <img src="svg/robot-dormir.svg" alt="">
 ```
 
-Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state` (valeurs dans le tableau) :
+Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state` (valeurs dans la liste des actions) :
 
 ```js
 document.querySelector('.rbt').dataset.state = 'travailler';
@@ -144,7 +41,7 @@ Les animations sont coupées si `prefers-reduced-motion` est actif.
 
 ## Modifier le robot
 
-Les SVG et l'aperçu sont générés : modifier `tools/build.py`, puis lancer (Python 3, sans paquet) :
+Les SVG, la démo et la liste ci-dessous sont générés : modifier `tools/build.py` (robot et actions) ou `tools/page.html` (page de démo), puis lancer (Python 3, sans paquet) :
 
 ```sh
 python3 tools/build.py
@@ -152,10 +49,246 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient les 100 actions (environ 230 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 375 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
 ```
 
 Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
+
+## Liste des actions
+
+<!-- actions -->
+
+### Quotidien
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Attendre | `attendre` | respire, cligne des yeux, tape du pied |
+| Dormir | `dormir` | assis, tête penchée, « Z » |
+| Travailler | `travailler` | tape sur un portable |
+| Lire | `lire` | lunettes et livre, tourne les pages |
+| Écrire | `ecrire` | prend des notes au crayon |
+| Pause café | `pause-cafe` | boit une tasse fumante |
+| Téléphoner | `telephoner` | parle au combiné |
+| Bâiller | `bailler` | s'étire, grand bâillement |
+| Patienter | `patienter` | sablier qui se retourne |
+| Nettoyer | `nettoyer` | passe le balai |
+| Bain | `bain` | mousse, canard et bonnet |
+| Brosse à dents | `brosser-dents` | mousse et sourire éclatant |
+
+### Émotions
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Aimer | `aimer` | yeux en cœur |
+| Triste | `triste` | larme, nuage de pluie |
+| Colère | `colere` | tape des pieds, vapeur aux oreilles |
+| Surpris | `surpris` | sursaute, bouche bée |
+| Rire | `rire` | éclate de rire, larmes de joie |
+| Timide | `timide` | joues roses, regarde ses pieds |
+| Fier | `fier` | bombe le torse, médaille d'or |
+| Perplexe | `perplexe` | hausse les épaules, « ? » |
+| Peur | `peur` | tremble devant un petit fantôme |
+| Ennui | `ennui` | soupire, tête dans la main |
+| Malade | `malade` | thermomètre et poche de glace |
+| Étourdi | `etourdi` | yeux en spirale, étoiles qui tournent |
+| Dépité | `depite` | se cache le visage dans la main |
+| Cool | `cool` | lunettes de soleil, bras croisés |
+| Câlin | `calin` | ouvre grand les bras |
+| Bisou | `bisou` | souffle un cœur |
+
+### Gestes et réactions
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Interpeller | `interpeller` | sautille, fait signe, bulle « ! » |
+| Saluer | `saluer` | fait coucou, yeux souriants |
+| Montrer | `montrer` | pointe du doigt vers la droite |
+| Valider | `valider` | pouce levé, clin d'œil, coche |
+| Refuser | `refuser` | bras croisés, fait non de la tête |
+| Réfléchir | `reflechir` | main au menton, bulle « … » |
+| Idée | `idee` | ampoule qui s'allume, doigt levé |
+| Écouter | `ecouter` | main à l'oreille, ondes sonores |
+| Parler | `parler` | bouche en égaliseur, bulle de texte |
+| Applaudir | `applaudir` | bat des mains |
+| Silence | `silence` | doigt sur la bouche |
+| Supplier | `supplier` | grands yeux, mains jointes |
+| Révérence | `reverence` | s'incline poliment |
+| Garde-à-vous | `garde-a-vous` | salut réglementaire |
+| Dab | `dab` | bras tendus, tête baissée |
+| Tope là | `tope-la` | high five |
+| Victoire | `victoire` | double V de la victoire |
+
+### États d'application
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Erreur | `erreur` | yeux en croix, fumée, alerte |
+| Chercher | `chercher` | balaie avec une loupe |
+| Recharger | `recharger` | branché, batterie qui se remplit |
+| Courrier | `courrier` | apporte une enveloppe avec pastille |
+| Notifier | `notifier` | cloche qui sonne |
+| Alarme | `alarme` | réveil qui sonne |
+| Télécharger | `telecharger` | écran avec barre de progression |
+| Synchroniser | `synchroniser` | nuage et flèches qui tournent |
+| Envoyer | `envoyer` | lance un avion en papier |
+| Sauvegarder | `sauvegarder` | disquette et coche |
+| Supprimer | `supprimer` | jette une feuille à la corbeille |
+| Verrouiller | `verrouiller` | cadenas qui se ferme |
+| Protéger | `proteger` | bouclier qui repousse des attaques |
+| Wi-Fi | `wifi` | l'antenne capte le réseau |
+| Hors ligne | `hors-ligne` | nuage barré, antenne éteinte |
+| Calendrier | `calendrier` | tourne les pages, jour coché |
+| Noter | `noter` | cinq étoiles |
+| Acheter | `acheter` | deux sacs bien remplis |
+| Payer | `payer` | carte sans contact et coche |
+| Localiser | `localiser` | repère sur une carte |
+| Traduire | `traduire` | bulles en deux langues |
+| Filtrer | `filtrer` | entonnoir qui trie des données |
+| Scanner | `scanner` | faisceau de haut en bas |
+
+### Développement et données
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Compiler | `compiler` | terminal qui défile |
+| Déboguer | `deboguer` | filet contre insecte |
+| Déployer | `deployer` | fait décoller une fusée |
+| Base de données | `base-donnees` | disques empilés, voyants |
+| Héberger | `heberger` | baie de serveurs qui clignote |
+| Connecter | `connecter` | prise mâle et femelle |
+| Statistiques | `statistiques` | courbe et camembert animés |
+| Présenter | `presenter` | graphique au tableau |
+| Réparer | `reparer` | casque de chantier, coups de marteau |
+
+### Métiers
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Cuisiner | `cuisiner` | toque, fait sauter une crêpe |
+| Servir | `servir` | plateau et cloche, nœud papillon |
+| Pompier | `pompier` | casque, lance à eau, petit feu |
+| Médecin | `medecin` | stéthoscope, miroir et mallette |
+| Scientifique | `scientifique` | fiole qui bouillonne |
+| Détective | `detective` | suit des traces à la loupe |
+| Mineur | `mineur` | pioche, casque et cristaux |
+| Astronaute | `astronaute` | flotte en apesanteur |
+| Photographier | `photographier` | appareil photo et flash |
+
+### Personnages et costumes
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Super-héros | `super-heros` | cape au vent, poing levé |
+| Magie | `magie` | haut-de-forme, baguette, étoiles |
+| Pirate | `pirate` | tricorne, cache-œil et sabre |
+| Ninja | `ninja` | cagoule, sabre au dos, shurikens |
+| Roi | `roi` | couronne, sceptre et cape |
+| Chevalier | `chevalier` | armure, épée et écu |
+| Viking | `viking` | casque à cornes, barbe et hache |
+| Cowboy | `cowboy` | chapeau, foulard et lasso |
+| Clown | `clown` | perruque, nez rouge et fleur |
+| Vampire | `vampire` | cape, crocs et chauves-souris |
+| Chat | `chat` | oreilles, moustaches et pelote |
+| Fantôme | `fantome` | drap blanc, « bouh » |
+
+### Sports
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Courir | `courir` | court sur place, traits de vitesse |
+| Muscler | `muscler` | haltères, bandeau, sueur |
+| Skate | `skate` | roule et tente un ollie |
+| Surf | `surf` | en équilibre sur la vague |
+| Basket | `basket` | dribble |
+| Football | `football` | jongle du pied |
+| Tennis | `tennis` | coup droit |
+| Boxe | `boxe` | enchaîne les coups dans un sac |
+| Ski | `ski` | descend une piste enneigée |
+| Golf | `golf` | swing vers le drapeau |
+| Hockey | `hockey` | crosse et rondelle sur la glace |
+| Nager | `nager` | bouée canard et vagues |
+| Yoga | `yoga` | posture de l'arbre |
+| Hula-hoop | `hula-hoop` | cerceau autour de la taille |
+| Corde à sauter | `corde` | bondit en rythme |
+| Viser | `viser` | fléchette au centre de la cible |
+
+### Musique et arts
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Danser | `danser` | se balance, notes de musique |
+| Guitare | `guitare` | joue, notes de musique |
+| Chanter | `chanter` | micro et notes de musique |
+| Batterie | `batterie` | joue de la batterie |
+| Piano | `piano` | joue du clavier |
+| Trompette | `trompette` | fanfare et notes |
+| Maracas | `maracas` | secoue en rythme |
+| Musique | `casque` | casque audio, égaliseur |
+| DJ | `dj` | platines et projecteurs |
+| Peindre | `peindre` | béret, palette et chevalet |
+
+### Loisirs
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Jouer | `jouer` | manette de jeu |
+| Méditer | `mediter` | lévite, halo |
+| Jongler | `jongler` | trois balles en l'air |
+| Pêcher | `pecher` | bob, canne à pêche, ça mord |
+| Camping | `camping` | guimauve au feu de camp |
+| Selfie | `selfie` | sourire et flash |
+| Cinéma | `cinema` | lunettes 3D et popcorn |
+| Bulles | `bulles` | bulles de savon |
+
+### Gourmandises
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Glace | `glace` | se régale |
+| Pizza | `pizza` | croque une part |
+| Jus de fruits | `jus` | verre, paille et tranche d'orange |
+| Barbecue | `barbecue` | grillades, tablier et fumée |
+
+### Nature et météo
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Arroser | `arroser` | fait pousser une fleur |
+| Papillon | `papillon` | suit un papillon du regard |
+| Parapluie | `parapluie` | s'abrite de la pluie |
+| Froid | `froid` | écharpe, grelotte sous la neige |
+| Canicule | `canicule` | soleil, éventail et sueur |
+| Vent | `vent` | feuilles emportées, antenne pliée |
+| Orage | `orage` | éclair et gros nuage |
+| Arc-en-ciel | `arc-en-ciel` | l'arc se dessine derrière lui |
+| Bonhomme de neige | `bonhomme-neige` | termine son bonhomme |
+
+### Voyages
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Voler | `voler` | jetpack et nuages |
+| Voyager | `voyager` | valise à roulettes, avion qui passe |
+| Conduire | `conduire` | petite voiture à toute allure |
+| Bateau | `bateau` | capitaine sur les vagues |
+| Hélice | `helice` | casquette-hélice qui le soulève |
+| Ballon | `ballon` | emporté par un ballon rouge |
+| Parachute | `parachute` | descend doucement |
+
+### Fêtes
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Fêter | `feter` | saute bras en l'air, confettis |
+| Anniversaire | `anniversaire` | souffle les bougies, confettis |
+| Noël | `noel` | bonnet, cadeau, neige |
+| Halloween | `halloween` | chapeau de sorcière et citrouille |
+| Diplôme | `diplome` | toque carrée et confettis |
+| Trophée | `trophee` | brandit sa coupe |
+| Trinquer | `trinquer` | lève son verre pétillant |
+| Feu d'artifice | `feu-artifice` | bouquets colorés |
+
+<!-- /actions -->

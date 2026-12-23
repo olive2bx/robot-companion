@@ -9,13 +9,13 @@
 .rbt-sw{opacity:0}
 .rbt-a-hop,.rbt-shadow{transition:transform .45s}
 .rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}.rbt-o-fr{transform-origin:148px 214px}
-.rbt-o-torso{transform-origin:120px 198px}.rbt-o-head{transform-origin:120px 134px}.rbt-o-ant{transform-origin:120px 56px}
+.rbt-o-torso,.rbt-p-torso{transform-origin:120px 198px}.rbt-o-head{transform-origin:120px 134px}.rbt-o-ant{transform-origin:120px 56px}
 .rbt-o-al{transform-origin:84px 150px}.rbt-o-ar{transform-origin:156px 150px}.rbt-o-eyes{transform-origin:120px 93px}
 .rbt-o-fl{transform-origin:92px 214px}.rbt-o-shadow{transform-origin:120px 217px}.rbt-o-bulb{transform-origin:130px 27px}
 .rbt-o-mouth{transform-origin:120px 111px}.rbt-o-gear{transform-origin:38px 62px}.rbt-o-bubble{transform-origin:192px 70px}
 @media (prefers-reduced-motion:reduce){.rbt *{animation:none!important;transition:none!important}}
 .rbt[data-state="montrer"] .rbt-e-open,.rbt[data-state="montrer"] .rbt-m-smile,.rbt[data-state="montrer"] .rbt-pr-point{opacity:1}
-.rbt[data-state="montrer"] .rbt-p-torso{transform:rotate(3deg)}
+.rbt[data-state="montrer"] .rbt-p-torso{transform:translateX(-7px)}
 .rbt[data-state="montrer"] .rbt-p-eyes{transform:translateX(9px)}
 .rbt[data-state="montrer"] .rbt-p-ar{transform:rotate(-66deg)}
 .rbt[data-state="montrer"] .rbt-p-al{transform:rotate(-8deg)}
