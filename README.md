@@ -2,13 +2,24 @@
 
 Petit robot animé en SVG pour une application companion. Fond transparent, animations CSS en boucle, aucune dépendance.
 
-| Action | Fichier |
-| --- | --- |
-| Attendre | `svg/robot-attendre.svg` |
-| Dormir | `svg/robot-dormir.svg` |
-| Interpeller | `svg/robot-interpeller.svg` |
-| Travailler | `svg/robot-travailler.svg` |
-| Les quatre, avec transitions | `svg/robot-complet.svg` |
+| Action | `data-state` | Fichier | Description |
+| --- | --- | --- | --- |
+| Attendre | `attendre` | `svg/robot-attendre.svg` | respire, cligne des yeux, tape du pied |
+| Dormir | `dormir` | `svg/robot-dormir.svg` | assis, tête penchée, « Z » |
+| Interpeller | `interpeller` | `svg/robot-interpeller.svg` | sautille, fait signe, bulle « ! » |
+| Travailler | `travailler` | `svg/robot-travailler.svg` | tape sur un portable |
+| Saluer | `saluer` | `svg/robot-saluer.svg` | fait coucou, yeux souriants |
+| Fêter | `feter` | `svg/robot-feter.svg` | saute bras en l'air, confettis |
+| Réfléchir | `reflechir` | `svg/robot-reflechir.svg` | main au menton, bulle « … » |
+| Écouter | `ecouter` | `svg/robot-ecouter.svg` | main à l'oreille, ondes sonores |
+| Parler | `parler` | `svg/robot-parler.svg` | bouche en égaliseur, bulle de texte |
+| Chercher | `chercher` | `svg/robot-chercher.svg` | balaie avec une loupe |
+| Danser | `danser` | `svg/robot-danser.svg` | se balance, notes de musique |
+| Pause café | `pause-cafe` | `svg/robot-pause-cafe.svg` | boit une tasse fumante |
+| Aimer | `aimer` | `svg/robot-aimer.svg` | yeux en cœur |
+| Erreur | `erreur` | `svg/robot-erreur.svg` | yeux en croix, fumée, alerte |
+
+`svg/robot-complet.svg` réunit les 14 actions, avec transitions.
 
 Ouvrir `apercu.html` dans un navigateur pour voir le robot changer d'action.
 
@@ -20,7 +31,7 @@ Un fichier par action :
 <img src="svg/robot-dormir.svg" alt="">
 ```
 
-Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state` (`attendre`, `dormir`, `interpeller`, `travailler`) :
+Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state` (valeurs dans le tableau) :
 
 ```js
 document.querySelector('.rbt').dataset.state = 'travailler';
