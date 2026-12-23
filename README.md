@@ -107,7 +107,7 @@ Petit robot animé en SVG pour une application companion. Fond transparent, anim
 
 `svg/robot-complet.svg` réunit les 100 actions, avec transitions.
 
-Ouvrir `apercu.html` dans un navigateur pour voir le robot changer d'action.
+Démo en ligne : <https://olive2bx.github.io/robot-companion/> (ou ouvrir `index.html` dans un navigateur).
 
 ## Utilisation
 

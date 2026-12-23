@@ -1,4 +1,4 @@
-"""Génère svg/*.svg et apercu.html. Usage : python3 tools/build.py
+"""Génère svg/*.svg et index.html. Usage : python3 tools/build.py
 Fichier allégé : python3 tools/build.py --seulement attendre,dormir,alarme  ->  svg/robot-leger.svg"""
 import math, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -1302,7 +1302,7 @@ if '--seulement' in sys.argv:
 for s,t in STATES.items(): open(f'svg/robot-{s}.svg','w',encoding='utf-8').write(svg([s],t))
 full=svg(list(STATES),'Robot companion'); open('svg/robot-complet.svg','w',encoding='utf-8').write(full)
 btn=''.join(f'<button data-s="{s}" aria-pressed="{str(s=="attendre").lower()}">{LABELS.get(s,s.capitalize())}</button>' for s in STATES)
-open('apercu.html','w',encoding='utf-8').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu du robot</title><style>
+open('index.html','w',encoding='utf-8').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot companion : 100 animations SVG</title><style>
 :root{{color-scheme:light dark;--b:#EDF1FA;--t:#1E2943;--c:#fff}}@media(prefers-color-scheme:dark){{:root{{--b:#141B2E;--t:#EDF1FA;--c:#25304D}}}}
 body{{margin:0;min-height:100vh;box-sizing:border-box;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;background:var(--b);color:var(--t);font:600 16px system-ui,sans-serif}}
 .rbt{{width:min(78vw,340px);height:auto;position:sticky;top:0;z-index:1;background:var(--b);box-shadow:-40vw 0 var(--b),40vw 0 var(--b);flex:none}}nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,380px)}}
