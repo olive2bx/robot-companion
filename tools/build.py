@@ -354,14 +354,250 @@ P.update({'saluer':'<g class="rbt-sw rbt-pr-hello"><path class="rbt-hi rbt-l rbt
 HELD={'chercher':'<g class="rbt-sw rbt-pr-lens"><g transform="rotate(136 174 184)"><path class="rbt-l" stroke="#8794C2" stroke-width="8" d="M174 184L164 173"/><circle class="rbt-screen" cx="147" cy="155" r="23" stroke="#A9B5DA" stroke-width="6"/><rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/><path class="rbt-l" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M132 148q3 -8 10 -10"/></g></g>',
 'pause-cafe':'<g class="rbt-sw rbt-pr-mug"><g class="rbt-mug" style="transform-origin:174px 184px"><g transform="rotate(-68 174 184)"><path class="rbt-steam rbt-l rbt-l-prop" stroke-width="3.5" d="M157 158q-5 -6 0 -12t0 -12M169 158q-5 -6 0 -12t0 -12"/><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M176 171q10 0 8 9q-2 7 -9 7"/><path class="rbt-prop-f" d="M149 164h28v22a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z"/><path class="rbt-light" d="M149 173h28v7h-28z"/></g></g></g>'}
 USE.update({'saluer':('happy','smile'),'feter':('happy','grin'),'reflechir':('open','side'),'ecouter':('open','smile'),'parler':('open','voice'),'chercher':('open','side'),'danser':('happy','smile'),'pause-cafe':(('open','happy'),'smile'),'aimer':('heart','smile'),'erreur':('x','zig')})
+# --- Émotions et activités --------------------------------------------------
+STATES.update({'triste':'Robot triste','colere':'Robot en colère','surpris':'Robot surpris','valider':'Robot qui valide','refuser':'Robot qui refuse','lire':'Robot qui lit','jouer':'Robot qui joue','recharger':'Robot qui se recharge','courir':'Robot qui court','mediter':'Robot qui médite'})
+LABELS.update({'colere':'Colère','mediter':'Méditer'})
+S['triste']=f'''
+@ .rbt-e-sad,@ .rbt-m-frown,@ .rbt-pr-rain{{opacity:1}}
+@ .rbt-p-head{{transform:translateY(5px) rotate(-7deg)}}
+@ .rbt-p-ant{{transform:rotate(-48deg)}}
+@ .rbt-p-ar{{transform:rotate(20deg)}}
+@ .rbt-p-al{{transform:rotate(-20deg)}}
+@ .rbt-bulb{{opacity:.55}}
+@ .rbt-a-torso{{animation:rbt-sigh 4s ease-in-out infinite}}
+@ .rbt-a-head{{animation:rbt-sad-head 4s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 4s linear infinite}}
+@ .rbt-tear{{animation:rbt-tear 2s ease-in infinite both}}
+@ .rbt-drop{{animation:rbt-drop 1.2s linear infinite both}}
+@ .rbt-drop2{{animation-delay:-.4s}}@ .rbt-drop3{{animation-delay:-.8s}}
+{BLINK}
+@keyframes rbt-sigh{{0%,50%,to{{transform:none}}20%{{transform:scale(1.02,1.03)}}38%{{transform:scale(1.02,.95)}}}}
+@keyframes rbt-sad-head{{0%,to{{transform:none}}50%{{transform:translateY(2px) rotate(-3deg)}}}}
+@keyframes rbt-tear{{0%{{transform:scale(.2);opacity:0}}25%{{transform:none;opacity:1}}85%{{opacity:1}}to{{transform:translateY(30px);opacity:0}}}}
+@keyframes rbt-drop{{0%{{transform:none;opacity:0}}20%,70%{{opacity:1}}to{{transform:translateY(26px);opacity:0}}}}
+'''
+S['colere']='''
+@ .rbt-e-angry,@ .rbt-m-frown,@ .rbt-pr-steam{opacity:1}
+@ .rbt-p-head{transform:translateY(3px)}
+@ .rbt-p-ar{transform:rotate(-24deg)}
+@ .rbt-p-al{transform:rotate(24deg)}
+@ .rbt-a-torso{animation:rbt-fume 1.2s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-shake .16s linear infinite alternate}
+@ .rbt-a-ar{animation:rbt-fist-r .3s ease-in-out infinite alternate}
+@ .rbt-a-al{animation:rbt-fist-l .3s ease-in-out infinite alternate}
+@ .rbt-a-fl{animation:rbt-stomp .6s ease-in infinite}
+@ .rbt-a-fr{animation:rbt-stomp .6s -.3s ease-in infinite}
+@ .rbt-bulb{animation:rbt-rage .6s ease-in-out infinite}
+@ .rbt-pl{animation:rbt-puff-l 1.2s ease-out infinite both}
+@ .rbt-pr{animation:rbt-puff-r 1.2s ease-out infinite both}
+@ .rbt-pb{animation-delay:-.6s}
+@keyframes rbt-fume{0%,to{transform:none}50%{transform:scale(1.04,1.03)}}
+@keyframes rbt-shake{from{transform:translateX(-1.5px) rotate(-1deg)}to{transform:translateX(1.5px) rotate(1deg)}}
+@keyframes rbt-fist-r{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+@keyframes rbt-fist-l{from{transform:rotate(5deg)}to{transform:rotate(-9deg)}}
+@keyframes rbt-stomp{0%,55%,to{transform:none}30%{transform:translateY(-8px)}}
+@keyframes rbt-rage{0%,to{transform:none}50%{transform:scale(1.35)}}
+@keyframes rbt-puff-l{0%{transform:scale(.3);opacity:0}20%{opacity:.9}to{transform:translate(-26px,-20px) scale(1.3);opacity:0}}
+@keyframes rbt-puff-r{0%{transform:scale(.3);opacity:0}20%{opacity:.9}to{transform:translate(26px,-20px) scale(1.3);opacity:0}}
+'''
+S['surpris']='''
+@ .rbt-e-open,@ .rbt-m-wow,@ .rbt-pr-shock{opacity:1}
+@ .rbt-p-eyes{transform:translateY(-3px) scale(1.2)}
+@ .rbt-p-ar{transform:rotate(-78deg)}
+@ .rbt-p-al{transform:rotate(78deg)}
+@ .rbt-a-hop{animation:rbt-startle 2.4s ease-out infinite}
+@ .rbt-shadow{animation:rbt-startle-shadow 2.4s ease-out infinite}
+@ .rbt-a-torso{animation:rbt-startle-body 2.4s ease-out infinite}
+@ .rbt-a-ar{animation:rbt-startle-r 2.4s ease-out infinite}
+@ .rbt-a-al{animation:rbt-startle-l 2.4s ease-out infinite}
+@ .rbt-a-ant{animation:rbt-boing 2.4s ease-out infinite}
+@ .rbt-a-mouth{animation:rbt-gasp 2.4s ease-out infinite}
+@ .rbt-a-blink{animation:rbt-double-blink 2.4s linear infinite}
+@ .rbt-pr-shock path{animation:rbt-burst 2.4s ease-out infinite}
+@keyframes rbt-startle{0%,18%,to{transform:none}8%{transform:translateY(-14px)}}
+@keyframes rbt-startle-shadow{0%,18%,to{transform:none}8%{transform:scale(.75)}}
+@keyframes rbt-startle-body{0%,30%,to{transform:none}8%{transform:scale(.95,1.06)}20%{transform:scale(1.05,.94)}}
+@keyframes rbt-startle-r{0%,to{transform:rotate(34deg)}8%,70%{transform:rotate(-12deg)}}
+@keyframes rbt-startle-l{0%,to{transform:rotate(-34deg)}8%,70%{transform:rotate(12deg)}}
+@keyframes rbt-boing{0%,45%,to{transform:none}8%{transform:rotate(-20deg)}16%{transform:rotate(16deg)}24%{transform:rotate(-10deg)}33%{transform:rotate(6deg)}}
+@keyframes rbt-gasp{0%,to{transform:scale(.5)}8%,70%{transform:scale(1.1)}}
+@keyframes rbt-double-blink{0%,50%,58%,66%,to{transform:none}54%,62%{transform:scaleY(.08)}}
+@keyframes rbt-burst{0%,to{opacity:0}8%,60%{opacity:1}85%{opacity:0}}
+'''
+S['valider']=f'''
+@ .rbt-e-wink,@ .rbt-m-smile,@ .rbt-pr-ok{{opacity:1}}
+@ .rbt-p-head{{transform:rotate(5deg)}}
+@ .rbt-p-ar{{transform:rotate(-66deg)}}
+@ .rbt-p-al{{transform:rotate(-6deg)}}
+@ .rbt-a-torso{{animation:rbt-breathe 2.4s ease-in-out infinite}}
+@ .rbt-a-head{{animation:rbt-yes 2.4s ease-in-out infinite}}
+@ .rbt-a-ar{{animation:rbt-thumb 2.4s ease-in-out infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 2.4s ease-in-out infinite}}
+@ .rbt-badge{{animation:rbt-stamp 2.4s ease-out infinite}}
+@ .rbt-check{{animation:rbt-draw 2.4s ease-out infinite}}
+{BREATHE}
+{SWAY}
+@keyframes rbt-yes{{0%,40%,to{{transform:none}}10%,28%{{transform:translateY(5px)}}19%{{transform:translateY(-1px)}}}}
+@keyframes rbt-thumb{{0%,45%,to{{transform:none}}15%{{transform:rotate(-16deg)}}28%{{transform:rotate(5deg)}}}}
+@keyframes rbt-stamp{{0%{{transform:scale(0)}}14%{{transform:scale(1.18)}}22%,94%{{transform:scale(1)}}to{{transform:scale(0)}}}}
+@keyframes rbt-draw{{0%,14%{{stroke-dashoffset:1;opacity:0}}16%{{opacity:1}}34%,to{{stroke-dashoffset:0;opacity:1}}}}
+'''
+S['refuser']='''
+@ .rbt-e-open,@ .rbt-m-frown,@ .rbt-pr-no{opacity:1}
+@ .rbt-p-eyes{transform:scaleY(.72)}
+@ .rbt-p-ar{transform:rotate(91deg)}
+@ .rbt-p-al{transform:rotate(-78deg)}
+@ .rbt-a-head{animation:rbt-no-head 2.4s ease-in-out infinite}
+@ .rbt-a-look,@ .rbt-a-mouth{animation:rbt-no 2.4s ease-in-out infinite}
+@ .rbt-a-ant{animation:rbt-no-ant 2.4s ease-in-out infinite}
+@ .rbt-a-fr{animation:rbt-impatient .6s ease-in-out infinite}
+@ .rbt-badge{animation:rbt-stamp 2.4s ease-out infinite}
+@keyframes rbt-no-head{0%,60%,to{transform:none}10%,34%{transform:rotate(-2.5deg)}22%,46%{transform:rotate(2.5deg)}}
+@keyframes rbt-no{0%,60%,to{transform:none}10%,34%{transform:translateX(-11px)}22%,46%{transform:translateX(11px)}}
+@keyframes rbt-no-ant{0%,68%,to{transform:none}10%,34%{transform:rotate(9deg)}22%,46%{transform:rotate(-9deg)}}
+@keyframes rbt-impatient{0%,60%,to{transform:none}30%{transform:rotate(14deg)}}
+@keyframes rbt-stamp{0%{transform:scale(0)}14%{transform:scale(1.18)}22%,94%{transform:scale(1)}to{transform:scale(0)}}
+'''
+S['lire']=f'''
+@ .rbt-e-open,@ .rbt-m-read,@ .rbt-pr-book{{opacity:1}}
+@ .rbt-p-head{{transform:translateY(3px)}}
+@ .rbt-p-eyes{{transform:translateY(5px) scaleY(.75)}}
+@ .rbt-p-ar{{transform:rotate(18deg) scale(.84)}}
+@ .rbt-p-al{{transform:rotate(-18deg) scale(.84)}}
+@ .rbt-a-head{{animation:rbt-read-head 6s ease-in-out infinite}}
+@ .rbt-a-look{{animation:rbt-read-lines 6s linear infinite}}
+@ .rbt-a-ant{{animation:rbt-sway 3s ease-in-out infinite}}
+@ .rbt-a-blink{{animation:rbt-blink 6s linear infinite}}
+@ .rbt-page{{animation:rbt-page 6s ease-in-out infinite}}
+@ .rbt-a-book{{animation:rbt-book 3s ease-in-out infinite}}
+{SWAY}
+{BLINK}
+@keyframes rbt-read-head{{0%,to{{transform:rotate(-2.5deg)}}50%{{transform:rotate(2.5deg)}}}}
+@keyframes rbt-read-lines{{0%,28%,56%,84%{{transform:translateX(-5px)}}24%,52%,80%{{transform:translateX(5px)}}to{{transform:translateX(-5px)}}}}
+@keyframes rbt-page{{0%,82%{{transform:scaleX(1)}}94%,to{{transform:scaleX(-1)}}}}
+@keyframes rbt-book{{0%,to{{transform:none}}50%{{transform:translateY(-1.5px)}}}}
+'''
+S['jouer']='''
+@ .rbt-e-open,@ .rbt-m-grin,@ .rbt-pr-game{opacity:1}
+@ .rbt-p-eyes{transform:translateY(3px)}
+@ .rbt-p-ar{transform:rotate(22deg) scale(.8)}
+@ .rbt-p-al{transform:rotate(-22deg) scale(.8)}
+@ .rbt-a-torso{animation:rbt-play 1.6s ease-in-out infinite}
+@ .rbt-a-pad{animation:rbt-play 1.6s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-play-head 1.6s ease-in-out infinite}
+@ .rbt-a-look{animation:rbt-play-look 1.6s steps(1) infinite}
+@ .rbt-a-blink{animation:rbt-blink 3.2s linear infinite}
+@ .rbt-a-ar{animation:rbt-mash .2s ease-in-out infinite alternate}
+@ .rbt-a-al{animation:rbt-mash .26s ease-in-out infinite alternate-reverse}
+@ .rbt-btn{animation:rbt-press .4s steps(1) infinite}
+@ .rbt-btn2{animation-delay:-.2s}
+@ .rbt-r{animation:rbt-rise 1.6s linear infinite both}
+@ .rbt-r2{animation-delay:-.8s}@ .rbt-r3{animation-delay:-1.2s}
+@keyframes rbt-play{0%,to{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rbt-play-head{0%,to{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+@keyframes rbt-play-look{0%,to{transform:translateX(-5px)}25%{transform:translate(4px,-3px)}50%{transform:translateX(6px)}75%{transform:translate(-2px,2px)}}
+@keyframes rbt-mash{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes rbt-press{0%,to{opacity:1}50%{opacity:.35}}
+'''+BLINK+'\n'+RISE+'\n'
+S['recharger']='''
+@ .rbt-e-closed,@ .rbt-m-smile,@ .rbt-pr-charge{opacity:1}
+@ .rbt-p-torso{transform:translateY(11px)}
+@ .rbt-p-head{transform:translateY(3px)}
+@ .rbt-p-fl{transform:translateX(-9px)}@ .rbt-p-fr{transform:translateX(9px)}
+@ .rbt-p-al{transform:rotate(-8deg)}@ .rbt-p-ar{transform:rotate(8deg)}
+@ .rbt-a-head{animation:rbt-cosy 4s ease-in-out infinite}
+@ .rbt-bulb,@ .rbt-led{animation:rbt-charge-led 1s ease-in-out infinite}
+@ .rbt-flow{animation:rbt-flow 1s linear infinite}
+@ .rbt-b{animation:rbt-bar1 4s steps(1) infinite}
+@ .rbt-b2{animation-name:rbt-bar2}@ .rbt-b3{animation-name:rbt-bar3}@ .rbt-b4{animation-name:rbt-bar4}
+@ .rbt-bolt{animation:rbt-bolt 1s ease-in-out infinite}
+@keyframes rbt-cosy{0%,to{transform:rotate(-3deg)}50%{transform:translateY(2px) rotate(3deg)}}
+@keyframes rbt-charge-led{0%,to{opacity:.35}50%{opacity:1}}
+@keyframes rbt-flow{to{stroke-dashoffset:-24}}
+@keyframes rbt-bar1{0%{opacity:0}12%,to{opacity:1}}
+@keyframes rbt-bar2{0%{opacity:0}32%,to{opacity:1}}
+@keyframes rbt-bar3{0%{opacity:0}52%,to{opacity:1}}
+@keyframes rbt-bar4{0%{opacity:0}72%,to{opacity:1}}
+@keyframes rbt-bolt{0%,to{transform:none}50%{transform:scale(1.18)}}
+'''
+S['courir']='''
+@ .rbt-e-open,@ .rbt-m-open,@ .rbt-pr-speed{opacity:1}
+@ .rbt-p-torso{transform:translateY(-9px) rotate(7deg)}
+@ .rbt-p-eyes{transform:translateX(7px)}
+@ .rbt-p-ant{transform:rotate(-30deg)}
+@ .rbt-p-ar{transform:rotate(-20deg)}
+@ .rbt-p-al{transform:rotate(20deg)}
+@ .rbt-a-hop{animation:rbt-bound .3s ease-in-out infinite}
+@ .rbt-shadow{animation:rbt-bound-shadow .3s ease-in-out infinite}
+@ .rbt-a-head{animation:rbt-run-head .6s ease-in-out infinite}
+@ .rbt-a-ant{animation:rbt-run-ant .3s ease-in-out infinite}
+@ .rbt-a-blink{animation:rbt-blink 3s linear infinite}
+@ .rbt-a-ar,@ .rbt-a-al{animation:rbt-run-arm .6s ease-in-out infinite}
+@ .rbt-a-ll,@ .rbt-a-fl{transform-origin:105px 184px;animation:rbt-run-leg .6s ease-in-out infinite}
+@ .rbt-a-lr,@ .rbt-a-fr{transform-origin:135px 184px;animation:rbt-run-leg .6s -.3s ease-in-out infinite}
+@ .rbt-sp{animation:rbt-speed .6s linear infinite both}
+@ .rbt-sp2{animation-delay:-.2s}@ .rbt-sp3{animation-delay:-.4s}
+@ .rbt-du{animation:rbt-dust .6s ease-out infinite both}
+@ .rbt-du2{animation-delay:-.3s}
+@keyframes rbt-bound{0%,to{transform:none}50%{transform:translateY(-7px)}}
+@keyframes rbt-bound-shadow{0%,to{transform:none}50%{transform:scale(.85)}}
+@keyframes rbt-run-head{0%,to{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes rbt-run-ant{0%,to{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes rbt-run-arm{0%,to{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
+@keyframes rbt-run-leg{0%,to{transform:rotate(-34deg)}25%{transform:translateY(-3px)}50%{transform:rotate(34deg)}75%{transform:none}}
+@keyframes rbt-speed{0%{transform:translateX(18px);opacity:0}30%{opacity:1}to{transform:translateX(-14px);opacity:0}}
+@keyframes rbt-dust{0%{transform:scale(.4);opacity:.7}to{transform:translate(-26px,-8px) scale(1.4);opacity:0}}
+'''+BLINK+'\n'
+S['mediter']='''
+@ .rbt-e-closed,@ .rbt-m-smile,@ .rbt-bk-aura{opacity:1}
+@ .rbt-p-torso{transform:translateY(11px)}
+@ .rbt-p-fl{transform:translate(9px,-4px)}@ .rbt-p-fr{transform:translate(-9px,-1px)}
+@ .rbt-p-ar{transform:rotate(-26deg) scale(.88)}
+@ .rbt-p-al{transform:rotate(26deg) scale(.88)}
+@ .rbt-a-hop{animation:rbt-levitate 5s ease-in-out infinite}
+@ .rbt-shadow{animation:rbt-levitate-shadow 5s ease-in-out infinite}
+@ .rbt-a-torso{animation:rbt-zen 5s ease-in-out infinite}
+@ .rbt-led,@ .rbt-bulb{animation:rbt-zen-led 5s ease-in-out infinite}
+@ .rbt-au{animation:rbt-aura 5s linear infinite both}
+@ .rbt-au2{animation-delay:-1.67s}@ .rbt-au3{animation-delay:-3.33s}
+@keyframes rbt-levitate{0%,to{transform:translateY(-10px)}50%{transform:translateY(-20px)}}
+@keyframes rbt-levitate-shadow{0%,to{transform:scale(.8)}50%{transform:scale(.6)}}
+@keyframes rbt-zen{0%,to{transform:none}50%{transform:scale(1.02,1.025)}}
+@keyframes rbt-zen-led{0%,to{opacity:.4}50%{opacity:1}}
+@keyframes rbt-aura{0%{transform:scale(.55);opacity:0}30%{opacity:.75}to{transform:scale(1);opacity:0}}
+'''
+LID='<path class="rbt-screen" d="{}"/>'
+PAIR='<rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/>'
+EYES.update({'sad':f'<g class="rbt-sw rbt-e-sad rbt-glow">{PAIR}'+LID.format('M88 80H111V83L88 97ZM152 80H129V83L152 97Z')+'<path class="rbt-tear" style="transform-origin:97px 108px" fill="#BDE6FF" d="M97 104q6 8 0 11q-6 -3 0 -11z"/></g>',
+'angry':f'<g class="rbt-sw rbt-e-angry rbt-glow">{PAIR}'+LID.format('M88 80H111V97L88 83ZM152 80H129V97L152 83Z')+'</g>',
+'wink':'<g class="rbt-sw rbt-e-wink"><rect class="rbt-glow" x="93" y="82" width="14" height="22" rx="7"/><path class="rbt-l rbt-l-glow" stroke-width="5.5" d="M131 97q9 -13 18 0"/></g>'})
+M.update({'frown':'<path class="rbt-sw rbt-m-frown rbt-l rbt-l-glow" stroke-width="3.5" d="M112 114q8 -7 16 0"/>',
+'wow':'<ellipse class="rbt-sw rbt-m-wow rbt-accent" cx="120" cy="110" rx="6" ry="7"/>',
+'read':'<g class="rbt-sw rbt-m-read rbt-l"><path class="rbt-l-glow" stroke-width="3" d="M116 114q4 3 8 0"/><path stroke="#FFF6E3" stroke-width="3" d="M116 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM156 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM116 97q4 -4 8 0"/></g>'})
+def puffs(cls,x,y): return ''.join(f'<g transform="translate({x} {y})"><circle class="{cls}{e}" r="8" opacity=".6"/></g>' for e in ('',' rbt-pb'))
+PLUS='<path class="rbt-prop-f" d="M-3 -9h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>'
+P.update({'triste':'<g class="rbt-sw rbt-pr-rain"><path class="rbt-prop-f" d="M188 34a11 11 0 0 1 3-21a15 15 0 0 1 28 1a10 10 0 0 1 3 20z"/><g class="rbt-l rbt-l-prop" stroke-width="3.5">'+''.join(f'<path class="rbt-drop rbt-drop{i+1}" d="M{193+i*12} {42+i%2*4}v6"/>' for i in range(3))+'</g></g>',
+'colere':'<g class="rbt-sw rbt-pr-steam" fill="#9AA3BF">'+puffs('rbt-pl',46,84)+puffs('rbt-pr',194,84)+'</g>',
+'surpris':'<g class="rbt-sw rbt-pr-shock rbt-l rbt-l-accent" stroke-width="5"><path d="M46 58L34 48M64 36L56 22M38 82L23 79"/><path d="M194 58L206 48M176 36L184 22M202 82L217 79"/></g>',
+'valider':'<g class="rbt-sw rbt-pr-ok"><g class="rbt-badge" style="transform-origin:208px 36px"><circle fill="#2FBF8A" cx="208" cy="36" r="20"/><path class="rbt-check rbt-l" stroke="#fff" stroke-width="6" pathLength="1" stroke-dasharray="1 1.2" d="M199 37l7 7l12 -14"/></g></g>',
+'refuser':'<g class="rbt-sw rbt-pr-no"><g class="rbt-badge" style="transform-origin:208px 36px"><circle class="rbt-accent" cx="208" cy="36" r="20"/><path class="rbt-l" stroke="#fff" stroke-width="6" d="M200.5 28.5l15 15m0 -15l-15 15"/></g></g>',
+'lire':'<g class="rbt-sw rbt-pr-book"><g class="rbt-a-book"><path class="rbt-light" d="M120 162q-16 -9 -36 -4v32h72v-32q-20 -5 -36 4z"/><path class="rbt-page" style="transform-origin:120px 170px" fill="#E9DCC0" d="M120 162q14 -13 32 -10v30h-32z"/><path class="rbt-accent" d="M120 168q-18 -9 -40 -4v34q22 -5 40 4q18 -9 40 -4v-34q-22 -5 -40 4z"/><path class="rbt-l" stroke="#1E2943" stroke-opacity=".25" stroke-width="3" d="M120 169v31"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="3.5" d="M133 177q8 -3 15 -2M133 185q5 -2 10 -2"/></g></g>',
+'jouer':'<g class="rbt-sw rbt-pr-game"><g class="rbt-a-pad rbt-o-torso"><path class="rbt-prop-f" d="M100 163h40q12 0 15 16q3 17 -7 17q-6 0 -11 -9h-34q-5 9 -11 9q-10 0 -7 -17q3 -16 15 -16z"/><path class="rbt-light" d="M99 168h5v4h4v5h-4v4h-5v-4h-4v-5h4z"/><circle class="rbt-btn rbt-accent" cx="135" cy="178" r="3.6"/><circle class="rbt-btn rbt-btn2 rbt-glow" cx="142" cy="171" r="3.6"/></g></g>'+rising('game',PLUS),
+'recharger':'<g class="rbt-sw rbt-pr-charge"><path class="rbt-l rbt-l-limb" stroke-width="6" d="M84 194C62 194 66 170 44 176S30 214 6 210"/><path class="rbt-flow rbt-l rbt-l-glow" stroke-width="2.5" stroke-dasharray="6 18" d="M6 210C30 214 22 182 44 176S62 194 84 194"/><rect class="rbt-limb" x="74" y="185" width="16" height="18" rx="5"/><rect class="rbt-screen" x="176" y="20" width="50" height="28" rx="8"/><rect class="rbt-screen" x="228" y="28" width="5" height="12" rx="2.5"/>'+''.join(f'<rect class="rbt-b rbt-b{i+1} rbt-glow" x="{182+i*10}" y="26" width="7.5" height="16" rx="2.5"/>' for i in range(4))+'<path class="rbt-bolt" style="transform-origin:206px 68px" fill="#FFC93D" stroke="#EE9328" stroke-width="2" stroke-linejoin="round" d="M209 54l-12 16h8l-3 13l13 -17h-8z"/></g>'})
+HELD['valider']='<g class="rbt-sw rbt-pr-ok"><rect class="rbt-hand" transform="rotate(66 174 184)" x="169" y="165" width="10" height="20" rx="5"/></g>'
+# Décors placés derrière le robot.
+BACK={'courir':'<g class="rbt-sw rbt-pr-speed"><g class="rbt-l rbt-l-prop" stroke-width="4.5"><path class="rbt-sp" d="M20 84h24"/><path class="rbt-sp rbt-sp2" d="M14 128h34"/><path class="rbt-sp rbt-sp3" d="M24 168h22"/></g><g fill="#9AA3BF"><g transform="translate(76 212)"><circle class="rbt-du" r="6" opacity=".5"/></g><g transform="translate(84 208)"><circle class="rbt-du rbt-du2" r="5" opacity=".5"/></g></g></g>',
+'mediter':'<g class="rbt-sw rbt-bk-aura rbt-l rbt-l-prop" stroke-width="4">'+''.join(f'<circle class="rbt-au rbt-au{i+1}" style="transform-origin:120px 108px" cx="120" cy="108" r="{108-i*14}"/>' for i in range(3))+'</g>'}
+USE.update({'triste':('sad','frown'),'colere':('angry','frown'),'surpris':('open','wow'),'valider':('wink','smile'),'refuser':('open','frown'),'lire':('open','read'),'jouer':('open','grin'),'recharger':('closed','smile'),'courir':('open','open'),'mediter':('closed','smile')})
 def markup(states):
     e=''.join(EYES[k] for k in EYES if any(k in ((USE[s][0],) if isinstance(USE[s][0],str) else USE[s][0]) for s in states))
     m=''.join(M[k] for k in M if any(USE[s][1]==k for s in states))
     p='\n'.join(P[s] for s in states if s in P)
+    b=''.join(BACK[s] for s in states if s in BACK)
     h=''.join(HELD[s] for s in states if s in HELD)
     return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
-<g class="rbt-a-hop">
-<g class="rbt-l rbt-l-limb" stroke-width="10"><path d="M105 190v14M135 190v14"/></g>
+{b}<g class="rbt-a-hop">
+<g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
 <g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
 <rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
 <rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
@@ -384,12 +620,14 @@ def markup(states):
 </g>
 {p}'''
 def css(states):
-    out=BASE; seen=set()
+    out=BASE; seen=set(); names={}
     for s in states:
         for l in S[s].strip().split('\n'):
             if l.startswith('@keyframes'):
                 if l in seen: continue
-                seen.add(l)
+                seen.add(l); n=l.split('{')[0]
+                assert n not in names,f'{n} défini deux fois différemment ({names[n]}, {s})'
+                names[n]=s
             else: l=l.replace('@ ',f'.rbt[data-state="{s}"] ')
             out+=l+'\n'
     return out

@@ -258,11 +258,194 @@
 @keyframes rbt-alarm{0%,to{opacity:1}50%{opacity:.25}}
 @keyframes rbt-warn{0%,to{transform:none}50%{transform:scale(1.12)}}
 @keyframes rbt-smoke{0%{transform:scale(.3);opacity:0}25%{opacity:.75}to{transform:translate(10px,-40px) scale(1.5);opacity:0}}
+.rbt[data-state="triste"] .rbt-e-sad,.rbt[data-state="triste"] .rbt-m-frown,.rbt[data-state="triste"] .rbt-pr-rain{opacity:1}
+.rbt[data-state="triste"] .rbt-p-head{transform:translateY(5px) rotate(-7deg)}
+.rbt[data-state="triste"] .rbt-p-ant{transform:rotate(-48deg)}
+.rbt[data-state="triste"] .rbt-p-ar{transform:rotate(20deg)}
+.rbt[data-state="triste"] .rbt-p-al{transform:rotate(-20deg)}
+.rbt[data-state="triste"] .rbt-bulb{opacity:.55}
+.rbt[data-state="triste"] .rbt-a-torso{animation:rbt-sigh 4s ease-in-out infinite}
+.rbt[data-state="triste"] .rbt-a-head{animation:rbt-sad-head 4s ease-in-out infinite}
+.rbt[data-state="triste"] .rbt-a-blink{animation:rbt-blink 4s linear infinite}
+.rbt[data-state="triste"] .rbt-tear{animation:rbt-tear 2s ease-in infinite both}
+.rbt[data-state="triste"] .rbt-drop{animation:rbt-drop 1.2s linear infinite both}
+.rbt[data-state="triste"] .rbt-drop2{animation-delay:-.4s}.rbt[data-state="triste"] .rbt-drop3{animation-delay:-.8s}
+@keyframes rbt-sigh{0%,50%,to{transform:none}20%{transform:scale(1.02,1.03)}38%{transform:scale(1.02,.95)}}
+@keyframes rbt-sad-head{0%,to{transform:none}50%{transform:translateY(2px) rotate(-3deg)}}
+@keyframes rbt-tear{0%{transform:scale(.2);opacity:0}25%{transform:none;opacity:1}85%{opacity:1}to{transform:translateY(30px);opacity:0}}
+@keyframes rbt-drop{0%{transform:none;opacity:0}20%,70%{opacity:1}to{transform:translateY(26px);opacity:0}}
+.rbt[data-state="colere"] .rbt-e-angry,.rbt[data-state="colere"] .rbt-m-frown,.rbt[data-state="colere"] .rbt-pr-steam{opacity:1}
+.rbt[data-state="colere"] .rbt-p-head{transform:translateY(3px)}
+.rbt[data-state="colere"] .rbt-p-ar{transform:rotate(-24deg)}
+.rbt[data-state="colere"] .rbt-p-al{transform:rotate(24deg)}
+.rbt[data-state="colere"] .rbt-a-torso{animation:rbt-fume 1.2s ease-in-out infinite}
+.rbt[data-state="colere"] .rbt-a-head{animation:rbt-shake .16s linear infinite alternate}
+.rbt[data-state="colere"] .rbt-a-ar{animation:rbt-fist-r .3s ease-in-out infinite alternate}
+.rbt[data-state="colere"] .rbt-a-al{animation:rbt-fist-l .3s ease-in-out infinite alternate}
+.rbt[data-state="colere"] .rbt-a-fl{animation:rbt-stomp .6s ease-in infinite}
+.rbt[data-state="colere"] .rbt-a-fr{animation:rbt-stomp .6s -.3s ease-in infinite}
+.rbt[data-state="colere"] .rbt-bulb{animation:rbt-rage .6s ease-in-out infinite}
+.rbt[data-state="colere"] .rbt-pl{animation:rbt-puff-l 1.2s ease-out infinite both}
+.rbt[data-state="colere"] .rbt-pr{animation:rbt-puff-r 1.2s ease-out infinite both}
+.rbt[data-state="colere"] .rbt-pb{animation-delay:-.6s}
+@keyframes rbt-fume{0%,to{transform:none}50%{transform:scale(1.04,1.03)}}
+@keyframes rbt-shake{from{transform:translateX(-1.5px) rotate(-1deg)}to{transform:translateX(1.5px) rotate(1deg)}}
+@keyframes rbt-fist-r{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+@keyframes rbt-fist-l{from{transform:rotate(5deg)}to{transform:rotate(-9deg)}}
+@keyframes rbt-stomp{0%,55%,to{transform:none}30%{transform:translateY(-8px)}}
+@keyframes rbt-rage{0%,to{transform:none}50%{transform:scale(1.35)}}
+@keyframes rbt-puff-l{0%{transform:scale(.3);opacity:0}20%{opacity:.9}to{transform:translate(-26px,-20px) scale(1.3);opacity:0}}
+@keyframes rbt-puff-r{0%{transform:scale(.3);opacity:0}20%{opacity:.9}to{transform:translate(26px,-20px) scale(1.3);opacity:0}}
+.rbt[data-state="surpris"] .rbt-e-open,.rbt[data-state="surpris"] .rbt-m-wow,.rbt[data-state="surpris"] .rbt-pr-shock{opacity:1}
+.rbt[data-state="surpris"] .rbt-p-eyes{transform:translateY(-3px) scale(1.2)}
+.rbt[data-state="surpris"] .rbt-p-ar{transform:rotate(-78deg)}
+.rbt[data-state="surpris"] .rbt-p-al{transform:rotate(78deg)}
+.rbt[data-state="surpris"] .rbt-a-hop{animation:rbt-startle 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-shadow{animation:rbt-startle-shadow 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-torso{animation:rbt-startle-body 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-ar{animation:rbt-startle-r 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-al{animation:rbt-startle-l 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-ant{animation:rbt-boing 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-mouth{animation:rbt-gasp 2.4s ease-out infinite}
+.rbt[data-state="surpris"] .rbt-a-blink{animation:rbt-double-blink 2.4s linear infinite}
+.rbt[data-state="surpris"] .rbt-pr-shock path{animation:rbt-burst 2.4s ease-out infinite}
+@keyframes rbt-startle{0%,18%,to{transform:none}8%{transform:translateY(-14px)}}
+@keyframes rbt-startle-shadow{0%,18%,to{transform:none}8%{transform:scale(.75)}}
+@keyframes rbt-startle-body{0%,30%,to{transform:none}8%{transform:scale(.95,1.06)}20%{transform:scale(1.05,.94)}}
+@keyframes rbt-startle-r{0%,to{transform:rotate(34deg)}8%,70%{transform:rotate(-12deg)}}
+@keyframes rbt-startle-l{0%,to{transform:rotate(-34deg)}8%,70%{transform:rotate(12deg)}}
+@keyframes rbt-boing{0%,45%,to{transform:none}8%{transform:rotate(-20deg)}16%{transform:rotate(16deg)}24%{transform:rotate(-10deg)}33%{transform:rotate(6deg)}}
+@keyframes rbt-gasp{0%,to{transform:scale(.5)}8%,70%{transform:scale(1.1)}}
+@keyframes rbt-double-blink{0%,50%,58%,66%,to{transform:none}54%,62%{transform:scaleY(.08)}}
+@keyframes rbt-burst{0%,to{opacity:0}8%,60%{opacity:1}85%{opacity:0}}
+.rbt[data-state="valider"] .rbt-e-wink,.rbt[data-state="valider"] .rbt-m-smile,.rbt[data-state="valider"] .rbt-pr-ok{opacity:1}
+.rbt[data-state="valider"] .rbt-p-head{transform:rotate(5deg)}
+.rbt[data-state="valider"] .rbt-p-ar{transform:rotate(-66deg)}
+.rbt[data-state="valider"] .rbt-p-al{transform:rotate(-6deg)}
+.rbt[data-state="valider"] .rbt-a-torso{animation:rbt-breathe 2.4s ease-in-out infinite}
+.rbt[data-state="valider"] .rbt-a-head{animation:rbt-yes 2.4s ease-in-out infinite}
+.rbt[data-state="valider"] .rbt-a-ar{animation:rbt-thumb 2.4s ease-in-out infinite}
+.rbt[data-state="valider"] .rbt-a-ant{animation:rbt-sway 2.4s ease-in-out infinite}
+.rbt[data-state="valider"] .rbt-badge{animation:rbt-stamp 2.4s ease-out infinite}
+.rbt[data-state="valider"] .rbt-check{animation:rbt-draw 2.4s ease-out infinite}
+@keyframes rbt-yes{0%,40%,to{transform:none}10%,28%{transform:translateY(5px)}19%{transform:translateY(-1px)}}
+@keyframes rbt-thumb{0%,45%,to{transform:none}15%{transform:rotate(-16deg)}28%{transform:rotate(5deg)}}
+@keyframes rbt-stamp{0%{transform:scale(0)}14%{transform:scale(1.18)}22%,94%{transform:scale(1)}to{transform:scale(0)}}
+@keyframes rbt-draw{0%,14%{stroke-dashoffset:1;opacity:0}16%{opacity:1}34%,to{stroke-dashoffset:0;opacity:1}}
+.rbt[data-state="refuser"] .rbt-e-open,.rbt[data-state="refuser"] .rbt-m-frown,.rbt[data-state="refuser"] .rbt-pr-no{opacity:1}
+.rbt[data-state="refuser"] .rbt-p-eyes{transform:scaleY(.72)}
+.rbt[data-state="refuser"] .rbt-p-ar{transform:rotate(91deg)}
+.rbt[data-state="refuser"] .rbt-p-al{transform:rotate(-78deg)}
+.rbt[data-state="refuser"] .rbt-a-head{animation:rbt-no-head 2.4s ease-in-out infinite}
+.rbt[data-state="refuser"] .rbt-a-look,.rbt[data-state="refuser"] .rbt-a-mouth{animation:rbt-no 2.4s ease-in-out infinite}
+.rbt[data-state="refuser"] .rbt-a-ant{animation:rbt-no-ant 2.4s ease-in-out infinite}
+.rbt[data-state="refuser"] .rbt-a-fr{animation:rbt-impatient .6s ease-in-out infinite}
+.rbt[data-state="refuser"] .rbt-badge{animation:rbt-stamp 2.4s ease-out infinite}
+@keyframes rbt-no-head{0%,60%,to{transform:none}10%,34%{transform:rotate(-2.5deg)}22%,46%{transform:rotate(2.5deg)}}
+@keyframes rbt-no{0%,60%,to{transform:none}10%,34%{transform:translateX(-11px)}22%,46%{transform:translateX(11px)}}
+@keyframes rbt-no-ant{0%,68%,to{transform:none}10%,34%{transform:rotate(9deg)}22%,46%{transform:rotate(-9deg)}}
+@keyframes rbt-impatient{0%,60%,to{transform:none}30%{transform:rotate(14deg)}}
+.rbt[data-state="lire"] .rbt-e-open,.rbt[data-state="lire"] .rbt-m-read,.rbt[data-state="lire"] .rbt-pr-book{opacity:1}
+.rbt[data-state="lire"] .rbt-p-head{transform:translateY(3px)}
+.rbt[data-state="lire"] .rbt-p-eyes{transform:translateY(5px) scaleY(.75)}
+.rbt[data-state="lire"] .rbt-p-ar{transform:rotate(18deg) scale(.84)}
+.rbt[data-state="lire"] .rbt-p-al{transform:rotate(-18deg) scale(.84)}
+.rbt[data-state="lire"] .rbt-a-head{animation:rbt-read-head 6s ease-in-out infinite}
+.rbt[data-state="lire"] .rbt-a-look{animation:rbt-read-lines 6s linear infinite}
+.rbt[data-state="lire"] .rbt-a-ant{animation:rbt-sway 3s ease-in-out infinite}
+.rbt[data-state="lire"] .rbt-a-blink{animation:rbt-blink 6s linear infinite}
+.rbt[data-state="lire"] .rbt-page{animation:rbt-page 6s ease-in-out infinite}
+.rbt[data-state="lire"] .rbt-a-book{animation:rbt-book 3s ease-in-out infinite}
+@keyframes rbt-read-head{0%,to{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes rbt-read-lines{0%,28%,56%,84%{transform:translateX(-5px)}24%,52%,80%{transform:translateX(5px)}to{transform:translateX(-5px)}}
+@keyframes rbt-page{0%,82%{transform:scaleX(1)}94%,to{transform:scaleX(-1)}}
+@keyframes rbt-book{0%,to{transform:none}50%{transform:translateY(-1.5px)}}
+.rbt[data-state="jouer"] .rbt-e-open,.rbt[data-state="jouer"] .rbt-m-grin,.rbt[data-state="jouer"] .rbt-pr-game{opacity:1}
+.rbt[data-state="jouer"] .rbt-p-eyes{transform:translateY(3px)}
+.rbt[data-state="jouer"] .rbt-p-ar{transform:rotate(22deg) scale(.8)}
+.rbt[data-state="jouer"] .rbt-p-al{transform:rotate(-22deg) scale(.8)}
+.rbt[data-state="jouer"] .rbt-a-torso{animation:rbt-play 1.6s ease-in-out infinite}
+.rbt[data-state="jouer"] .rbt-a-pad{animation:rbt-play 1.6s ease-in-out infinite}
+.rbt[data-state="jouer"] .rbt-a-head{animation:rbt-play-head 1.6s ease-in-out infinite}
+.rbt[data-state="jouer"] .rbt-a-look{animation:rbt-play-look 1.6s steps(1) infinite}
+.rbt[data-state="jouer"] .rbt-a-blink{animation:rbt-blink 3.2s linear infinite}
+.rbt[data-state="jouer"] .rbt-a-ar{animation:rbt-mash .2s ease-in-out infinite alternate}
+.rbt[data-state="jouer"] .rbt-a-al{animation:rbt-mash .26s ease-in-out infinite alternate-reverse}
+.rbt[data-state="jouer"] .rbt-btn{animation:rbt-press .4s steps(1) infinite}
+.rbt[data-state="jouer"] .rbt-btn2{animation-delay:-.2s}
+.rbt[data-state="jouer"] .rbt-r{animation:rbt-rise 1.6s linear infinite both}
+.rbt[data-state="jouer"] .rbt-r2{animation-delay:-.8s}.rbt[data-state="jouer"] .rbt-r3{animation-delay:-1.2s}
+@keyframes rbt-play{0%,to{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rbt-play-head{0%,to{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+@keyframes rbt-play-look{0%,to{transform:translateX(-5px)}25%{transform:translate(4px,-3px)}50%{transform:translateX(6px)}75%{transform:translate(-2px,2px)}}
+@keyframes rbt-mash{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes rbt-press{0%,to{opacity:1}50%{opacity:.35}}
+.rbt[data-state="recharger"] .rbt-e-closed,.rbt[data-state="recharger"] .rbt-m-smile,.rbt[data-state="recharger"] .rbt-pr-charge{opacity:1}
+.rbt[data-state="recharger"] .rbt-p-torso{transform:translateY(11px)}
+.rbt[data-state="recharger"] .rbt-p-head{transform:translateY(3px)}
+.rbt[data-state="recharger"] .rbt-p-fl{transform:translateX(-9px)}.rbt[data-state="recharger"] .rbt-p-fr{transform:translateX(9px)}
+.rbt[data-state="recharger"] .rbt-p-al{transform:rotate(-8deg)}.rbt[data-state="recharger"] .rbt-p-ar{transform:rotate(8deg)}
+.rbt[data-state="recharger"] .rbt-a-head{animation:rbt-cosy 4s ease-in-out infinite}
+.rbt[data-state="recharger"] .rbt-bulb,.rbt[data-state="recharger"] .rbt-led{animation:rbt-charge-led 1s ease-in-out infinite}
+.rbt[data-state="recharger"] .rbt-flow{animation:rbt-flow 1s linear infinite}
+.rbt[data-state="recharger"] .rbt-b{animation:rbt-bar1 4s steps(1) infinite}
+.rbt[data-state="recharger"] .rbt-b2{animation-name:rbt-bar2}.rbt[data-state="recharger"] .rbt-b3{animation-name:rbt-bar3}.rbt[data-state="recharger"] .rbt-b4{animation-name:rbt-bar4}
+.rbt[data-state="recharger"] .rbt-bolt{animation:rbt-bolt 1s ease-in-out infinite}
+@keyframes rbt-cosy{0%,to{transform:rotate(-3deg)}50%{transform:translateY(2px) rotate(3deg)}}
+@keyframes rbt-charge-led{0%,to{opacity:.35}50%{opacity:1}}
+@keyframes rbt-flow{to{stroke-dashoffset:-24}}
+@keyframes rbt-bar1{0%{opacity:0}12%,to{opacity:1}}
+@keyframes rbt-bar2{0%{opacity:0}32%,to{opacity:1}}
+@keyframes rbt-bar3{0%{opacity:0}52%,to{opacity:1}}
+@keyframes rbt-bar4{0%{opacity:0}72%,to{opacity:1}}
+@keyframes rbt-bolt{0%,to{transform:none}50%{transform:scale(1.18)}}
+.rbt[data-state="courir"] .rbt-e-open,.rbt[data-state="courir"] .rbt-m-open,.rbt[data-state="courir"] .rbt-pr-speed{opacity:1}
+.rbt[data-state="courir"] .rbt-p-torso{transform:translateY(-9px) rotate(7deg)}
+.rbt[data-state="courir"] .rbt-p-eyes{transform:translateX(7px)}
+.rbt[data-state="courir"] .rbt-p-ant{transform:rotate(-30deg)}
+.rbt[data-state="courir"] .rbt-p-ar{transform:rotate(-20deg)}
+.rbt[data-state="courir"] .rbt-p-al{transform:rotate(20deg)}
+.rbt[data-state="courir"] .rbt-a-hop{animation:rbt-bound .3s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-shadow{animation:rbt-bound-shadow .3s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-a-head{animation:rbt-run-head .6s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-a-ant{animation:rbt-run-ant .3s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-a-blink{animation:rbt-blink 3s linear infinite}
+.rbt[data-state="courir"] .rbt-a-ar,.rbt[data-state="courir"] .rbt-a-al{animation:rbt-run-arm .6s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-a-ll,.rbt[data-state="courir"] .rbt-a-fl{transform-origin:105px 184px;animation:rbt-run-leg .6s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-a-lr,.rbt[data-state="courir"] .rbt-a-fr{transform-origin:135px 184px;animation:rbt-run-leg .6s -.3s ease-in-out infinite}
+.rbt[data-state="courir"] .rbt-sp{animation:rbt-speed .6s linear infinite both}
+.rbt[data-state="courir"] .rbt-sp2{animation-delay:-.2s}.rbt[data-state="courir"] .rbt-sp3{animation-delay:-.4s}
+.rbt[data-state="courir"] .rbt-du{animation:rbt-dust .6s ease-out infinite both}
+.rbt[data-state="courir"] .rbt-du2{animation-delay:-.3s}
+@keyframes rbt-bound{0%,to{transform:none}50%{transform:translateY(-7px)}}
+@keyframes rbt-bound-shadow{0%,to{transform:none}50%{transform:scale(.85)}}
+@keyframes rbt-run-head{0%,to{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes rbt-run-ant{0%,to{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes rbt-run-arm{0%,to{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
+@keyframes rbt-run-leg{0%,to{transform:rotate(-34deg)}25%{transform:translateY(-3px)}50%{transform:rotate(34deg)}75%{transform:none}}
+@keyframes rbt-speed{0%{transform:translateX(18px);opacity:0}30%{opacity:1}to{transform:translateX(-14px);opacity:0}}
+@keyframes rbt-dust{0%{transform:scale(.4);opacity:.7}to{transform:translate(-26px,-8px) scale(1.4);opacity:0}}
+.rbt[data-state="mediter"] .rbt-e-closed,.rbt[data-state="mediter"] .rbt-m-smile,.rbt[data-state="mediter"] .rbt-bk-aura{opacity:1}
+.rbt[data-state="mediter"] .rbt-p-torso{transform:translateY(11px)}
+.rbt[data-state="mediter"] .rbt-p-fl{transform:translate(9px,-4px)}.rbt[data-state="mediter"] .rbt-p-fr{transform:translate(-9px,-1px)}
+.rbt[data-state="mediter"] .rbt-p-ar{transform:rotate(-26deg) scale(.88)}
+.rbt[data-state="mediter"] .rbt-p-al{transform:rotate(26deg) scale(.88)}
+.rbt[data-state="mediter"] .rbt-a-hop{animation:rbt-levitate 5s ease-in-out infinite}
+.rbt[data-state="mediter"] .rbt-shadow{animation:rbt-levitate-shadow 5s ease-in-out infinite}
+.rbt[data-state="mediter"] .rbt-a-torso{animation:rbt-zen 5s ease-in-out infinite}
+.rbt[data-state="mediter"] .rbt-led,.rbt[data-state="mediter"] .rbt-bulb{animation:rbt-zen-led 5s ease-in-out infinite}
+.rbt[data-state="mediter"] .rbt-au{animation:rbt-aura 5s linear infinite both}
+.rbt[data-state="mediter"] .rbt-au2{animation-delay:-1.67s}.rbt[data-state="mediter"] .rbt-au3{animation-delay:-3.33s}
+@keyframes rbt-levitate{0%,to{transform:translateY(-10px)}50%{transform:translateY(-20px)}}
+@keyframes rbt-levitate-shadow{0%,to{transform:scale(.8)}50%{transform:scale(.6)}}
+@keyframes rbt-zen{0%,to{transform:none}50%{transform:scale(1.02,1.025)}}
+@keyframes rbt-zen-led{0%,to{opacity:.4}50%{opacity:1}}
+@keyframes rbt-aura{0%{transform:scale(.55);opacity:0}30%{opacity:.75}to{transform:scale(1);opacity:0}}
 </style>
 <g transform="translate(0 14)">
 <ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
-<g class="rbt-a-hop">
-<g class="rbt-l rbt-l-limb" stroke-width="10"><path d="M105 190v14M135 190v14"/></g>
+<g class="rbt-sw rbt-pr-speed"><g class="rbt-l rbt-l-prop" stroke-width="4.5"><path class="rbt-sp" d="M20 84h24"/><path class="rbt-sp rbt-sp2" d="M14 128h34"/><path class="rbt-sp rbt-sp3" d="M24 168h22"/></g><g fill="#9AA3BF"><g transform="translate(76 212)"><circle class="rbt-du" r="6" opacity=".5"/></g><g transform="translate(84 208)"><circle class="rbt-du rbt-du2" r="5" opacity=".5"/></g></g></g><g class="rbt-sw rbt-bk-aura rbt-l rbt-l-prop" stroke-width="4"><circle class="rbt-au rbt-au1" style="transform-origin:120px 108px" cx="120" cy="108" r="108"/><circle class="rbt-au rbt-au2" style="transform-origin:120px 108px" cx="120" cy="108" r="94"/><circle class="rbt-au rbt-au3" style="transform-origin:120px 108px" cx="120" cy="108" r="80"/></g><g class="rbt-a-hop">
+<g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
 <g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
 <rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
 <rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
@@ -274,11 +457,11 @@
 <rect class="rbt-shade" x="62" y="54" width="116" height="80" rx="35"/>
 <path class="rbt-shell" d="M97 54h46a35 35 0 0 1 35 35v4a35 35 0 0 1-35 35H97a35 35 0 0 1-35-35v-4a35 35 0 0 1 35-35z"/>
 <rect class="rbt-screen" x="74" y="67" width="92" height="54" rx="25"/>
-<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-open rbt-glow"><rect x="93" y="82" width="14" height="22" rx="7"/><rect x="133" y="82" width="14" height="22" rx="7"/></g><path class="rbt-sw rbt-e-closed rbt-l rbt-l-glow" stroke-width="4.5" d="M91 92q9 8 18 0M131 92q9 8 18 0"/><path class="rbt-sw rbt-e-happy rbt-l rbt-l-glow" stroke-width="5.5" d="M91 98q9 -14 18 0M131 98q9 -14 18 0"/><g class="rbt-sw rbt-e-heart rbt-accent"><g transform="translate(99 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g><g transform="translate(141 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><path class="rbt-sw rbt-e-x rbt-l rbt-l-glow" stroke-width="5" d="M93 86l14 14M107 86l-14 14M133 86l14 14M147 86l-14 14"/></g></g></g>
-<g class="rbt-a-mouth rbt-o-mouth"><path class="rbt-sw rbt-m-smile rbt-l rbt-l-glow" stroke-width="3.5" d="M114 109q6 5 12 0"/><circle class="rbt-sw rbt-m-o rbt-glow" cx="120" cy="110" r="4"/><path class="rbt-sw rbt-m-open rbt-accent" d="M111 106h18a9 9 0 0 1-18 0z"/><path class="rbt-sw rbt-m-flat rbt-l rbt-l-glow" stroke-width="3.5" d="M115 113h10"/><path class="rbt-sw rbt-m-grin rbt-accent" d="M109 104h22a11 11 0 0 1-22 0z"/><path class="rbt-sw rbt-m-side rbt-l rbt-l-glow" stroke-width="3.5" d="M114 111q6 1 11 -3"/><path class="rbt-sw rbt-m-zig rbt-l rbt-l-glow" stroke-width="3" d="M108 112l5 -4l5 4l5 -4l5 4l4 -4"/><g class="rbt-sw rbt-m-voice rbt-glow"><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="105.5" y="105.5" width="4" height="7" rx="2"/><rect class="rbt-v rbt-v2" style="transform-origin:120px 109px" x="111.5" y="103.0" width="4" height="12" rx="2"/><rect class="rbt-v rbt-v3" style="transform-origin:120px 109px" x="117.5" y="101.5" width="4" height="15" rx="2"/><rect class="rbt-v rbt-v4" style="transform-origin:120px 109px" x="123.5" y="103.5" width="4" height="11" rx="2"/><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="129.5" y="105.5" width="4" height="7" rx="2"/></g></g>
+<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-open rbt-glow"><rect x="93" y="82" width="14" height="22" rx="7"/><rect x="133" y="82" width="14" height="22" rx="7"/></g><path class="rbt-sw rbt-e-closed rbt-l rbt-l-glow" stroke-width="4.5" d="M91 92q9 8 18 0M131 92q9 8 18 0"/><path class="rbt-sw rbt-e-happy rbt-l rbt-l-glow" stroke-width="5.5" d="M91 98q9 -14 18 0M131 98q9 -14 18 0"/><g class="rbt-sw rbt-e-heart rbt-accent"><g transform="translate(99 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g><g transform="translate(141 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><path class="rbt-sw rbt-e-x rbt-l rbt-l-glow" stroke-width="5" d="M93 86l14 14M107 86l-14 14M133 86l14 14M147 86l-14 14"/><g class="rbt-sw rbt-e-sad rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V83L88 97ZM152 80H129V83L152 97Z"/><path class="rbt-tear" style="transform-origin:97px 108px" fill="#BDE6FF" d="M97 104q6 8 0 11q-6 -3 0 -11z"/></g><g class="rbt-sw rbt-e-angry rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V97L88 83ZM152 80H129V97L152 83Z"/></g><g class="rbt-sw rbt-e-wink"><rect class="rbt-glow" x="93" y="82" width="14" height="22" rx="7"/><path class="rbt-l rbt-l-glow" stroke-width="5.5" d="M131 97q9 -13 18 0"/></g></g></g></g>
+<g class="rbt-a-mouth rbt-o-mouth"><path class="rbt-sw rbt-m-smile rbt-l rbt-l-glow" stroke-width="3.5" d="M114 109q6 5 12 0"/><circle class="rbt-sw rbt-m-o rbt-glow" cx="120" cy="110" r="4"/><path class="rbt-sw rbt-m-open rbt-accent" d="M111 106h18a9 9 0 0 1-18 0z"/><path class="rbt-sw rbt-m-flat rbt-l rbt-l-glow" stroke-width="3.5" d="M115 113h10"/><path class="rbt-sw rbt-m-grin rbt-accent" d="M109 104h22a11 11 0 0 1-22 0z"/><path class="rbt-sw rbt-m-side rbt-l rbt-l-glow" stroke-width="3.5" d="M114 111q6 1 11 -3"/><path class="rbt-sw rbt-m-zig rbt-l rbt-l-glow" stroke-width="3" d="M108 112l5 -4l5 4l5 -4l5 4l4 -4"/><g class="rbt-sw rbt-m-voice rbt-glow"><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="105.5" y="105.5" width="4" height="7" rx="2"/><rect class="rbt-v rbt-v2" style="transform-origin:120px 109px" x="111.5" y="103.0" width="4" height="12" rx="2"/><rect class="rbt-v rbt-v3" style="transform-origin:120px 109px" x="117.5" y="101.5" width="4" height="15" rx="2"/><rect class="rbt-v rbt-v4" style="transform-origin:120px 109px" x="123.5" y="103.5" width="4" height="11" rx="2"/><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="129.5" y="105.5" width="4" height="7" rx="2"/></g><path class="rbt-sw rbt-m-frown rbt-l rbt-l-glow" stroke-width="3.5" d="M112 114q8 -7 16 0"/><ellipse class="rbt-sw rbt-m-wow rbt-accent" cx="120" cy="110" rx="6" ry="7"/><g class="rbt-sw rbt-m-read rbt-l"><path class="rbt-l-glow" stroke-width="3" d="M116 114q4 3 8 0"/><path stroke="#FFF6E3" stroke-width="3" d="M116 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM156 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM116 97q4 -4 8 0"/></g></g>
 </g></g>
 <g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
-<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><g class="rbt-sw rbt-pr-lens"><g transform="rotate(136 174 184)"><path class="rbt-l" stroke="#8794C2" stroke-width="8" d="M174 184L164 173"/><circle class="rbt-screen" cx="147" cy="155" r="23" stroke="#A9B5DA" stroke-width="6"/><rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/><path class="rbt-l" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M132 148q3 -8 10 -10"/></g></g><g class="rbt-sw rbt-pr-mug"><g class="rbt-mug" style="transform-origin:174px 184px"><g transform="rotate(-68 174 184)"><path class="rbt-steam rbt-l rbt-l-prop" stroke-width="3.5" d="M157 158q-5 -6 0 -12t0 -12M169 158q-5 -6 0 -12t0 -12"/><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M176 171q10 0 8 9q-2 7 -9 7"/><path class="rbt-prop-f" d="M149 164h28v22a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z"/><path class="rbt-light" d="M149 173h28v7h-28z"/></g></g></g><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><g class="rbt-sw rbt-pr-lens"><g transform="rotate(136 174 184)"><path class="rbt-l" stroke="#8794C2" stroke-width="8" d="M174 184L164 173"/><circle class="rbt-screen" cx="147" cy="155" r="23" stroke="#A9B5DA" stroke-width="6"/><rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/><path class="rbt-l" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M132 148q3 -8 10 -10"/></g></g><g class="rbt-sw rbt-pr-mug"><g class="rbt-mug" style="transform-origin:174px 184px"><g transform="rotate(-68 174 184)"><path class="rbt-steam rbt-l rbt-l-prop" stroke-width="3.5" d="M157 158q-5 -6 0 -12t0 -12M169 158q-5 -6 0 -12t0 -12"/><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M176 171q10 0 8 9q-2 7 -9 7"/><path class="rbt-prop-f" d="M149 164h28v22a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z"/><path class="rbt-light" d="M149 173h28v7h-28z"/></g></g></g><g class="rbt-sw rbt-pr-ok"><rect class="rbt-hand" transform="rotate(66 174 184)" x="169" y="165" width="10" height="20" rx="5"/></g><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
 </g></g>
 <g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>
 <g class="rbt-pose rbt-p-fr"><rect class="rbt-a-fr rbt-o-fr rbt-shade" x="123" y="199" width="28" height="17" rx="8.5"/></g>
@@ -294,5 +477,13 @@
 <g class="rbt-sw rbt-pr-music"><g transform="translate(26 72) scale(1)"><g class="rbt-r rbt-r1"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-r rbt-r2"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-r rbt-r3"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-r rbt-r4"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g></g>
 <g class="rbt-sw rbt-pr-love"><g transform="translate(26 72) scale(1)"><g class="rbt-r rbt-r1"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-r rbt-r2"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-r rbt-r3"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-r rbt-r4"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g></g>
 <g class="rbt-sw rbt-pr-error"><g fill="#8E97B3"><g transform="translate(112 44)"><circle class="rbt-sm rbt-sm1" r="8" opacity=".6"/></g><g transform="translate(122 40)"><circle class="rbt-sm rbt-sm2" r="8" opacity=".6"/></g><g transform="translate(116 34)"><circle class="rbt-sm rbt-sm3" r="8" opacity=".6"/></g></g><g class="rbt-warn" style="transform-origin:206px 40px"><path class="rbt-accent rbt-l-accent" stroke-width="8" stroke-linejoin="round" d="M206 22l19 32h-38z"/><path class="rbt-light" d="M202.5 28h7l-1.4 15h-4.2z"/><circle class="rbt-light" cx="206" cy="49.5" r="3.4"/></g></g>
+<g class="rbt-sw rbt-pr-rain"><path class="rbt-prop-f" d="M188 34a11 11 0 0 1 3-21a15 15 0 0 1 28 1a10 10 0 0 1 3 20z"/><g class="rbt-l rbt-l-prop" stroke-width="3.5"><path class="rbt-drop rbt-drop1" d="M193 42v6"/><path class="rbt-drop rbt-drop2" d="M205 46v6"/><path class="rbt-drop rbt-drop3" d="M217 42v6"/></g></g>
+<g class="rbt-sw rbt-pr-steam" fill="#9AA3BF"><g transform="translate(46 84)"><circle class="rbt-pl" r="8" opacity=".6"/></g><g transform="translate(46 84)"><circle class="rbt-pl rbt-pb" r="8" opacity=".6"/></g><g transform="translate(194 84)"><circle class="rbt-pr" r="8" opacity=".6"/></g><g transform="translate(194 84)"><circle class="rbt-pr rbt-pb" r="8" opacity=".6"/></g></g>
+<g class="rbt-sw rbt-pr-shock rbt-l rbt-l-accent" stroke-width="5"><path d="M46 58L34 48M64 36L56 22M38 82L23 79"/><path d="M194 58L206 48M176 36L184 22M202 82L217 79"/></g>
+<g class="rbt-sw rbt-pr-ok"><g class="rbt-badge" style="transform-origin:208px 36px"><circle fill="#2FBF8A" cx="208" cy="36" r="20"/><path class="rbt-check rbt-l" stroke="#fff" stroke-width="6" pathLength="1" stroke-dasharray="1 1.2" d="M199 37l7 7l12 -14"/></g></g>
+<g class="rbt-sw rbt-pr-no"><g class="rbt-badge" style="transform-origin:208px 36px"><circle class="rbt-accent" cx="208" cy="36" r="20"/><path class="rbt-l" stroke="#fff" stroke-width="6" d="M200.5 28.5l15 15m0 -15l-15 15"/></g></g>
+<g class="rbt-sw rbt-pr-book"><g class="rbt-a-book"><path class="rbt-light" d="M120 162q-16 -9 -36 -4v32h72v-32q-20 -5 -36 4z"/><path class="rbt-page" style="transform-origin:120px 170px" fill="#E9DCC0" d="M120 162q14 -13 32 -10v30h-32z"/><path class="rbt-accent" d="M120 168q-18 -9 -40 -4v34q22 -5 40 4q18 -9 40 -4v-34q-22 -5 -40 4z"/><path class="rbt-l" stroke="#1E2943" stroke-opacity=".25" stroke-width="3" d="M120 169v31"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="3.5" d="M133 177q8 -3 15 -2M133 185q5 -2 10 -2"/></g></g>
+<g class="rbt-sw rbt-pr-game"><g class="rbt-a-pad rbt-o-torso"><path class="rbt-prop-f" d="M100 163h40q12 0 15 16q3 17 -7 17q-6 0 -11 -9h-34q-5 9 -11 9q-10 0 -7 -17q3 -16 15 -16z"/><path class="rbt-light" d="M99 168h5v4h4v5h-4v4h-5v-4h-4v-5h4z"/><circle class="rbt-btn rbt-accent" cx="135" cy="178" r="3.6"/><circle class="rbt-btn rbt-btn2 rbt-glow" cx="142" cy="171" r="3.6"/></g></g><g class="rbt-sw rbt-pr-game"><g transform="translate(26 72) scale(1)"><g class="rbt-r rbt-r1"><path class="rbt-prop-f" d="M-3 -9h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-r rbt-r2"><path class="rbt-prop-f" d="M-3 -9h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-r rbt-r3"><path class="rbt-prop-f" d="M-3 -9h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-r rbt-r4"><path class="rbt-prop-f" d="M-3 -9h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/></g></g></g>
+<g class="rbt-sw rbt-pr-charge"><path class="rbt-l rbt-l-limb" stroke-width="6" d="M84 194C62 194 66 170 44 176S30 214 6 210"/><path class="rbt-flow rbt-l rbt-l-glow" stroke-width="2.5" stroke-dasharray="6 18" d="M6 210C30 214 22 182 44 176S62 194 84 194"/><rect class="rbt-limb" x="74" y="185" width="16" height="18" rx="5"/><rect class="rbt-screen" x="176" y="20" width="50" height="28" rx="8"/><rect class="rbt-screen" x="228" y="28" width="5" height="12" rx="2.5"/><rect class="rbt-b rbt-b1 rbt-glow" x="182" y="26" width="7.5" height="16" rx="2.5"/><rect class="rbt-b rbt-b2 rbt-glow" x="192" y="26" width="7.5" height="16" rx="2.5"/><rect class="rbt-b rbt-b3 rbt-glow" x="202" y="26" width="7.5" height="16" rx="2.5"/><rect class="rbt-b rbt-b4 rbt-glow" x="212" y="26" width="7.5" height="16" rx="2.5"/><path class="rbt-bolt" style="transform-origin:206px 68px" fill="#FFC93D" stroke="#EE9328" stroke-width="2" stroke-linejoin="round" d="M209 54l-12 16h8l-3 13l13 -17h-8z"/></g>
 </g>
 </svg>

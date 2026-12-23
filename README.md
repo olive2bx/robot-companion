@@ -18,8 +18,18 @@ Petit robot animé en SVG pour une application companion. Fond transparent, anim
 | Pause café | `pause-cafe` | `svg/robot-pause-cafe.svg` | boit une tasse fumante |
 | Aimer | `aimer` | `svg/robot-aimer.svg` | yeux en cœur |
 | Erreur | `erreur` | `svg/robot-erreur.svg` | yeux en croix, fumée, alerte |
+| Triste | `triste` | `svg/robot-triste.svg` | larme, nuage de pluie |
+| Colère | `colere` | `svg/robot-colere.svg` | tape des pieds, vapeur aux oreilles |
+| Surpris | `surpris` | `svg/robot-surpris.svg` | sursaute, bouche bée |
+| Valider | `valider` | `svg/robot-valider.svg` | pouce levé, clin d'œil, coche |
+| Refuser | `refuser` | `svg/robot-refuser.svg` | bras croisés, fait non de la tête |
+| Lire | `lire` | `svg/robot-lire.svg` | lunettes et livre, tourne les pages |
+| Jouer | `jouer` | `svg/robot-jouer.svg` | manette de jeu |
+| Recharger | `recharger` | `svg/robot-recharger.svg` | branché, batterie qui se remplit |
+| Courir | `courir` | `svg/robot-courir.svg` | court sur place, traits de vitesse |
+| Méditer | `mediter` | `svg/robot-mediter.svg` | lévite, halo |
 
-`svg/robot-complet.svg` réunit les 14 actions, avec transitions.
+`svg/robot-complet.svg` réunit les 24 actions, avec transitions.
 
 Ouvrir `apercu.html` dans un navigateur pour voir le robot changer d'action.
 

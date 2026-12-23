@@ -34,7 +34,7 @@
 <g transform="translate(0 14)">
 <ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
 <g class="rbt-a-hop">
-<g class="rbt-l rbt-l-limb" stroke-width="10"><path d="M105 190v14M135 190v14"/></g>
+<g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
 <g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
 <rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
 <rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
