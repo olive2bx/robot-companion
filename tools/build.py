@@ -1,5 +1,6 @@
-"""Génère svg/*.svg et apercu.html. Usage : python3 tools/build.py"""
-import math, os
+"""Génère svg/*.svg et apercu.html. Usage : python3 tools/build.py
+Fichier allégé : python3 tools/build.py --seulement attendre,dormir,alarme  ->  svg/robot-leger.svg"""
+import math, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.makedirs("svg", exist_ok=True)
 STATES={'attendre':'Robot qui attend','dormir':'Robot qui dort','interpeller':'Robot qui interpelle','travailler':'Robot qui travaille'}
@@ -1043,6 +1044,210 @@ FRONT={'guitare':'<g class="rbt-sw rbt-ft-guitar"><g transform="rotate(-24 110 1
 RAIN=((14,60,0),(30,120,-.3),(48,170,-.55),(22,180,-.15),(228,120,-.4),(214,170,-.1),(236,70,-.65),(44,80,-.7))
 BACK['parapluie']='<g class="rbt-sw rbt-bk-umbrella"><g class="rbt-l rbt-l-prop" stroke-width="3.5">'+''.join(f'<path class="rbt-ra" style="animation-delay:{d}s" d="M{x} {y}v9"/>' for x,y,d in RAIN)+'</g><g class="rbt-umb" style="transform-origin:185px 126px"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M185 134L163 8"/><g transform="translate(12 4) scale(.93) rotate(-10 160 40)"><path class="rbt-accent" d="M72 46a84 52 0 0 1 168 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0z"/><path fill="#fff" opacity=".28" d="M128 46Q130 10 156 -6Q182 10 184 46q-14 -11 -28 0q-14 -11 -28 0z"/></g></g></g>'
 USE.update({'telecharger':('open','smile'),'alarme':('open','open'),'proteger':('angry','smile'),'presenter':('open','voice'),'cuisiner':('open','smile'),'arroser':('happy','smile'),'guitare':('happy','grin'),'parapluie':('open','smile'),'froid':('open','zig'),'anniversaire':('happy',('grin','o'))})
+# --- Grammaire compacte -----------------------------------------------------
+# act() décrit une action : visage, position des mains (coordonnées), mouvements et accessoires.
+KF={'rot':'0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}',
+'mx':'0%,to{transform:translateX(var(--a))}50%{transform:translateX(var(--b))}',
+'my':'0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}',
+'sc':'0%,to{transform:scale(var(--a))}50%{transform:scale(var(--b))}',
+'sx':'0%,to{transform:scaleX(var(--a))}85%{transform:scaleX(var(--b))}',
+'op':'0%,to{opacity:var(--a)}50%{opacity:var(--b)}',
+'spin':'to{transform:rotate(var(--b))}',
+'look':'0%,40%,to{transform:translateX(var(--a))}50%,90%{transform:translateX(var(--b))}',
+'drift':'0%{transform:scale(.4);opacity:0}20%,65%{opacity:1}to{transform:translate(var(--a),var(--b)) scale(1.1);opacity:0}',
+'fall':'0%{transform:translateY(-10px);opacity:0}10%,85%{opacity:1}to{transform:translate(var(--a),var(--b)) rotate(500deg);opacity:0}',
+'pop':'0%,25%{transform:scale(0)}37%{transform:scale(1.2)}45%,92%{transform:scale(1)}to{transform:scale(0)}',
+'flash':'0%,58%,78%,to{transform:scale(0);opacity:0}64%{transform:scale(1.2);opacity:1}',
+'jump':'0%,25%,70%,to{transform:none}47%{transform:translateY(var(--a)) rotate(var(--b))}',
+'throw':'0%,60%,to{transform:none}20%{transform:rotate(var(--a))}32%{transform:rotate(var(--b))}',
+'breathe':'50%{transform:scale(1.015,.98)}','blink':'0%,91%,to{transform:none}95%{transform:scaleY(.08)}'}
+KF['juggle']='0%{transform:translate(-58px,152px)}10%{transform:translate(-40px,80px)}25%{transform:translate(0,10px)}40%{transform:translate(40px,80px)}50%{transform:translate(58px,152px)}60%{transform:translate(40px,100px)}75%{transform:translate(0,36px)}90%{transform:translate(-40px,100px)}to{transform:translate(-58px,152px)}'
+KF.update({'orbit':'0%{transform:translate(56px,0px)}12.5%{transform:translate(40px,11px)}25%{transform:translate(0px,15px)}37.5%{transform:translate(-40px,11px)}50%{transform:translate(-56px,0px)}62.5%{transform:translate(-40px,-11px)}75%{transform:translate(-0px,-15px)}87.5%{transform:translate(40px,-11px)}to{transform:translate(56px,0)}','eq':'0%,to{transform:scaleY(var(--a))}50%{transform:scaleY(var(--b))}',
+'rope':'0%,to{transform:scaleY(1)}50%{transform:scaleY(-2.6)}',
+'fly':'0%,28%{transform:scale(.6);opacity:0}32%{transform:none;opacity:1}75%{transform:translate(52px,-86px) rotate(-22deg);opacity:1}85%,to{transform:translate(64px,-112px) rotate(-26deg);opacity:0}',
+'puff':'0%,38%{opacity:0}46%,60%{opacity:1}75%,to{opacity:0}',
+'latch':'0%,20%,to{transform:translateY(-10px)}32%,92%{transform:none}',
+'drain':'0%{transform:scale(1)}78%,95%{transform:scale(.05)}to{transform:scale(1)}',
+'fill':'0%{transform:scaleY(.05)}78%,95%{transform:scaleY(1)}to{transform:scaleY(.05)}',
+'flip':'0%,82%{transform:none}96%,to{transform:rotate(180deg)}',
+'toss':'0%,28%{transform:none;opacity:0}30%{opacity:1}42%{transform:translate(28px,-34px) rotate(160deg)}56%{transform:translate(54px,6px) rotate(300deg);opacity:1}64%,to{transform:translate(55px,70px) rotate(360deg);opacity:0}',
+'lid':'0%,34%,78%,to{transform:none}44%,64%{transform:rotate(58deg)}',
+'launch':'0%,8%{transform:none}12%,20%,28%{transform:translateX(-1.5px)}16%,24%,32%{transform:translateX(1.5px)}62%{transform:translateY(-105px);opacity:1}76%,92%{transform:translateY(-165px);opacity:0}93%{transform:none;opacity:0}to{transform:none;opacity:1}',
+'gaze':'0%,32%,92%,to{transform:translateY(4px)}65%,82%{transform:translateY(-9px)}',
+'smoke':'0%,8%{transform:scale(.2);opacity:0}25%{opacity:.9}70%,to{transform:translate(var(--a),var(--b)) scale(1.6);opacity:0}',
+'dart':'0%,28%{transform:translateX(-64px);opacity:0}30%{opacity:1}42%{transform:none}45%{transform:rotate(5deg)}48%,92%{transform:none;opacity:1}to{transform:none;opacity:0}',
+'page':'0%,55%{transform:scaleY(1);opacity:1}72%{transform:scaleY(-.35);opacity:1}76%,96%{transform:scaleY(-.4);opacity:0}97%{transform:scaleY(1);opacity:0}to{transform:scaleY(1);opacity:1}'})
+PARTS={'torso':'.rbt-a-torso','head':'.rbt-a-head','look':'.rbt-a-look','blink':'.rbt-a-blink','ant':'.rbt-a-ant','r':'.rbt-a-ar','l':'.rbt-a-al','hop':'.rbt-a-hop','shadow':'.rbt-shadow','mouth':'.rbt-a-mouth','fl':'.rbt-a-fl','fr':'.rbt-a-fr','bulb':'.rbt-bulb','led':'.rbt-led'}
+UNIT={'rot':'deg','mx':'px','my':'px','look':'px','drift':'px','fall':'px','throw':'deg','spin':'deg','smoke':'px'}
+RULES=[]; USED=set(); DESC=[]
+def anim(k,t,a=0,b=0,d=0,e=None):
+    name='rbt-'+k if k in('breathe','blink') else 'rbt-k-'+k
+    USED.add(k); e=e or ('linear' if k in('spin','drift','fall','blink') else 'ease-in-out')
+    u=UNIT.get(k,''); v=lambda x,u:f'{x}{u}' if isinstance(x,(int,float)) else x
+    ub='deg' if k=='jump' else u; ua='px' if k=='jump' else u
+    vs='' if k in('breathe','blink','pop','flash','rope','fly','puff','latch','drain','fill','flip','toss','lid','launch','gaze','dart','page','juggle','orbit') else f';--a:{v(a,ua)};--b:{v(b,ub)}'
+    return f'animation:{name} {t}s {e} {f"{-d}s " if d else ""}infinite both{vs}'
+def A(inner,k,t,a=0,b=0,o=None,d=0,e=None):
+    """Anime un accessoire ; o est son pivot."""
+    n=f'rbt-ID{len(RULES)}'; org=f';transform-origin:{o[0]}px {o[1]}px' if o else ''
+    RULES.append(f'@ .{n}{{{anim(k,t,a,b,d,e)}{org}}}'); return f'<g class="{n}">{inner}</g>'
+NAMED={'accent','glow','prop-f','shell','light','limb','screen','shade'}
+def F(c): return f'class="rbt-{c}"' if c in NAMED else f'fill="{c}"'
+def cir(x,y,r,c,m=''): return f'<circle {F(c)} cx="{x}" cy="{y}" r="{r}" {m}/>'
+def box(x,y,w,h,r,c,m=''): return f'<rect {F(c)} x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" {m}/>'
+def pth(d,c,m=''): return f'<path {F(c)} d="{d}" {m}/>'
+def lin(d,c,w,m=''):
+    s=f'class="rbt-l rbt-l-{c}"' if c in('accent','glow','prop','limb') else f'class="rbt-l" stroke="{c}"'
+    return f'<path {s} stroke-width="{w}" d="{d}" {m}/>'
+def at(x,y,g,k=1,r=0): return f'<g transform="translate({x} {y}){f" rotate({r})" if r else ""}{f" scale({k})" if k!=1 else ""}">{g}</g>'
+def up(g,t=2.4,pts=((26,72,1),(214,64,.9),(44,34,.7),(202,112,.75))): return ''.join(at(x,y,A(g,'drift',t,5,-34,d=i*t/4),k) for i,(x,y,k) in enumerate(pts))
+def reach(x,y,side):
+    sx,rest=(156,62.1) if side=='r' else (84,117.9)
+    s=math.hypot(x-sx,y-150)/38.47; R=(math.degrees(math.atan2(y-150,x-sx))-rest+180)%360-180
+    assert .4<s<1.45,(x,y,s); return round(R,1),round(s,2)
+def act(id,label,title,desc,eyes,face,r=None,l=None,held='',heldl='',P_='',back='',head_='',front='',torso_='',pose={},css='',sit=False,shift=0,**an):
+    global RULES
+    vis=','.join(f'@ .rbt-e-{e}' for e in (eyes if isinstance(eyes,tuple) else (eyes,)))+(f',@ .rbt-m-{face}' if face!='none' else '')+f',@ .rbt-x-{id}{{opacity:1}}'
+    out=[vis]; pose=dict(pose)
+    if sit: pose.setdefault('torso','translateY(11px)'); pose.update(fl='translateX(-9px)',fr='translateX(9px)')
+    if shift: out.append(f'@ .rbt-a-hop,@ .rbt-shadow{{transform:translateX({shift}px)}}')
+    if pose.pop('noant',0): out.append('@ .rbt-p-ant{opacity:0}')
+    grip={}
+    for side,p,cls,art,hx in (('r',r,'ar',held,174),('l',l,'al',heldl,66)):
+        R,s=reach(*p,side) if p else (0,1)
+        if p: out.append(f'@ .rbt-p-{cls}{{transform:rotate({R}deg) scale({s})}}')
+        if art: grip[side]=f'<g transform="translate({hx} 184) rotate({-R}) scale({1/s:.2f})">{art}</g>'
+    for k,v in pose.items(): out.append(f'@ .rbt-p-{k}{{transform:{v}}}')
+    an.setdefault('torso',('breathe',2.8)); an.setdefault('ant',('rot',2.8,-4,5))
+    if 'open' in eyes: an.setdefault('blink',('blink',3.4))
+    for k,v in an.items():
+        if v: out.append(f'@ {PARTS[k]}{{{anim(*v)}}}')
+    fix=lambda g:g.replace('rbt-ID',f'rbt-{id}-')
+    out+=[fix(x) for x in RULES]; txt='\n'.join(out)+css
+    for k in KF:
+        n='rbt-'+k if k in('breathe','blink') else 'rbt-k-'+k
+        if f'animation:{n} ' in txt: txt+=f'\n@keyframes {n}{{{KF[k]}}}'
+    S[id]=txt+'\n'; RULES=[]
+    for D,g in ((P,P_),(BACK,back),(HELD,grip.get('r')),(HELD_L,grip.get('l')),(HEAD,head_),(FRONT,front),(TORSO,torso_)):
+        if g: D[id]=f'<g class="rbt-sw rbt-x-{id}">{fix(g)}</g>'
+    STATES[id]=title; LABELS[id]=label; USE[id]=(eyes,face); DESC.append((label,id,desc))
+EYES.update({'half':f'<g class="rbt-sw rbt-e-half rbt-glow">{PAIR}'+LID.format('M88 80H152V94H88Z')+'</g>',
+'puppy':'<g class="rbt-sw rbt-e-puppy">'+''.join(cir(x,93,12,'glow')+cir(x,94,7,'screen')+cir(x-3,90,3.5,'#fff')+cir(x+3,97,1.8,'#fff') for x in(99,141))+'</g>',
+'spiral':'<g class="rbt-sw rbt-e-spiral">'+''.join(f'<g transform="translate({x} 93)"><path class="rbt-spi rbt-l rbt-l-glow" stroke-width="3" d="M0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1 -10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1 -18 5"/></g>' for x in(99,141))+'</g>',
+'star':'<g class="rbt-sw rbt-e-star rbt-glow">'+''.join(f'<path transform="translate({x} 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/>' for x in(99,141))+'</g>'})
+M.update({'yawn':'<ellipse class="rbt-sw rbt-m-yawn rbt-accent" cx="120" cy="108" rx="10" ry="9"/>','kiss':'<path class="rbt-sw rbt-m-kiss rbt-l rbt-l-accent" stroke-width="4" d="M117 104q7 0 3 5q6 2 -3 6"/>',
+'tongue':'<g class="rbt-sw rbt-m-tongue"><path class="rbt-l rbt-l-glow" stroke-width="3.5" d="M111 106q9 6 18 0"/><path class="rbt-accent" d="M119 109.5h9v4a4.5 4.5 0 0 1 -9 0z"/></g>'})
+BLUSH=cir(84,107,6.5,'accent','opacity=".55"')+cir(156,107,6.5,'accent','opacity=".55"')
+GOLD='#FFC93D'; NAVY='#33406B'; STEEL='#A9B5DA'; WOOD='#B98352'; BLUE='#6FB7EA'; GREEN='#2FBF8A'; ORANGE='#E8702A'
+HEARTP=pth(HEART,'accent'); NT=NOTE
+HR,HL=(161,182),(79,182)   # mains de part et d'autre d'un objet tenu devant soi
+def check(x,y,t=3): return A(cir(x,y,13,GREEN)+lin(f'M{x-6} {y}l4.5 5l8 -9','#fff',4),'pop',t,o=(x,y))
+def conf(t=2.4): return ''.join(at(x,0,A(box(-4,-2.5,8,5,1.5,c),'fall',t,8,205,d=-d)) for x,y,c,d in CONF)
+# --- Émotions et gestes -----------------------------------------------------
+act('timide','Timide','Robot timide','joues roses, regarde ses pieds','open','smile',r=(127,180),l=(113,180),head_=BLUSH,pose={'eyes':'translate(-6px,6px) scaleY(.75)','head':'rotate(-8deg)'},torso=('rot',3,-3,3),fl=('rot',1.5,0,-14),head=('rot',3,-2,3))
+act('fier','Fier','Robot fier','bombe le torse, médaille d\'or','happy','grin',r=(163,181),l=(77,181),pose={'head':'translateY(-3px) rotate(-4deg)'},torso=('sc',2.4,1,1.05),front=lin('M110 142L118 160M130 142L122 160','accent',6)+cir(120,167,12,GOLD,'stroke="#EE9328" stroke-width="2.5"')+at(120,167,STAR,.55),P_=up(STAR))
+act('bailler','Bâiller','Robot qui bâille','s\'étire, grand bâillement','closed','yawn',r=(188,118),l=(52,118),mouth=('sc',4,.3,1.25),head=('rot',4,4,-7),torso=('sc',4,1,1.04))
+Q=lin('M-6 -6a6.5 6.5 0 1 1 9 6q-3 1.5 -3 5M0 12v.1','prop',4.5)
+# Les mouvements de bras passent par mr / ml (r et l donnent la position des mains).
+_act=act
+def act(*a,mr=None,ml=None,**k):
+    c=k.pop('css','')
+    for sel,v in (('ar',mr),('al',ml)):
+        if v: c+=f'\n@ .rbt-a-{sel}{{{anim(*v)}}}'
+    _act(*a,css=c,**k)
+act('perplexe','Perplexe','Robot perplexe','hausse les épaules, « ? »','open','side',r=(193,142),l=(47,142),P_=up(Q,3),head=('rot',3,-8,8),mr=('rot',3,6,-8),ml=('rot',3,-6,8),look=('look',3,-5,5))
+rays=''.join(lin('M0 -23v-7',GOLD,4,f'transform="rotate({a})"') for a in(-120,-60,0,60,120))
+act('idee','Idée','Robot qui a une idée','ampoule qui s\'allume, doigt levé','open','grin',r=(192,128),l=(62,180),held=box(-4.5,-22,9,20,4.5,'shell','stroke="#EE9328" stroke-width="2"'),pose={'eyes':'translate(3px,-4px)'},hop=('jump',2.4,-9,0),mr=('rot',2.4,8,-8),
+ P_=at(207,34,A(cir(0,0,17,'#FFE27A','stroke="#EE9328" stroke-width="2"')+box(-7,15,14,10,3,'#8794C2')+lin('M-5 3l5 -6l5 6v10','#EE9328',2.5),'op',2.4,.35,1)+A(rays,'op',2.4,0,1)))
+ghost=pth('M-18 24V-4a18 20 0 0 1 36 0V24q-5 -7 -9 0q-5 -7 -9 0q-5 -7 -9 0q-5 -7 -9 0z','#F4F6FF','stroke="#A9B5DA" stroke-width="2.5"')+cir(-6,-4,3,'screen')+cir(6,-4,3,'screen')+cir(0,6,3.5,'screen')
+act('peur','Peur','Robot effrayé','tremble devant un petit fantôme','open','zig',r=(163,122),l=(77,122),shift=-22,pose={'eyes':'translateX(6px) scale(1.12)'},torso=('mx',.12,-1.2,1.2),ant=('rot',.2,-6,6),P_=at(208,82,A(ghost,'my',2.4,8,-10)))
+act('ennui','Ennui','Robot qui s\'ennuie','soupire, tête dans la main','half','flat',r=(165,130),l=(72,184),pose={'head':'translateY(3px) rotate(12deg)','ant':'rotate(24deg)'},look=('look',5,-6,6),torso=('sc',5,1,.98),fl=('rot',.9,0,-14),head=('rot',5,0,2),P_=''.join(A(cir(200+i*13,44,4,'prop-f'),'op',2.4,.1,1,d=2-i*.35) for i in range(3)))
+act('calin','Câlin','Robot qui veut un câlin','ouvre grand les bras','happy','smile',r=(195,146),l=(45,146),head_=BLUSH,mr=('rot',1.8,-16,14),ml=('rot',1.8,16,-14),torso=('rot',1.8,-3,3),P_=up(HEARTP))
+act('applaudir','Applaudir','Robot qui applaudit','bat des mains','happy','grin',r=(131,164),l=(109,164),mr=('rot',.36,-26,2),ml=('rot',.36,26,-2),head=('rot',1.4,-4,4),hop=('my',.72,0,-3),P_=''.join(A(lin(d,'accent',4.5),'op',.36,1,0) for d in('M94 146l-9 -7M146 146l9 -7',))+up(STAR,2,((30,90,.8),(210,84,.8))))
+spk=pth('M-14 -5h7l9 -8v26l-9 -8h-7z','prop-f')
+act('silence','Silence','Robot qui demande le silence','doigt sur la bouche','half','o',r=(131,135),l=(64,182),held=box(-15,-30,9,25,4.5,'shell','stroke="#EE9328" stroke-width="2"'),head=('rot',2.8,-3,3),mr=('rot',1.4,-3,3),P_=at(206,38,A(spk+lin('M9 -6l12 12M21 -6l-12 12','accent',4),'sc',1.4,1,1.1)))
+act('malade','Malade','Robot malade','thermomètre et poche de glace','half','zig',r=(158,186),l=(82,186),sit=True,pose={'noant':1,'head':'translateY(3px) rotate(5deg)'},head_=BLUSH+pth('M92 58q-6 -30 26 -32q34 0 30 32q-28 8 -56 0z','#8CCBF2')+box(110,17,20,11,4,NAVY)+lin('M104 40q8 -6 16 -3','#fff',3.5)+lin('M126 113L156 125','#fff',7)+lin('M126 113L144 120','accent',3),torso=('sc',3.4,1,1.03),head=('rot',3.4,-3,3))
+orbit=''.join(at(120,46,A(at(0,0,STAR,.75),'orbit',2.5,d=i*.5,e='linear')) for i in range(5))
+act('etourdi','Étourdi','Robot étourdi','yeux en spirale, étoiles qui tournent','spiral','zig',r=(180,178),l=(60,178),head=('rot',1.8,-9,9),torso=('rot',1.8,6,-6),mr=('rot',1.8,-12,12),ml=('rot',1.8,-12,12),P_=orbit,css='\n@ .rbt-spi{animation:rbt-k-spin 1.2s linear infinite;--b:360deg}')
+act('depite','Dépité','Robot dépité','se cache le visage dans la main','closed','frown',r=(139,103),l=(70,184),pose={'head':'translateY(6px) rotate(6deg)','ant':'rotate(30deg)'},head=('rot',2.4,-3,3),mr=('rot',2.4,-2,2),torso=('sc',3,1,.97),P_=at(58,58,A(pth(TEAR,'#8CCBF2'),'drift',2,0,26),1.4))
+act('supplier','Supplier','Robot qui supplie','grands yeux, mains jointes','puppy','frown',r=(124,164),l=(116,164),pose={'torso':'translateY(6px)','head':'rotate(-6deg)','ant':'rotate(-26deg)'},mr=('rot',.7,-4,5),ml=('rot',.7,4,-5),head=('rot',2.8,-3,4))
+shades=lin('M78 84h84',NAVY,5)+''.join(pth(f'M{x} 82h34v9q-2 14 -17 14t-17 -14z',NAVY,'stroke="#FF6B5E" stroke-width="3"')+lin(f'M{x+8} 88l7 9','#fff',3,'opacity=".7"') for x in(82,124))
+act('cool','Cool','Robot cool','lunettes de soleil, bras croisés','none','side',r=(116,168),l=(121,175),head_=A(shades,'my',4,0,-3),head=('rot',2,-5,5),fr=('rot',1,0,14),P_=A(at(172,74,STAR,1.1),'flash',4,o=(172,74)))
+act('bisou','Bisou','Robot qui envoie un bisou','souffle un cœur','wink','kiss',r=(150,128),l=(64,182),head_=BLUSH,head=('rot',2.4,-3,6),mr=('rot',2.4,-8,24),P_=''.join(at(172,112+i*8,A(HEARTP,'drift',2.4,46,-44-i*12,d=i*.8),1.1-i*.2) for i in range(3)))
+# --- Costumes et métiers ----------------------------------------------------
+hat=pth('M62 62Q66 20 120 14Q174 20 178 62Q120 38 62 62Z',NAVY)+lin('M66 58Q120 36 174 58',GOLD,3.5)+cir(120,32,8,'light')+box(115,38,10,6,2,'light')+cir(117,32,2,'screen')+cir(123,32,2,'screen')
+act('pirate','Pirate','Robot pirate','tricorne, cache-œil et sabre','open','grin',r=(190,146),l=(66,180),pose={'noant':1},head_=hat+lin('M66 74L172 104',NAVY,4)+cir(100,92,13,NAVY,'stroke="#5B6A97" stroke-width="2"'),held=lin('M0 -8Q16 -40 4 -68',STEEL,8)+lin('M-10 -8h20',GOLD,6)+lin('M0 -4v12',WOOD,6),mr=('rot',1.4,-14,16),torso=('rot',1.4,-3,3))
+wrap=f'<path fill="{NAVY}" fill-rule="evenodd" d="M97 53h46a36 36 0 0 1 36 36v10a36 36 0 0 1 -36 36H97a36 36 0 0 1 -36 -36V89a36 36 0 0 1 36 -36zM86 76a10 10 0 0 0 -10 10v12a10 10 0 0 0 10 10h68a10 10 0 0 0 10 -10V86a10 10 0 0 0 -10 -10z"/>'
+shur=pth('M0 -12L3.5 -3.5L12 0L3.5 3.5L0 12L-3.5 3.5L-12 0L-3.5 -3.5Z','#8794C2')+cir(0,0,2.5,'screen')
+act('ninja','Ninja','Robot ninja','cagoule, sabre au dos, shurikens','angry','none',r=(188,150),l=(110,170),pose={'noant':1,'torso':'rotate(-4deg)'},torso_=lin('M60 118L170 196',STEEL,6)+lin('M44 107L66 122',NAVY,8),head_=wrap+A(pth('M64 66L40 56L46 68L36 80L64 74Z','accent'),'rot',.6,-6,8,(64,70)),mr=('throw',1.2,-50,10),P_=''.join(at(182,146,A(A(shur,'spin',.4,0,360),'drift',1.2,50,y,d=d)) for y,d in((-14,.75),(4,.15))))
+cape=pth('M92 136h56q26 34 40 66q-20 10 -34 0q-17 10 -34 0q-17 10 -34 0q-14 10 -34 0q14 -32 40 -66z','#D9483C')
+act('super-heros','Super-héros','Robot super-héros','cape au vent, poing levé','open','smile',r=(184,112),l=(76,182),torso_=A(cape,'rot',.9,-4,5,(120,136)),front=pth('M120 149l20 10l-20 24l-20 -24z',GOLD,'stroke="#D9483C" stroke-width="3" stroke-linejoin="round"')+pth('M121 155l-8 11h6l-2 9l9 -12h-6z','#D9483C'),hop=('my',2,-6,-15),shadow=('sc',2,.85,.68),fl=('rot',1,-6,8),fr=('rot',1,8,-6),head=('rot',2,-3,4),pose={'torso':'rotate(5deg)'})
+stars=''.join(A(at(x,y,STAR,k),'op',2.2,.15,1,d=d) for x,y,k,d in((22,30,.7,0),(38,120,.5,.6),(216,130,.6,1.1),(20,190,.5,1.5),(224,190,.4,.3)))
+planet=cir(206,20,14,'#E98F6B')+lin('M184 27Q206 32 228 12','#FFE27A',4)
+act('astronaute','Astronaute','Robot astronaute','flotte en apesanteur','open','smile',r=(192,140),l=(50,164),pose={'noant':1},back=stars+planet,torso_=box(76,136,88,54,14,STEEL),head_=cir(120,92,74,'#BFD4FF','opacity=".2"')+cir(120,92,74,'none','stroke="#A9B5DA" stroke-width="5"')+lin('M68 66Q78 44 98 34','#fff',6,'opacity=".8"'),hop=('my',4,-4,-13),shadow=('sc',4,.75,.6),torso=('rot',5,-7,7),mr=('rot',3,-10,14),ml=('rot',3.4,-12,10),fl=('rot',2.6,-8,10),fr=('rot',2.2,8,-8))
+crown=pth('M80 60L74 22L98 40L120 12L142 40L166 22L160 60Q120 70 80 60Z',GOLD,'stroke="#EE9328" stroke-width="2.5" stroke-linejoin="round"')+cir(120,48,5,'accent')+cir(97,50,4,'glow')+cir(143,50,4,'glow')
+act('roi','Roi','Robot roi','couronne, sceptre et cape','half','smile',r=(187,158),l=(66,182),pose={'noant':1,'head':'rotate(-3deg)'},head_=crown,torso_=pth('M90 136h60l24 70H66z','#8C3FA0')+pth('M66 200h108v9H66z','#fff','stroke="#A9B5DA" stroke-width="1.5"'),held=lin('M0 46V-30',GOLD,6)+cir(0,-38,10,'accent','stroke="#FFC93D" stroke-width="3.5"'),mr=('rot',3,-3,4),P_=A(at(196,86,STAR,.9),'flash',3,o=(196,86)))
+bat=pth('M0 -3q4 -9 6 -3q8 -6 16 2q-8 0 -9 6q-6 -3 -9 3l-4 3l-4 -3q-3 -6 -9 -3q-1 -6 -9 -6q8 -8 16 -2q2 -6 6 3z','#6B4FA0')
+act('halloween','Halloween','Robot d\'Halloween','chapeau de sorcière et citrouille','wink','grin',r=HR,l=HL,pose={'noant':1},head_=pth('M88 58Q104 8 142 -4Q134 14 152 58Z','#6B4FA0')+pth('M91 48Q120 56 149 48L152 59H87Z',ORANGE)+'<ellipse fill="#573E87" cx="120" cy="60" rx="58" ry="8"/>',P_=''.join(at(x,y,A(A(bat,'sc',.5,1,.7),'my',2,-6,8,d=d)) for x,y,d in((30,56,0),(212,42,1)))+A('<ellipse fill="#C95A1E" cx="102" cy="184" rx="18" ry="20"/><ellipse fill="#C95A1E" cx="138" cy="184" rx="18" ry="20"/><ellipse fill="#E8702A" cx="120" cy="184" rx="21" ry="22"/>'+lin('M120 163q0 -8 7 -10',GREEN,6)+A(pth('M102 178l7 -9l6 9zM125 178l6 -9l7 9zM101 187h38q-4 11 -9 9l-3 -5l-5 6l-5 -6l-5 5q-8 2 -11 -9z','#FFE27A'),'op',.7,1,.55),'rot',2,-3,3,(120,204)))
+flask=pth('M-6 -34h12v12l15 26a6 6 0 0 1 -5 9h-32a6 6 0 0 1 -5 -9l15 -26z','#DCE8FF','opacity=".9" stroke="#8794C2" stroke-width="2.5"')+pth('M-13 -7h26l7 11a5 5 0 0 1 -4 7h-32a5 5 0 0 1 -4 -7z',GREEN)
+act('scientifique','Scientifique','Robot scientifique','fiole qui bouillonne','open','o',r=(190,156),l=(56,172),head_=lin('M64 84h112',NAVY,6)+''.join(cir(x,93,17,'none',f'stroke="{STEEL}" stroke-width="5"') for x in(99,141)),held=flask,heldl=box(-5,-34,10,38,5,'#DCE8FF','stroke="#8794C2" stroke-width="2"')+box(-4,-14,8,17,4,'accent'),pose={'eyes':'translateX(4px)'},mr=('rot',.8,-5,7),ml=('rot',2,-5,5),P_=''.join(at(190+x,120,A(cir(0,0,r,GREEN,'opacity=".75"'),'drift',1.8,x,-52,d=d)) for x,r,d in((-6,5,0),(4,7,.6),(9,4,1.2))))
+flame=lambda x,y,k:at(x,y,A(pth('M0 0q-17 -3 -15 -19q2 -11 9 -18q0 7 5 9q0 -14 9 -21q-1 12 7 21q7 12 0 21q-5 8 -15 7z','accent')+pth('M1 -1q-9 -2 -8 -12q3 -7 8 -13q8 9 8 16q-1 8 -8 9z','#FFC93D'),'sc',.4,.9,1.1),k)
+act('pompier','Pompier','Robot pompier','casque, lance à eau, petit feu','open','side',r=(180,152),l=(120,176),shift=-34,pose={'eyes':'translateX(7px)'},head_=pth('M74 62a46 36 0 0 1 92 0z','#D9483C')+box(58,57,124,9,4.5,'#B93A30')+pth('M120 30l12 6v10q-2 9 -12 13q-10 -4 -12 -13V36z',GOLD),held=lin('M-44 24Q-20 14 0 0','#D9483C',7)+lin('M0 0l18 4','#8794C2',10),mr=('rot',.3,-2,2),P_=flame(214,217,1)+''.join(at(172,150,A(cir(0,0,4.5,BLUE),'drift',.9,42,38+i*4,d=i*.18)) for i in range(5)))
+easel=lin('M176 118l-10 98M218 118l10 98',WOOD,5)+box(162,42,70,80,4,'#fff',f'stroke="{WOOD}" stroke-width="4"')
+act('peindre','Peindre','Robot peintre','béret, palette et chevalet','open','side',r=(182,122),l=(66,172),shift=-34,pose={'noant':1,'eyes':'translateX(6px)'},head_='<ellipse class="rbt-accent" cx="112" cy="50" rx="50" ry="17" transform="rotate(-8 112 50)"/>'+lin('M112 34v-8','accent',6),held=lin('M-10 16L10 -14',WOOD,5)+lin('M10 -14l5 -7','accent',7),heldl='<ellipse fill="#B98352" cx="-6" cy="-6" rx="21" ry="15"/>'+cir(-16,-9,4,'accent')+cir(-7,-14,4,GOLD)+cir(4,-11,4,GREEN),mr=('rot',1,-6,9),P_=easel+''.join(A(lin(d,c,8),'sx',5,.05,1,(172,60)) for d,c in(('M175 104Q190 86 222 102',GREEN),('M176 78q14 -10 26 -2',BLUE)))+A(cir(212,64,9,GOLD),'pop',5,o=(212,64)))
+act('servir','Servir','Robot serveur','plateau et cloche, nœud papillon','happy','smile',r=(190,138),l=(108,168),front=pth('M120 146l-15 -9v18zM120 146l15 -9v18z','#D9483C')+cir(120,146,4,'#B93A30'),held='<ellipse fill="#8794C2" cx="8" cy="-12" rx="34" ry="5"/>'+at(8,-14,A(pth('M-23 0a23 21 0 0 1 46 0z',STEEL)+cir(0,-23,4,'#8794C2')+lin('M-13 -7q3 -7 9 -9','#fff',3),'my',2.8,0,-12)),torso=('rot',2.8,0,5),head=('rot',2.8,-2,5))
+act('diplome','Diplôme','Robot diplômé','toque carrée et confettis','star','grin',r=(188,126),l=(56,140),pose={'noant':1},head_=pth('M88 46h64v16q-32 9 -64 0z','#46527A')+pth('M120 20L182 40L120 60L58 40Z',NAVY)+A(lin('M120 40L168 48V66',GOLD,3.5)+cir(168,69,5,GOLD),'rot',1.2,-3,4,(120,40)),held=at(0,-6,box(-24,-7,48,14,7,'light',f'stroke="{STEEL}" stroke-width="2"')+box(-4,-8,8,16,2,'accent'),1,-20),hop=('my',.8,0,-9),mr=('rot',.8,-8,8),ml=('rot',.8,8,-8),P_=conf())
+# --- Loisirs et sports ------------------------------------------------------
+wheels=''.join(cir(x,221,5,NAVY)+cir(x,221,2,'#fff') for x in(92,148))
+act('skate','Skate','Robot en skate','roule et tente un ollie','open','grin',r=(194,142),l=(46,142),pose={'eyes':'translateX(5px)','torso':'rotate(4deg)'},hop=('jump',2.4,-24,-12),shadow=('sc',2.4,1,.8),css='\n@ .rbt-a-hop{transform-origin:120px 216px}',mr=('rot',2.4,8,-22),ml=('rot',2.4,-8,22),P_=A(lin('M70 210q6 6 16 6h68q10 0 16 -6','accent',6)+wheels,'jump',2.4,-24,-12,(120,216)),back=''.join(A(lin(f'M{x} {y}h24','prop',4.5),'mx',.8,14,-10,d=d) for x,y,d in((16,90,0),(10,130,.3),(18,180,.5))))
+wave='M-60 206q15 -14 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V236H-60z'
+act('surf','Surf','Robot qui surfe','en équilibre sur la vague','happy','grin',r=(194,140),l=(46,150),hop=('my',2,-16,-24),css='\n@ .rbt-shadow{opacity:0}',torso=('rot',2,-7,7),mr=('rot',2,-14,14),ml=('rot',2,-14,14),back=cir(206,24,15,GOLD),P_=A('<ellipse class="rbt-glow" cx="120" cy="222" rx="72" ry="7"/>'+lin('M64 222h112','accent',3),'my',2,-16,-24)+'<svg x="0" y="-14" width="240" height="240" viewBox="0 -14 240 240">'+A(pth(wave,BLUE),'mx',2.4,-28,28)+A(pth(wave,'#4E9AD4','transform="translate(0 10)"'),'mx',1.9,20,-24)+'</svg>')
+bball=cir(0,0,16,ORANGE)+lin('M-16 0h32M0 -16v32M-11 -11q9 11 0 22M11 -11q-9 11 0 22','#7A3412',2)
+act('basket','Basket','Robot basketteur','dribble','open','smile',r=(188,164),l=(58,174),shift=-14,pose={'eyes':'translate(6px,4px)'},mr=('rot',.6,12,-12),torso=('my',.6,2,-1),head=('rot',1.2,2,6),head_=pth('M80 58Q120 48 160 58L170 69Q120 59 70 69Z','accent'),P_=at(184,202,A(bball,'my',.6,0,-24)))
+fball=cir(0,0,15,'#fff',f'stroke="{NAVY}" stroke-width="2.5"')+pth('M0 -6l6 4l-2 7h-8l-2 -7z',NAVY)+lin('M0 -6v-8M6 -2l7 -3M4 5l5 6M-4 5l-5 6M-6 -2l-7 -3',NAVY,2)
+act('football','Football','Robot footballeur','jongle du pied','open','smile',r=(190,150),l=(50,150),shift=-14,pose={'eyes':'translate(6px,4px)'},look=('my',1,3,-7),fr=('rot',1,-34,0),mr=('rot',1,-8,8),ml=('rot',1,8,-8),torso=('rot',1,-4,1),P_=at(166,194,A(A(fball,'spin',2,0,360),'my',1,0,-74)))
+act('jongler','Jongler','Robot jongleur','trois balles en l\'air','open','o',r=(178,166),l=(62,166),pose={'eyes':'translateY(-5px)'},mr=('rot',.6,8,-12),ml=('rot',.6,12,-8),look=('mx',1.2,-6,6),P_=''.join(at(120,0,A(cir(0,0,10,c,'stroke="#fff" stroke-width="2"'),'juggle',1.8,d=i*.6,e='linear')) for i,c in enumerate(('accent',GREEN,'prop-f'))))
+fish=pth('M-12 0q10 -11 22 0l8 -7v14l-8 -7q-12 11 -22 0z',ORANGE)+cir(-5,-2,1.8,'screen')
+act('pecher','Pêcher','Robot qui pêche','bob, canne à pêche, ça mord','open','smile',r=(176,164),l=(112,182),shift=-34,pose={'noant':1,'eyes':'translate(6px,3px)'},head_=pth('M82 58q4 -32 38 -32t38 32z',GREEN)+pth('M68 60q52 -14 104 0q-10 8 -52 6t-52 -6z','#27A677'),held=lin('M-10 14Q18 -20 66 -64',WOOD,4.5)+lin('M66 -64V26','#8794C2',1.8)+cir(66,30,5,'accent'),mr=('throw',3.6,3,-9),P_='<ellipse fill="#6FB7EA" cx="206" cy="212" rx="32" ry="9"/>'+'<ellipse fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" cx="206" cy="211" rx="15" ry="4"/>'+at(222,206,A(at(0,0,fish,1,70),'jump',3.6,-38,-120)))
+act('ecrire','Écrire','Robot qui écrit','prend des notes au crayon','open','side',r=(146,172),l=(90,190),pose={'eyes':'translateY(6px) scaleY(.75)','head':'translateY(3px)'},look=('mx',1.2,-4,4),front=box(92,154,56,52,5,WOOD)+box(97,160,46,42,2,'#fff')+box(111,150,18,8,3,'#8794C2')+''.join(A(lin(f'M103 {y}h{w}','prop',3.5),'sx',4,.02,1,(103,y),d=d) for y,w,d in((169,30,0),(178,33,.2),(187,24,.4))),held=lin('M-10 12L8 -14',GOLD,6)+lin('M-13 16l3 -4','#33406B',4)+lin('M8 -14l2 -3','accent',6),mr=('rot',.5,-5,7))
+mic=lin('M0 14L-7 -8','#46527A',8)+cir(-10,-15,9,'#8794C2')+lin('M-17 -10l13 -4','#46527A',3)
+act('chanter','Chanter','Robot qui chante','micro et notes de musique','happy','laugh',r=(146,133),l=(48,138),held=mic,mouth=('sc',.7,.6,1.1),head=('rot',1.4,-7,5),torso=('rot',2.8,-4,4),ml=('rot',2.8,-18,14),P_=up(NT))
+cym=lambda x,k:lin(f'M{x} 158V214','#8794C2',4)+A(f'<ellipse fill="{GOLD}" cx="{x}" cy="156" rx="22" ry="5"/>','rot',.4,-7*k,9*k,(x,156))
+act('batterie','Batterie','Robot batteur','joue de la batterie','happy','grin',r=(172,161),l=(68,161),held=lin('M0 0L-18 20',WOOD,4.5),heldl=lin('M0 0L18 20',WOOD,4.5),mr=('rot',.36,-34,6),ml=('rot',.36,-6,34),head=('rot',.72,-6,6),hop=('my',.36,0,-2),back=cym(26,1)+cym(214,-1),P_=''.join(box(x,184,36,20,4,'accent')+box(x-1,181,38,5,2.5,'light',f'stroke="{STEEL}"') for x in(62,142))+A(cir(120,200,22,'accent')+cir(120,200,17,'light'),'sc',.72,1,1.06,(120,200))+up(NT,2,((22,70,.8),(214,60,.9))))
+cans=lin('M56 92C56 8 184 8 184 92',NAVY,8)+box(42,76,20,36,9,'accent')+box(178,76,20,36,9,'accent')
+act('casque','Musique','Robot qui écoute de la musique','casque audio, égaliseur','closed','smile',r=(190,116),l=(62,182),pose={'noant':1},head_=cans,head=('rot',1,-6,6),torso=('rot',2,-3,3),fr=('rot',.5,0,14),P_=''.join(A(box(x,172,7,36,3.5,c),'eq',t,.2,1,(0,208),d=d) for x,c,t,d in((10,'prop-f',.7,0),(20,'accent',.5,.2),(30,'glow',.6,.1),(204,'glow',.55,.1),(214,'accent',.75,.3),(224,'prop-f',.5,0)))+up(NT,2.4,((28,72,.9),(212,58,.9))))
+act('ballon','Ballon','Robot qui s\'envole avec un ballon','emporté par un ballon rouge','open','grin',r=(182,122),l=(54,172),pose={'eyes':'translate(4px,-5px)','torso':'rotate(-5deg)'},held=lin('M0 0Q14 -26 14 -50','#8794C2',2.5)+pth('M14 -96a21 24 0 0 1 4 46h-8a21 24 0 0 1 4 -46z','accent')+pth('M9 -46l5 -6l5 6z','#D9483C')+lin('M4 -82q3 -7 9 -8','#fff',3.5),hop=('my',4,-2,-14),shadow=('sc',4,.8,.6),torso=('rot',4,-5,5),fl=('rot',1.4,-10,12),fr=('rot',1.4,12,-10),ml=('rot',2,-8,14))
+cone=pth('M-11 -8h22L0 26z','#D9A05B')+lin('M-6 -2l9 14M6 -2l-9 14',WOOD,1.8)+cir(0,-14,13,'#F7A8B8')+cir(0,-30,10,'#A8E6CF')+cir(0,-41,4,'#D9483C')
+act('glace','Glace','Robot qui mange une glace','se régale','happy','tongue',r=(141,157),l=(62,182),held=cone,head_=BLUSH,head=('rot',2,-2,8),mr=('rot',2,4,-6),ant=('rot',1,-8,8),pose={'head':'rotate(-4deg)'})
+bucket=pth('M92 166h56l-7 42h-42z','#fff',f'stroke="{STEEL}" stroke-width="1.5"')+pth('M92 166h11l2 42h-6zM114.5 166h11l-1 42h-9zM137 166h11l-7 42h-6z','#D9483C')
+corn=''.join(cir(x,y,7,'#FFF1C2','stroke="#E9C46A" stroke-width="1.5"') for x,y in((97,164),(108,160),(120,158),(132,160),(143,164),(114,166),(127,166)))
+act('cinema','Cinéma','Robot au cinéma','lunettes 3D et popcorn','open','wow',r=HR,l=HL,head_=box(78,78,84,30,6,'#fff',f'stroke="{STEEL}" stroke-width="2"')+box(83,83,33,20,4,'#4E9AD4')+box(124,83,33,20,4,'#E5533D')+lin('M88 88l6 -2M129 88l6 -2','#fff',3),mouth=('sc',.6,.5,1.05),head=('rot',4,-3,3),P_=corn+bucket+''.join(at(120+x,152,A(cir(0,0,5.5,'#FFF1C2','stroke="#E9C46A" stroke-width="1.5"'),'drift',1.5,x,-34,d=d)) for x,d in((-14,0),(8,.5),(20,1))))
+bub=lambda r:cir(0,0,r,'#9ED8FF','fill-opacity=".25" stroke="#6FB7EA" stroke-width="2.5"')+lin(f'M{-r*.5:.1f} {-r*.2:.1f}q1 -{r*.35:.1f} {r*.4:.1f} -{r*.4:.1f}','#fff',2.5)
+act('bulles','Bulles','Robot qui souffle des bulles','bulles de savon','open','o',r=(172,156),l=(108,176),held=lin('M0 0L-6 -22','accent',4)+cir(-9,-31,8,'none','stroke="#FF6B5E" stroke-width="3.5"'),pose={'eyes':'translateX(6px)','head':'rotate(4deg)'},mouth=('sc',2.4,.8,1.5),P_=''.join(at(172,104,A(bub(r),'drift',3.2,x,y,d=d)) for r,x,y,d in((12,34,-72,0),(8,46,-30,.8),(15,18,-86,1.6),(9,42,20,2.4))))
+act('corde','Corde à sauter','Robot qui saute à la corde','bondit en rythme','open','grin',r=(190,166),l=(50,166),hop=('my',.7,-15,0),shadow=('sc',.7,.75,1),mr=('rot',.35,-5,5),ml=('rot',.35,5,-5),P_=A(A(lin('M48 170Q120 284 192 170','accent',4.5,'vector-effect="non-scaling-stroke"'),'rope',.7,o=(120,170)),'my',.7,-15,0))
+act('camping','Camping','Robot en camping','guimauve au feu de camp','happy','smile',r=(168,172),l=(66,186),sit=True,shift=-40,held=lin('M-6 4L44 0',WOOD,4)+box(38,-7,15,13,4,'#fff',f'stroke="{STEEL}" stroke-width="2"'),mr=('rot',3,-3,3),back=pth('M210 4a17 17 0 1 0 14 27a14 14 0 0 1 -14 -27z','#FFE27A')+''.join(A(at(x,y,STAR,k),'op',2.4,.2,1,d=d) for x,y,k,d in((180,20,.45,0),(222,66,.4,.8),(24,20,.5,1.4))),P_=lin('M186 218L220 208M186 208L220 218',WOOD,8)+flame(203,210,.95))
+phone=box(-13,-26,26,44,5,NAVY,'stroke="#8794C2" stroke-width="2.5"')+cir(-5,-18,3.5,'#8794C2')+cir(-5,-18,1.5,'#fff')
+act('selfie','Selfie','Robot qui fait un selfie','sourire et flash','wink','grin',r=(200,130),l=(52,134),held=at(4,-6,phone+at(6,-18,A(pth('M0 -22L4 -5L20 -9L7 0L20 9L4 5L0 22L-4 5L-20 9L-7 0L-20 -9L-4 -5Z','#FFE27A'),'flash',3)),1,-8),heldl=lin('M-3 -6L-9 -22M3 -6L6 -23','#EE9328',7)+lin('M-3 -6L-9 -22M3 -6L6 -23','#FFB43D',4.5),pose={'head':'rotate(8deg)','eyes':'translateX(4px)'},head=('rot',3,-3,4))
+# --- Actions d'application --------------------------------------------------
+cloudb=pth('M-24 14a13 13 0 0 1 3 -25a19 19 0 0 1 35 0a12.5 12.5 0 0 1 8 25z','prop-f')
+arrows=lin('M-11 -3a11.5 11.5 0 0 1 20 -5M11 3a11.5 11.5 0 0 1 -20 5','#fff',4)+lin('M10 -14v7h-7M-10 14v-7h7','#fff',4)
+act('synchroniser','Synchroniser','Robot qui synchronise','nuage et flèches qui tournent','open','smile',r=HR,l=HL,pose={'eyes':'translateY(5px) scaleY(.85)'},bulb=('op',1,1,.35),head=('rot',3,-4,4),P_=at(120,180,A(at(0,0,cloudb,1.75)+at(0,-1,A(arrows,'spin',2,0,360),1.05),'my',3,2,-3)))
+plane=pth('M-20 2L22 -14L6 16L-2 6Z','#fff','stroke="#8794C2" stroke-width="2.5" stroke-linejoin="round"')+lin('M-2 6L22 -14','#8794C2',2.5)
+act('envoyer','Envoyer','Robot qui envoie un message','lance un avion en papier','open','grin',r=(184,142),l=(56,172),shift=-24,pose={'eyes':'translate(6px,-3px)'},mr=('throw',2.4,-46,16),torso=('throw',2.4,-5,6),P_=at(172,120,A(plane,'fly',2.4,e='linear'))+''.join(at(x,y,A(cir(0,0,2.5,'prop-f'),'puff',2.4,d=-i*.16+2.4 if i else 0)) for i,(x,y) in enumerate(((176,112),(188,102),(200,90),(210,76)))))
+act('verrouiller','Verrouiller','Robot qui verrouille','cadenas qui se ferme','wink','smile',r=HR,l=HL,head=('rot',3,-3,4),P_=A(lin('M105 172v-9a15 15 0 0 1 30 0v9','#8794C2',7),'latch',3)+box(92,168,56,40,8,GOLD,'stroke="#EE9328" stroke-width="2.5"')+cir(120,184,5.5,'screen')+lin('M120 186v9','#1E2943',5)+check(152,160))
+glass=pth('M100 162h40q0 14 -14 22q14 8 14 22h-40q0 -14 14 -22q-14 -8 -14 -22z','#DCE8FF','stroke="#8794C2" stroke-width="2.5"')
+act('patienter','Patienter','Robot qui patiente','sablier qui se retourne','half','flat',r=HR,l=HL,look=('look',4,-6,6),fl=('rot',1,0,-14),head=('rot',4,-3,3),P_=A(glass+A(pth('M105 168h30q-3 8 -15 14q-12 -6 -15 -14z',GOLD),'drain',4,o=(120,183))+A(pth('M105 202h30q-3 -9 -15 -13q-12 4 -15 13z',GOLD),'fill',4,o=(120,202))+A(lin('M120 182v18',GOLD,2.5),'op',4,1,1)+box(94,157,52,7,3,WOOD)+box(94,204,52,7,3,WOOD),'flip',4,o=(120,184)))
+act('nettoyer','Nettoyer','Robot qui nettoie','passe le balai','happy','smile',r=(172,166),l=(118,176),pose={'torso':'rotate(3deg)'},held=lin('M-14 -46L16 28',WOOD,5)+pth('M8 26l18 -7l12 26q-14 6 -29 3z',GOLD)+lin('M8 27l18 -7','accent',6),mr=('rot',1,14,-10),ml=('rot',1,10,-8),torso=('rot',1,-3,4),head=('rot',1,3,-3),P_=''.join(at(206+i*6,208,A(cir(0,0,6-i,'#9AA3BF','opacity=".6"'),'drift',1,18,-18-i*8,d=i*.3)) for i in range(3))+A(at(30,70,STAR,.8),'op',1.6,0,1)+A(at(206,60,STAR,.9),'op',1.6,1,0))
+act('supprimer','Supprimer','Robot qui supprime','jette une feuille à la corbeille','open','side',r=(182,136),l=(62,180),shift=-34,pose={'eyes':'translate(7px,3px)'},mr=('throw',2.4,-40,20),P_=at(152,120,A(cir(0,0,9,'#fff',f'stroke="{STEEL}" stroke-width="2"')+lin('M-4 -2l5 3l-3 3M2 -5l3 3',STEEL,1.8),'toss',2.4))+pth('M186 178h42l-5 36a4 4 0 0 1 -4 3h-24a4 4 0 0 1 -4 -3z','#8794C2')+lin('M199 186l2 23M207 186v23M215 186l-2 23','#5B6A97',3)+A(box(182,171,50,8,4,'#5B6A97')+lin('M202 169h10','#5B6A97',5),'lid',2.4,o=(230,176)))
+act('sauvegarder','Sauvegarder','Robot qui sauvegarde','disquette et coche','happy','smile',r=HR,l=HL,head=('rot',3,-4,4),P_=A(pth('M95 158h43l9 9v35a5 5 0 0 1 -5 5H98a5 5 0 0 1 -5 -5v-42z','prop-f','stroke="#5B6A97" stroke-width="2.5"')+box(104,159,29,15,2,'#DCE2F5')+box(122,161,7,11,1,'#5B6A97')+box(101,182,38,24,3,'#fff')+lin('M107 189h26M107 196h18',STEEL,3),'my',3,0,-3)+check(150,162))
+rocket=pth('M0 -36q17 16 14 44h-28q-3 -28 14 -44z','#fff',f'stroke="{STEEL}" stroke-width="2"')+pth('M0 -36q8 7 11 17h-22q3 -10 11 -17zM-14 -4l-10 18l11 -5zM14 -4l10 18l-11 -5z','accent')+cir(0,-7,5.5,'#4E9AD4',f'stroke="{NAVY}" stroke-width="2"')
+act('deployer','Déployer','Robot qui déploie','fait décoller une fusée','open','grin',r=(172,120),l=(56,172),shift=-38,look=('gaze',3.6),pose={'eyes':'translateX(7px)'},mr=('rot',.6,-6,8),P_=lin('M184 217h46','#8794C2',6)+at(207,190,A(at(0,10,A(pth('M-8 0h16q2 13 -8 27q-10 -14 -8 -27z','accent')+pth('M-4 0h8q1 8 -4 15q-5 -7 -4 -15z','#FFE27A'),'sc',.2,.8,1.15))+rocket,'launch',3.6))+''.join(at(207+x,212,A(cir(0,0,9,'#B4C1E6'),'smoke',3.6,x,-4,e='linear')) for x in(-20,-8,8,20)))
+bug=lin('M-12 6l-5 5M-2 8v7M8 6l5 5M-12 -6l-5 -5M8 -6l5 -5',NAVY,3)+'<ellipse class="rbt-accent" cx="-2" cy="0" rx="14" ry="10"/>'+lin('M-15 0h20',NAVY,2)+cir(-6,-5,2.2,NAVY)+cir(-6,5,2.2,NAVY)+cir(12,0,6,NAVY)+cir(14,-2,1.5,'#fff')
+act('deboguer','Déboguer','Robot qui chasse un bug','filet contre insecte','angry','side',r=(182,138),l=(60,176),shift=-34,pose={'eyes':'translate(6px,4px)'},held=lin('M-8 8L20 -26',WOOD,5)+pth('M16 -44a17 12 40 0 1 26 22q6 12 14 14q-20 6 -40 -36z','#DCE8FF','opacity=".85"')+'<ellipse fill="none" stroke="#8794C2" stroke-width="4" cx="29" cy="-34" rx="17" ry="9" transform="rotate(40 29 -34)"/>',mr=('throw',1.8,-24,46),torso=('throw',1.8,-4,5),P_=at(200,208,A(A(bug,'my',.2,0,-1.5),'mx',3.6,-22,20)))
+act('wifi','Wi-Fi','Robot connecté','l\'antenne capte le réseau','happy','smile',r=(192,138),l=(48,138),ant=('sc',1.6,1,1),bulb=('sc',1.6,1,1.25),mr=('rot',1.6,6,-6),ml=('rot',1.6,-6,6),head=None,torso=None,P_=''.join(A(lin(f'M{130-r*.76:.1f} {27-r*.65:.1f}A{r} {r} 0 0 1 {130+r*.76:.1f} {27-r*.65:.1f}','prop',5),'op',1.6,.15,1,d=1.6-i*.22) for i,r in enumerate((17,29,41))))
+act('viser','Viser','Robot qui vise dans le mille','fléchette au centre de la cible','open','grin',r=(170,130),l=(60,176),shift=-46,pose={'eyes':'translateX(8px)'},mr=('throw',3,-34,12),hop=None,P_=lin('M190 140l-10 76M218 140l10 76',WOOD,5)+''.join(cir(204,106,r,c,f'stroke="{STEEL}" stroke-width="1"') for r,c in((34,'#fff'),(26,'accent'),(17,'#fff'),(8,'accent')))+at(204,106,A(lin('M-3 0h-22',NAVY,4)+pth('M-22 0l-9 -7h-7l5 7l-5 7h7z','prop-f'),'dart',3))+at(204,62,A(STAR,'pop',3)))
+act('calendrier','Calendrier','Robot avec un calendrier','tourne les pages, jour coché','open','smile',r=HR,l=HL,pose={'eyes':'translateY(5px) scaleY(.85)'},head=('rot',4,-3,3),P_=box(86,158,68,50,6,'#fff',f'stroke="{STEEL}" stroke-width="2.5"')+''.join(box(94+i*12,178+j*10,7,6,1.5,'#C9D3EE') for i in range(5) for j in range(3))+cir(121.5,191,8,'none','stroke="#FF6B5E" stroke-width="3"')+A(box(88,172,64,34,2,'#F4F6FF',f'stroke="{STEEL}" stroke-width="1.5"')+''.join(box(94+i*12,178+j*10,7,6,1.5,'#DDE4F6') for i in range(5) for j in range(3)),'page',4,o=(120,171))+pth('M86 172v-8a6 6 0 0 1 6 -6h56a6 6 0 0 1 6 6v8z','accent')+lin('M102 162v-8M138 162v-8',NAVY,4.5))
+assert len(STATES)==100,len(STATES)
 def uses(s,i,k): return k==USE[s][i] if isinstance(USE[s][i],str) else k in USE[s][i]
 def markup(states):
     e=''.join(EYES[k] for k in EYES if any(uses(s,0,k) for s in states))
@@ -1089,15 +1294,24 @@ def css(states):
     return out
 def svg(states,title):
     return f'<svg xmlns="http://www.w3.org/2000/svg" class="rbt" data-state="{states[0]}" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="{title}">\n<style>{css(states)}</style>\n<g transform="translate(0 14)">\n{markup(states)}\n</g>\n</svg>\n'
+if '--seulement' in sys.argv:
+    only=sys.argv[sys.argv.index('--seulement')+1].split(',')
+    bad=[x for x in only if x not in STATES]
+    if bad: sys.exit('Actions inconnues : '+', '.join(bad))
+    open('svg/robot-leger.svg','w',encoding='utf-8').write(svg(only,'Robot companion')); print(f'svg/robot-leger.svg : {len(only)} actions'); sys.exit()
 for s,t in STATES.items(): open(f'svg/robot-{s}.svg','w',encoding='utf-8').write(svg([s],t))
 full=svg(list(STATES),'Robot companion'); open('svg/robot-complet.svg','w',encoding='utf-8').write(full)
 btn=''.join(f'<button data-s="{s}" aria-pressed="{str(s=="attendre").lower()}">{LABELS.get(s,s.capitalize())}</button>' for s in STATES)
 open('apercu.html','w',encoding='utf-8').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu du robot</title><style>
 :root{{color-scheme:light dark;--b:#EDF1FA;--t:#1E2943;--c:#fff}}@media(prefers-color-scheme:dark){{:root{{--b:#141B2E;--t:#EDF1FA;--c:#25304D}}}}
-body{{margin:0;min-height:100vh;box-sizing:border-box;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--b);color:var(--t);font:600 16px system-ui,sans-serif}}
+body{{margin:0;min-height:100vh;box-sizing:border-box;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;background:var(--b);color:var(--t);font:600 16px system-ui,sans-serif}}
 .rbt{{width:min(78vw,340px);height:auto;position:sticky;top:0;z-index:1;background:var(--b);box-shadow:-40vw 0 var(--b),40vw 0 var(--b);flex:none}}nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,380px)}}
+input{{font:inherit;font-weight:500;font-size:16px;color:inherit;background:var(--c);border:2px solid #7F8FD0;border-radius:14px;padding:11px 14px;width:min(100%,380px);box-sizing:border-box}}button[hidden]{{display:none}}
 button{{font:inherit;color:inherit;background:var(--c);border:2px solid transparent;border-radius:14px;padding:12px 4px;font-size:14px;cursor:pointer}}button[aria-pressed=true]{{border-color:#FFB43D}}button:focus-visible{{outline:3px solid #7F8FD0}}
-</style></head><body>{full}<nav>{btn}</nav><script>
+</style></head><body>{full}<input type="search" placeholder="Chercher parmi {len(STATES)} actions" aria-label="Chercher une action"><nav>{btn}</nav><script>
 const r=document.querySelector('.rbt'),b=[...document.querySelectorAll('button')];
 b.forEach(x=>x.onclick=()=>{{r.dataset.state=x.dataset.s;b.forEach(y=>y.setAttribute('aria-pressed',y===x))}});
+
+const n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+document.querySelector('input').oninput=e=>b.forEach(x=>x.hidden=!n(x.textContent+' '+x.dataset.s).includes(n(e.target.value.trim())));
 </script></body></html>''')

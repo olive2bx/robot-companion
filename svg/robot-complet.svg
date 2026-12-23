@@ -783,12 +783,700 @@
 @keyframes rbt-flicker-fire{from{transform:scale(.85,.9) rotate(-6deg)}to{transform:scale(1.05,1.15) rotate(6deg)}}
 @keyframes rbt-wisp{0%,49%{transform:none;opacity:0}54%{opacity:.8}80%,to{transform:translateY(-22px) scale(1.4);opacity:0}}
 @keyframes rbt-bday-confetti{0%,54%{transform:translateY(-8px);opacity:0}58%,88%{opacity:1}to{transform:translate(8px,190px) rotate(560deg);opacity:0}}
+.rbt[data-state="timide"] .rbt-e-open,.rbt[data-state="timide"] .rbt-m-smile,.rbt[data-state="timide"] .rbt-x-timide{opacity:1}
+.rbt[data-state="timide"] .rbt-p-ar{transform:rotate(71.9deg) scale(1.08)}
+.rbt[data-state="timide"] .rbt-p-al{transform:rotate(-71.9deg) scale(1.08)}
+.rbt[data-state="timide"] .rbt-p-eyes{transform:translate(-6px,6px) scaleY(.75)}
+.rbt[data-state="timide"] .rbt-p-head{transform:rotate(-8deg)}
+.rbt[data-state="timide"] .rbt-a-torso{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="timide"] .rbt-a-fl{animation:rbt-k-rot 1.5s ease-in-out infinite both;--a:0deg;--b:-14deg}
+.rbt[data-state="timide"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-2deg;--b:3deg}
+.rbt[data-state="timide"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="timide"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+@keyframes rbt-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+.rbt[data-state="fier"] .rbt-e-happy,.rbt[data-state="fier"] .rbt-m-grin,.rbt[data-state="fier"] .rbt-x-fier{opacity:1}
+.rbt[data-state="fier"] .rbt-p-ar{transform:rotate(15.2deg) scale(0.83)}
+.rbt[data-state="fier"] .rbt-p-al{transform:rotate(-15.2deg) scale(0.83)}
+.rbt[data-state="fier"] .rbt-p-head{transform:translateY(-3px) rotate(-4deg)}
+.rbt[data-state="fier"] .rbt-a-torso{animation:rbt-k-sc 2.4s ease-in-out infinite both;--a:1;--b:1.05}
+.rbt[data-state="fier"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="fier"] .rbt-fier-0{animation:rbt-k-drift 2.4s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="fier"] .rbt-fier-1{animation:rbt-k-drift 2.4s linear -0.6s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="fier"] .rbt-fier-2{animation:rbt-k-drift 2.4s linear -1.2s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="fier"] .rbt-fier-3{animation:rbt-k-drift 2.4s linear -1.7999999999999998s infinite both;--a:5px;--b:-34px}
+@keyframes rbt-k-sc{0%,to{transform:scale(var(--a))}50%{transform:scale(var(--b))}}
+@keyframes rbt-k-drift{0%{transform:scale(.4);opacity:0}20%,65%{opacity:1}to{transform:translate(var(--a),var(--b)) scale(1.1);opacity:0}}
+.rbt[data-state="bailler"] .rbt-e-closed,.rbt[data-state="bailler"] .rbt-m-yawn,.rbt[data-state="bailler"] .rbt-x-bailler{opacity:1}
+.rbt[data-state="bailler"] .rbt-p-ar{transform:rotate(-107.1deg) scale(1.18)}
+.rbt[data-state="bailler"] .rbt-p-al{transform:rotate(107.1deg) scale(1.18)}
+.rbt[data-state="bailler"] .rbt-a-mouth{animation:rbt-k-sc 4s ease-in-out infinite both;--a:0.3;--b:1.25}
+.rbt[data-state="bailler"] .rbt-a-head{animation:rbt-k-rot 4s ease-in-out infinite both;--a:4deg;--b:-7deg}
+.rbt[data-state="bailler"] .rbt-a-torso{animation:rbt-k-sc 4s ease-in-out infinite both;--a:1;--b:1.04}
+.rbt[data-state="bailler"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="perplexe"] .rbt-e-open,.rbt[data-state="perplexe"] .rbt-m-side,.rbt[data-state="perplexe"] .rbt-x-perplexe{opacity:1}
+.rbt[data-state="perplexe"] .rbt-p-ar{transform:rotate(-74.3deg) scale(0.98)}
+.rbt[data-state="perplexe"] .rbt-p-al{transform:rotate(74.3deg) scale(0.98)}
+.rbt[data-state="perplexe"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-8deg;--b:8deg}
+.rbt[data-state="perplexe"] .rbt-a-look{animation:rbt-k-look 3s ease-in-out infinite both;--a:-5px;--b:5px}
+.rbt[data-state="perplexe"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="perplexe"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="perplexe"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="perplexe"] .rbt-perplexe-0{animation:rbt-k-drift 3s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="perplexe"] .rbt-perplexe-1{animation:rbt-k-drift 3s linear -0.75s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="perplexe"] .rbt-perplexe-2{animation:rbt-k-drift 3s linear -1.5s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="perplexe"] .rbt-perplexe-3{animation:rbt-k-drift 3s linear -2.25s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="perplexe"] .rbt-a-ar{animation:rbt-k-rot 3s ease-in-out infinite both;--a:6deg;--b:-8deg}
+.rbt[data-state="perplexe"] .rbt-a-al{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-6deg;--b:8deg}
+@keyframes rbt-k-look{0%,40%,to{transform:translateX(var(--a))}50%,90%{transform:translateX(var(--b))}}
+.rbt[data-state="idee"] .rbt-e-open,.rbt[data-state="idee"] .rbt-m-grin,.rbt[data-state="idee"] .rbt-x-idee{opacity:1}
+.rbt[data-state="idee"] .rbt-p-ar{transform:rotate(-93.5deg) scale(1.1)}
+.rbt[data-state="idee"] .rbt-p-al{transform:rotate(8.4deg) scale(0.97)}
+.rbt[data-state="idee"] .rbt-p-eyes{transform:translate(3px,-4px)}
+.rbt[data-state="idee"] .rbt-a-hop{animation:rbt-k-jump 2.4s ease-in-out infinite both;--a:-9px;--b:0deg}
+.rbt[data-state="idee"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="idee"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="idee"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="idee"] .rbt-idee-0{animation:rbt-k-op 2.4s ease-in-out infinite both;--a:0.35;--b:1}
+.rbt[data-state="idee"] .rbt-idee-1{animation:rbt-k-op 2.4s ease-in-out infinite both;--a:0;--b:1}
+.rbt[data-state="idee"] .rbt-a-ar{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:8deg;--b:-8deg}
+@keyframes rbt-k-op{0%,to{opacity:var(--a)}50%{opacity:var(--b)}}
+@keyframes rbt-k-jump{0%,25%,70%,to{transform:none}47%{transform:translateY(var(--a)) rotate(var(--b))}}
+.rbt[data-state="peur"] .rbt-e-open,.rbt[data-state="peur"] .rbt-m-zig,.rbt[data-state="peur"] .rbt-x-peur{opacity:1}
+.rbt[data-state="peur"] .rbt-a-hop,.rbt[data-state="peur"] .rbt-shadow{transform:translateX(-22px)}
+.rbt[data-state="peur"] .rbt-p-ar{transform:rotate(-138.1deg) scale(0.75)}
+.rbt[data-state="peur"] .rbt-p-al{transform:rotate(138.1deg) scale(0.75)}
+.rbt[data-state="peur"] .rbt-p-eyes{transform:translateX(6px) scale(1.12)}
+.rbt[data-state="peur"] .rbt-a-torso{animation:rbt-k-mx 0.12s ease-in-out infinite both;--a:-1.2px;--b:1.2px}
+.rbt[data-state="peur"] .rbt-a-ant{animation:rbt-k-rot 0.2s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.rbt[data-state="peur"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="peur"] .rbt-peur-0{animation:rbt-k-my 2.4s ease-in-out infinite both;--a:8px;--b:-10px}
+@keyframes rbt-k-mx{0%,to{transform:translateX(var(--a))}50%{transform:translateX(var(--b))}}
+@keyframes rbt-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+.rbt[data-state="ennui"] .rbt-e-half,.rbt[data-state="ennui"] .rbt-m-flat,.rbt[data-state="ennui"] .rbt-x-ennui{opacity:1}
+.rbt[data-state="ennui"] .rbt-p-ar{transform:rotate(-127.9deg) scale(0.57)}
+.rbt[data-state="ennui"] .rbt-p-al{transform:rotate(-8.5deg) scale(0.94)}
+.rbt[data-state="ennui"] .rbt-p-head{transform:translateY(3px) rotate(12deg)}
+.rbt[data-state="ennui"] .rbt-p-ant{transform:rotate(24deg)}
+.rbt[data-state="ennui"] .rbt-a-look{animation:rbt-k-look 5s ease-in-out infinite both;--a:-6px;--b:6px}
+.rbt[data-state="ennui"] .rbt-a-torso{animation:rbt-k-sc 5s ease-in-out infinite both;--a:1;--b:0.98}
+.rbt[data-state="ennui"] .rbt-a-fl{animation:rbt-k-rot 0.9s ease-in-out infinite both;--a:0deg;--b:-14deg}
+.rbt[data-state="ennui"] .rbt-a-head{animation:rbt-k-rot 5s ease-in-out infinite both;--a:0deg;--b:2deg}
+.rbt[data-state="ennui"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="ennui"] .rbt-ennui-0{animation:rbt-k-op 2.4s ease-in-out -2.0s infinite both;--a:0.1;--b:1}
+.rbt[data-state="ennui"] .rbt-ennui-1{animation:rbt-k-op 2.4s ease-in-out -1.65s infinite both;--a:0.1;--b:1}
+.rbt[data-state="ennui"] .rbt-ennui-2{animation:rbt-k-op 2.4s ease-in-out -1.3s infinite both;--a:0.1;--b:1}
+.rbt[data-state="calin"] .rbt-e-happy,.rbt[data-state="calin"] .rbt-m-smile,.rbt[data-state="calin"] .rbt-x-calin{opacity:1}
+.rbt[data-state="calin"] .rbt-p-ar{transform:rotate(-68.0deg) scale(1.02)}
+.rbt[data-state="calin"] .rbt-p-al{transform:rotate(68.0deg) scale(1.02)}
+.rbt[data-state="calin"] .rbt-a-torso{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="calin"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="calin"] .rbt-calin-0{animation:rbt-k-drift 2.4s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="calin"] .rbt-calin-1{animation:rbt-k-drift 2.4s linear -0.6s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="calin"] .rbt-calin-2{animation:rbt-k-drift 2.4s linear -1.2s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="calin"] .rbt-calin-3{animation:rbt-k-drift 2.4s linear -1.7999999999999998s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="calin"] .rbt-a-ar{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:-16deg;--b:14deg}
+.rbt[data-state="calin"] .rbt-a-al{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:16deg;--b:-14deg}
+.rbt[data-state="applaudir"] .rbt-e-happy,.rbt[data-state="applaudir"] .rbt-m-grin,.rbt[data-state="applaudir"] .rbt-x-applaudir{opacity:1}
+.rbt[data-state="applaudir"] .rbt-p-ar{transform:rotate(88.7deg) scale(0.74)}
+.rbt[data-state="applaudir"] .rbt-p-al{transform:rotate(-88.7deg) scale(0.74)}
+.rbt[data-state="applaudir"] .rbt-a-head{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-4deg;--b:4deg}
+.rbt[data-state="applaudir"] .rbt-a-hop{animation:rbt-k-my 0.72s ease-in-out infinite both;--a:0px;--b:-3px}
+.rbt[data-state="applaudir"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="applaudir"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="applaudir"] .rbt-applaudir-0{animation:rbt-k-op 0.36s ease-in-out infinite both;--a:1;--b:0}
+.rbt[data-state="applaudir"] .rbt-applaudir-1{animation:rbt-k-drift 2s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="applaudir"] .rbt-applaudir-2{animation:rbt-k-drift 2s linear -0.5s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="applaudir"] .rbt-a-ar{animation:rbt-k-rot 0.36s ease-in-out infinite both;--a:-26deg;--b:2deg}
+.rbt[data-state="applaudir"] .rbt-a-al{animation:rbt-k-rot 0.36s ease-in-out infinite both;--a:26deg;--b:-2deg}
+.rbt[data-state="silence"] .rbt-e-half,.rbt[data-state="silence"] .rbt-m-o,.rbt[data-state="silence"] .rbt-x-silence{opacity:1}
+.rbt[data-state="silence"] .rbt-p-ar{transform:rotate(148.9deg) scale(0.76)}
+.rbt[data-state="silence"] .rbt-p-al{transform:rotate(4.1deg) scale(0.98)}
+.rbt[data-state="silence"] .rbt-a-head{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="silence"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="silence"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="silence"] .rbt-silence-0{animation:rbt-k-sc 1.4s ease-in-out infinite both;--a:1;--b:1.1}
+.rbt[data-state="silence"] .rbt-a-ar{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="malade"] .rbt-e-half,.rbt[data-state="malade"] .rbt-m-zig,.rbt[data-state="malade"] .rbt-x-malade{opacity:1}
+.rbt[data-state="malade"] .rbt-p-ant{opacity:0}
+.rbt[data-state="malade"] .rbt-p-ar{transform:rotate(24.7deg) scale(0.94)}
+.rbt[data-state="malade"] .rbt-p-al{transform:rotate(-24.7deg) scale(0.94)}
+.rbt[data-state="malade"] .rbt-p-head{transform:translateY(3px) rotate(5deg)}
+.rbt[data-state="malade"] .rbt-p-torso{transform:translateY(11px)}
+.rbt[data-state="malade"] .rbt-p-fl{transform:translateX(-9px)}
+.rbt[data-state="malade"] .rbt-p-fr{transform:translateX(9px)}
+.rbt[data-state="malade"] .rbt-a-torso{animation:rbt-k-sc 3.4s ease-in-out infinite both;--a:1;--b:1.03}
+.rbt[data-state="malade"] .rbt-a-head{animation:rbt-k-rot 3.4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="malade"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="etourdi"] .rbt-e-spiral,.rbt[data-state="etourdi"] .rbt-m-zig,.rbt[data-state="etourdi"] .rbt-x-etourdi{opacity:1}
+.rbt[data-state="etourdi"] .rbt-p-ar{transform:rotate(-12.7deg) scale(0.96)}
+.rbt[data-state="etourdi"] .rbt-p-al{transform:rotate(12.7deg) scale(0.96)}
+.rbt[data-state="etourdi"] .rbt-a-head{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:-9deg;--b:9deg}
+.rbt[data-state="etourdi"] .rbt-a-torso{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:6deg;--b:-6deg}
+.rbt[data-state="etourdi"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="etourdi"] .rbt-etourdi-0{animation:rbt-k-orbit 2.5s linear infinite both}
+.rbt[data-state="etourdi"] .rbt-etourdi-1{animation:rbt-k-orbit 2.5s linear -0.5s infinite both}
+.rbt[data-state="etourdi"] .rbt-etourdi-2{animation:rbt-k-orbit 2.5s linear -1.0s infinite both}
+.rbt[data-state="etourdi"] .rbt-etourdi-3{animation:rbt-k-orbit 2.5s linear -1.5s infinite both}
+.rbt[data-state="etourdi"] .rbt-etourdi-4{animation:rbt-k-orbit 2.5s linear -2.0s infinite both}
+.rbt[data-state="etourdi"] .rbt-spi{animation:rbt-k-spin 1.2s linear infinite;--b:360deg}
+.rbt[data-state="etourdi"] .rbt-a-ar{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:-12deg;--b:12deg}
+.rbt[data-state="etourdi"] .rbt-a-al{animation:rbt-k-rot 1.8s ease-in-out infinite both;--a:-12deg;--b:12deg}
+@keyframes rbt-k-spin{to{transform:rotate(var(--b))}}
+@keyframes rbt-k-orbit{0%{transform:translate(56px,0px)}12.5%{transform:translate(40px,11px)}25%{transform:translate(0px,15px)}37.5%{transform:translate(-40px,11px)}50%{transform:translate(-56px,0px)}62.5%{transform:translate(-40px,-11px)}75%{transform:translate(-0px,-15px)}87.5%{transform:translate(40px,-11px)}to{transform:translate(56px,0)}}
+.rbt[data-state="depite"] .rbt-e-closed,.rbt[data-state="depite"] .rbt-m-frown,.rbt[data-state="depite"] .rbt-x-depite{opacity:1}
+.rbt[data-state="depite"] .rbt-p-ar{transform:rotate(-172.0deg) scale(1.3)}
+.rbt[data-state="depite"] .rbt-p-al{transform:rotate(-5.5deg) scale(0.96)}
+.rbt[data-state="depite"] .rbt-p-head{transform:translateY(6px) rotate(6deg)}
+.rbt[data-state="depite"] .rbt-p-ant{transform:rotate(30deg)}
+.rbt[data-state="depite"] .rbt-a-head{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="depite"] .rbt-a-torso{animation:rbt-k-sc 3s ease-in-out infinite both;--a:1;--b:0.97}
+.rbt[data-state="depite"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="depite"] .rbt-depite-0{animation:rbt-k-drift 2s linear infinite both;--a:0px;--b:26px}
+.rbt[data-state="depite"] .rbt-a-ar{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-2deg;--b:2deg}
+.rbt[data-state="supplier"] .rbt-e-puppy,.rbt[data-state="supplier"] .rbt-m-frown,.rbt[data-state="supplier"] .rbt-x-supplier{opacity:1}
+.rbt[data-state="supplier"] .rbt-p-ar{transform:rotate(94.3deg) scale(0.91)}
+.rbt[data-state="supplier"] .rbt-p-al{transform:rotate(-94.3deg) scale(0.91)}
+.rbt[data-state="supplier"] .rbt-p-torso{transform:translateY(6px)}
+.rbt[data-state="supplier"] .rbt-p-head{transform:rotate(-6deg)}
+.rbt[data-state="supplier"] .rbt-p-ant{transform:rotate(-26deg)}
+.rbt[data-state="supplier"] .rbt-a-head{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="supplier"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="supplier"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="supplier"] .rbt-a-ar{animation:rbt-k-rot 0.7s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="supplier"] .rbt-a-al{animation:rbt-k-rot 0.7s ease-in-out infinite both;--a:4deg;--b:-5deg}
+.rbt[data-state="cool"] .rbt-e-none,.rbt[data-state="cool"] .rbt-m-side,.rbt[data-state="cool"] .rbt-x-cool{opacity:1}
+.rbt[data-state="cool"] .rbt-p-ar{transform:rotate(93.7deg) scale(1.14)}
+.rbt[data-state="cool"] .rbt-p-al{transform:rotate(-83.9deg) scale(1.16)}
+.rbt[data-state="cool"] .rbt-a-head{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-5deg;--b:5deg}
+.rbt[data-state="cool"] .rbt-a-fr{animation:rbt-k-rot 1s ease-in-out infinite both;--a:0deg;--b:14deg}
+.rbt[data-state="cool"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="cool"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="cool"] .rbt-cool-0{animation:rbt-k-my 4s ease-in-out infinite both;--a:0px;--b:-3px}
+.rbt[data-state="cool"] .rbt-cool-1{animation:rbt-k-flash 4s ease-in-out infinite both;transform-origin:172px 74px}
+@keyframes rbt-k-flash{0%,58%,78%,to{transform:scale(0);opacity:0}64%{transform:scale(1.2);opacity:1}}
+.rbt[data-state="bisou"] .rbt-e-wink,.rbt[data-state="bisou"] .rbt-m-kiss,.rbt[data-state="bisou"] .rbt-x-bisou{opacity:1}
+.rbt[data-state="bisou"] .rbt-p-ar{transform:rotate(-167.4deg) scale(0.59)}
+.rbt[data-state="bisou"] .rbt-p-al{transform:rotate(4.1deg) scale(0.98)}
+.rbt[data-state="bisou"] .rbt-a-head{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-3deg;--b:6deg}
+.rbt[data-state="bisou"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="bisou"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="bisou"] .rbt-bisou-0{animation:rbt-k-drift 2.4s linear infinite both;--a:46px;--b:-44px}
+.rbt[data-state="bisou"] .rbt-bisou-1{animation:rbt-k-drift 2.4s linear -0.8s infinite both;--a:46px;--b:-56px}
+.rbt[data-state="bisou"] .rbt-bisou-2{animation:rbt-k-drift 2.4s linear -1.6s infinite both;--a:46px;--b:-68px}
+.rbt[data-state="bisou"] .rbt-a-ar{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-8deg;--b:24deg}
+.rbt[data-state="pirate"] .rbt-e-open,.rbt[data-state="pirate"] .rbt-m-grin,.rbt[data-state="pirate"] .rbt-x-pirate{opacity:1}
+.rbt[data-state="pirate"] .rbt-p-ant{opacity:0}
+.rbt[data-state="pirate"] .rbt-p-ar{transform:rotate(-68.8deg) scale(0.89)}
+.rbt[data-state="pirate"] .rbt-p-al{transform:rotate(3.1deg) scale(0.91)}
+.rbt[data-state="pirate"] .rbt-a-torso{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="pirate"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="pirate"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="pirate"] .rbt-a-ar{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-14deg;--b:16deg}
+.rbt[data-state="ninja"] .rbt-e-angry,.rbt[data-state="ninja"] .rbt-x-ninja{opacity:1}
+.rbt[data-state="ninja"] .rbt-p-ant{opacity:0}
+.rbt[data-state="ninja"] .rbt-p-ar{transform:rotate(-62.1deg) scale(0.83)}
+.rbt[data-state="ninja"] .rbt-p-al{transform:rotate(-80.3deg) scale(0.85)}
+.rbt[data-state="ninja"] .rbt-p-torso{transform:rotate(-4deg)}
+.rbt[data-state="ninja"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="ninja"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="ninja"] .rbt-ninja-0{animation:rbt-k-rot 0.6s ease-in-out infinite both;--a:-6deg;--b:8deg;transform-origin:64px 70px}
+.rbt[data-state="ninja"] .rbt-ninja-1{animation:rbt-k-spin 0.4s linear infinite both;--a:0deg;--b:360deg}
+.rbt[data-state="ninja"] .rbt-ninja-2{animation:rbt-k-drift 1.2s linear -0.75s infinite both;--a:50px;--b:-14px}
+.rbt[data-state="ninja"] .rbt-ninja-3{animation:rbt-k-spin 0.4s linear infinite both;--a:0deg;--b:360deg}
+.rbt[data-state="ninja"] .rbt-ninja-4{animation:rbt-k-drift 1.2s linear -0.15s infinite both;--a:50px;--b:4px}
+.rbt[data-state="ninja"] .rbt-a-ar{animation:rbt-k-throw 1.2s ease-in-out infinite both;--a:-50deg;--b:10deg}
+@keyframes rbt-k-throw{0%,60%,to{transform:none}20%{transform:rotate(var(--a))}32%{transform:rotate(var(--b))}}
+.rbt[data-state="super-heros"] .rbt-e-open,.rbt[data-state="super-heros"] .rbt-m-smile,.rbt[data-state="super-heros"] .rbt-x-super-heros{opacity:1}
+.rbt[data-state="super-heros"] .rbt-p-ar{transform:rotate(-115.7deg) scale(1.23)}
+.rbt[data-state="super-heros"] .rbt-p-al{transform:rotate(-13.9deg) scale(0.86)}
+.rbt[data-state="super-heros"] .rbt-p-torso{transform:rotate(5deg)}
+.rbt[data-state="super-heros"] .rbt-a-hop{animation:rbt-k-my 2s ease-in-out infinite both;--a:-6px;--b:-15px}
+.rbt[data-state="super-heros"] .rbt-shadow{animation:rbt-k-sc 2s ease-in-out infinite both;--a:0.85;--b:0.68}
+.rbt[data-state="super-heros"] .rbt-a-fl{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-6deg;--b:8deg}
+.rbt[data-state="super-heros"] .rbt-a-fr{animation:rbt-k-rot 1s ease-in-out infinite both;--a:8deg;--b:-6deg}
+.rbt[data-state="super-heros"] .rbt-a-head{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="super-heros"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="super-heros"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="super-heros"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="super-heros"] .rbt-super-heros-0{animation:rbt-k-rot 0.9s ease-in-out infinite both;--a:-4deg;--b:5deg;transform-origin:120px 136px}
+.rbt[data-state="astronaute"] .rbt-e-open,.rbt[data-state="astronaute"] .rbt-m-smile,.rbt[data-state="astronaute"] .rbt-x-astronaute{opacity:1}
+.rbt[data-state="astronaute"] .rbt-p-ant{opacity:0}
+.rbt[data-state="astronaute"] .rbt-p-ar{transform:rotate(-77.6deg) scale(0.97)}
+.rbt[data-state="astronaute"] .rbt-p-al{transform:rotate(39.7deg) scale(0.96)}
+.rbt[data-state="astronaute"] .rbt-a-hop{animation:rbt-k-my 4s ease-in-out infinite both;--a:-4px;--b:-13px}
+.rbt[data-state="astronaute"] .rbt-shadow{animation:rbt-k-sc 4s ease-in-out infinite both;--a:0.75;--b:0.6}
+.rbt[data-state="astronaute"] .rbt-a-torso{animation:rbt-k-rot 5s ease-in-out infinite both;--a:-7deg;--b:7deg}
+.rbt[data-state="astronaute"] .rbt-a-fl{animation:rbt-k-rot 2.6s ease-in-out infinite both;--a:-8deg;--b:10deg}
+.rbt[data-state="astronaute"] .rbt-a-fr{animation:rbt-k-rot 2.2s ease-in-out infinite both;--a:8deg;--b:-8deg}
+.rbt[data-state="astronaute"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="astronaute"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="astronaute"] .rbt-astronaute-0{animation:rbt-k-op 2.2s ease-in-out infinite both;--a:0.15;--b:1}
+.rbt[data-state="astronaute"] .rbt-astronaute-1{animation:rbt-k-op 2.2s ease-in-out -0.6s infinite both;--a:0.15;--b:1}
+.rbt[data-state="astronaute"] .rbt-astronaute-2{animation:rbt-k-op 2.2s ease-in-out -1.1s infinite both;--a:0.15;--b:1}
+.rbt[data-state="astronaute"] .rbt-astronaute-3{animation:rbt-k-op 2.2s ease-in-out -1.5s infinite both;--a:0.15;--b:1}
+.rbt[data-state="astronaute"] .rbt-astronaute-4{animation:rbt-k-op 2.2s ease-in-out -0.3s infinite both;--a:0.15;--b:1}
+.rbt[data-state="astronaute"] .rbt-a-ar{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-10deg;--b:14deg}
+.rbt[data-state="astronaute"] .rbt-a-al{animation:rbt-k-rot 3.4s ease-in-out infinite both;--a:-12deg;--b:10deg}
+.rbt[data-state="roi"] .rbt-e-half,.rbt[data-state="roi"] .rbt-m-smile,.rbt[data-state="roi"] .rbt-x-roi{opacity:1}
+.rbt[data-state="roi"] .rbt-p-ant{opacity:0}
+.rbt[data-state="roi"] .rbt-p-ar{transform:rotate(-47.6deg) scale(0.83)}
+.rbt[data-state="roi"] .rbt-p-al{transform:rotate(1.5deg) scale(0.95)}
+.rbt[data-state="roi"] .rbt-p-head{transform:rotate(-3deg)}
+.rbt[data-state="roi"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="roi"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="roi"] .rbt-roi-0{animation:rbt-k-flash 3s ease-in-out infinite both;transform-origin:196px 86px}
+.rbt[data-state="roi"] .rbt-a-ar{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="halloween"] .rbt-e-wink,.rbt[data-state="halloween"] .rbt-m-grin,.rbt[data-state="halloween"] .rbt-x-halloween{opacity:1}
+.rbt[data-state="halloween"] .rbt-p-ant{opacity:0}
+.rbt[data-state="halloween"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="halloween"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="halloween"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="halloween"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="halloween"] .rbt-halloween-0{animation:rbt-k-sc 0.5s ease-in-out infinite both;--a:1;--b:0.7}
+.rbt[data-state="halloween"] .rbt-halloween-1{animation:rbt-k-my 2s ease-in-out infinite both;--a:-6px;--b:8px}
+.rbt[data-state="halloween"] .rbt-halloween-2{animation:rbt-k-sc 0.5s ease-in-out infinite both;--a:1;--b:0.7}
+.rbt[data-state="halloween"] .rbt-halloween-3{animation:rbt-k-my 2s ease-in-out -1s infinite both;--a:-6px;--b:8px}
+.rbt[data-state="halloween"] .rbt-halloween-4{animation:rbt-k-op 0.7s ease-in-out infinite both;--a:1;--b:0.55}
+.rbt[data-state="halloween"] .rbt-halloween-5{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-3deg;--b:3deg;transform-origin:120px 204px}
+.rbt[data-state="scientifique"] .rbt-e-open,.rbt[data-state="scientifique"] .rbt-m-o,.rbt[data-state="scientifique"] .rbt-x-scientifique{opacity:1}
+.rbt[data-state="scientifique"] .rbt-p-ar{transform:rotate(-52.1deg) scale(0.9)}
+.rbt[data-state="scientifique"] .rbt-p-al{transform:rotate(23.9deg) scale(0.93)}
+.rbt[data-state="scientifique"] .rbt-p-eyes{transform:translateX(4px)}
+.rbt[data-state="scientifique"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="scientifique"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="scientifique"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="scientifique"] .rbt-scientifique-0{animation:rbt-k-drift 1.8s linear infinite both;--a:-6px;--b:-52px}
+.rbt[data-state="scientifique"] .rbt-scientifique-1{animation:rbt-k-drift 1.8s linear -0.6s infinite both;--a:4px;--b:-52px}
+.rbt[data-state="scientifique"] .rbt-scientifique-2{animation:rbt-k-drift 1.8s linear -1.2s infinite both;--a:9px;--b:-52px}
+.rbt[data-state="scientifique"] .rbt-a-ar{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:-5deg;--b:7deg}
+.rbt[data-state="scientifique"] .rbt-a-al{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-5deg;--b:5deg}
+.rbt[data-state="pompier"] .rbt-e-open,.rbt[data-state="pompier"] .rbt-m-side,.rbt[data-state="pompier"] .rbt-x-pompier{opacity:1}
+.rbt[data-state="pompier"] .rbt-a-hop,.rbt[data-state="pompier"] .rbt-shadow{transform:translateX(-34px)}
+.rbt[data-state="pompier"] .rbt-p-ar{transform:rotate(-57.3deg) scale(0.63)}
+.rbt[data-state="pompier"] .rbt-p-al{transform:rotate(-82.1deg) scale(1.15)}
+.rbt[data-state="pompier"] .rbt-p-eyes{transform:translateX(7px)}
+.rbt[data-state="pompier"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="pompier"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="pompier"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="pompier"] .rbt-pompier-0{animation:rbt-k-sc 0.4s ease-in-out infinite both;--a:0.9;--b:1.1}
+.rbt[data-state="pompier"] .rbt-pompier-1{animation:rbt-k-drift 0.9s linear infinite both;--a:42px;--b:38px}
+.rbt[data-state="pompier"] .rbt-pompier-2{animation:rbt-k-drift 0.9s linear -0.18s infinite both;--a:42px;--b:42px}
+.rbt[data-state="pompier"] .rbt-pompier-3{animation:rbt-k-drift 0.9s linear -0.36s infinite both;--a:42px;--b:46px}
+.rbt[data-state="pompier"] .rbt-pompier-4{animation:rbt-k-drift 0.9s linear -0.54s infinite both;--a:42px;--b:50px}
+.rbt[data-state="pompier"] .rbt-pompier-5{animation:rbt-k-drift 0.9s linear -0.72s infinite both;--a:42px;--b:54px}
+.rbt[data-state="pompier"] .rbt-a-ar{animation:rbt-k-rot 0.3s ease-in-out infinite both;--a:-2deg;--b:2deg}
+.rbt[data-state="peindre"] .rbt-e-open,.rbt[data-state="peindre"] .rbt-m-side,.rbt[data-state="peindre"] .rbt-x-peindre{opacity:1}
+.rbt[data-state="peindre"] .rbt-a-hop,.rbt[data-state="peindre"] .rbt-shadow{transform:translateX(-34px)}
+.rbt[data-state="peindre"] .rbt-p-ant{opacity:0}
+.rbt[data-state="peindre"] .rbt-p-ar{transform:rotate(-109.2deg) scale(0.99)}
+.rbt[data-state="peindre"] .rbt-p-al{transform:rotate(11.4deg) scale(0.74)}
+.rbt[data-state="peindre"] .rbt-p-eyes{transform:translateX(6px)}
+.rbt[data-state="peindre"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="peindre"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="peindre"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="peindre"] .rbt-peindre-0{animation:rbt-k-sx 5s ease-in-out infinite both;--a:0.05;--b:1;transform-origin:172px 60px}
+.rbt[data-state="peindre"] .rbt-peindre-1{animation:rbt-k-sx 5s ease-in-out infinite both;--a:0.05;--b:1;transform-origin:172px 60px}
+.rbt[data-state="peindre"] .rbt-peindre-2{animation:rbt-k-pop 5s ease-in-out infinite both;transform-origin:212px 64px}
+.rbt[data-state="peindre"] .rbt-a-ar{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-6deg;--b:9deg}
+@keyframes rbt-k-sx{0%,to{transform:scaleX(var(--a))}85%{transform:scaleX(var(--b))}}
+@keyframes rbt-k-pop{0%,25%{transform:scale(0)}37%{transform:scale(1.2)}45%,92%{transform:scale(1)}to{transform:scale(0)}}
+.rbt[data-state="servir"] .rbt-e-happy,.rbt[data-state="servir"] .rbt-m-smile,.rbt[data-state="servir"] .rbt-x-servir{opacity:1}
+.rbt[data-state="servir"] .rbt-p-ar{transform:rotate(-81.5deg) scale(0.94)}
+.rbt[data-state="servir"] .rbt-p-al{transform:rotate(-81.0deg) scale(0.78)}
+.rbt[data-state="servir"] .rbt-a-torso{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:0deg;--b:5deg}
+.rbt[data-state="servir"] .rbt-a-head{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-2deg;--b:5deg}
+.rbt[data-state="servir"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="servir"] .rbt-servir-0{animation:rbt-k-my 2.8s ease-in-out infinite both;--a:0px;--b:-12px}
+.rbt[data-state="diplome"] .rbt-e-star,.rbt[data-state="diplome"] .rbt-m-grin,.rbt[data-state="diplome"] .rbt-x-diplome{opacity:1}
+.rbt[data-state="diplome"] .rbt-p-ant{opacity:0}
+.rbt[data-state="diplome"] .rbt-p-ar{transform:rotate(-99.0deg) scale(1.04)}
+.rbt[data-state="diplome"] .rbt-p-al{transform:rotate(81.8deg) scale(0.77)}
+.rbt[data-state="diplome"] .rbt-a-hop{animation:rbt-k-my 0.8s ease-in-out infinite both;--a:0px;--b:-9px}
+.rbt[data-state="diplome"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="diplome"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="diplome"] .rbt-diplome-0{animation:rbt-k-rot 1.2s ease-in-out infinite both;--a:-3deg;--b:4deg;transform-origin:120px 40px}
+.rbt[data-state="diplome"] .rbt-diplome-1{animation:rbt-k-fall 2.4s linear infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-2{animation:rbt-k-fall 2.4s linear -0.9s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-3{animation:rbt-k-fall 2.4s linear -1.6s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-4{animation:rbt-k-fall 2.4s linear -2.1s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-5{animation:rbt-k-fall 2.4s linear -0.4s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-6{animation:rbt-k-fall 2.4s linear -1.3s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-7{animation:rbt-k-fall 2.4s linear -1.9s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-8{animation:rbt-k-fall 2.4s linear -0.7s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-9{animation:rbt-k-fall 2.4s linear -1.1s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-diplome-10{animation:rbt-k-fall 2.4s linear -2.2s infinite both;--a:8px;--b:205px}
+.rbt[data-state="diplome"] .rbt-a-ar{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:-8deg;--b:8deg}
+.rbt[data-state="diplome"] .rbt-a-al{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:8deg;--b:-8deg}
+@keyframes rbt-k-fall{0%{transform:translateY(-10px);opacity:0}10%,85%{opacity:1}to{transform:translate(var(--a),var(--b)) rotate(500deg);opacity:0}}
+.rbt[data-state="skate"] .rbt-e-open,.rbt[data-state="skate"] .rbt-m-grin,.rbt[data-state="skate"] .rbt-x-skate{opacity:1}
+.rbt[data-state="skate"] .rbt-p-ar{transform:rotate(-74.0deg) scale(1.01)}
+.rbt[data-state="skate"] .rbt-p-al{transform:rotate(74.0deg) scale(1.01)}
+.rbt[data-state="skate"] .rbt-p-eyes{transform:translateX(5px)}
+.rbt[data-state="skate"] .rbt-p-torso{transform:rotate(4deg)}
+.rbt[data-state="skate"] .rbt-a-hop{animation:rbt-k-jump 2.4s ease-in-out infinite both;--a:-24px;--b:-12deg}
+.rbt[data-state="skate"] .rbt-shadow{animation:rbt-k-sc 2.4s ease-in-out infinite both;--a:1;--b:0.8}
+.rbt[data-state="skate"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="skate"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="skate"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="skate"] .rbt-skate-0{animation:rbt-k-jump 2.4s ease-in-out infinite both;--a:-24px;--b:-12deg;transform-origin:120px 216px}
+.rbt[data-state="skate"] .rbt-skate-1{animation:rbt-k-mx 0.8s ease-in-out infinite both;--a:14px;--b:-10px}
+.rbt[data-state="skate"] .rbt-skate-2{animation:rbt-k-mx 0.8s ease-in-out -0.3s infinite both;--a:14px;--b:-10px}
+.rbt[data-state="skate"] .rbt-skate-3{animation:rbt-k-mx 0.8s ease-in-out -0.5s infinite both;--a:14px;--b:-10px}
+.rbt[data-state="skate"] .rbt-a-hop{transform-origin:120px 216px}
+.rbt[data-state="skate"] .rbt-a-ar{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:8deg;--b:-22deg}
+.rbt[data-state="skate"] .rbt-a-al{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-8deg;--b:22deg}
+.rbt[data-state="surf"] .rbt-e-happy,.rbt[data-state="surf"] .rbt-m-grin,.rbt[data-state="surf"] .rbt-x-surf{opacity:1}
+.rbt[data-state="surf"] .rbt-p-ar{transform:rotate(-76.8deg) scale(1.02)}
+.rbt[data-state="surf"] .rbt-p-al{transform:rotate(62.1deg) scale(0.99)}
+.rbt[data-state="surf"] .rbt-a-hop{animation:rbt-k-my 2s ease-in-out infinite both;--a:-16px;--b:-24px}
+.rbt[data-state="surf"] .rbt-a-torso{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-7deg;--b:7deg}
+.rbt[data-state="surf"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="surf"] .rbt-surf-0{animation:rbt-k-my 2s ease-in-out infinite both;--a:-16px;--b:-24px}
+.rbt[data-state="surf"] .rbt-surf-1{animation:rbt-k-mx 2.4s ease-in-out infinite both;--a:-28px;--b:28px}
+.rbt[data-state="surf"] .rbt-surf-2{animation:rbt-k-mx 1.9s ease-in-out infinite both;--a:20px;--b:-24px}
+.rbt[data-state="surf"] .rbt-shadow{opacity:0}
+.rbt[data-state="surf"] .rbt-a-ar{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-14deg;--b:14deg}
+.rbt[data-state="surf"] .rbt-a-al{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-14deg;--b:14deg}
+.rbt[data-state="basket"] .rbt-e-open,.rbt[data-state="basket"] .rbt-m-smile,.rbt[data-state="basket"] .rbt-x-basket{opacity:1}
+.rbt[data-state="basket"] .rbt-a-hop,.rbt[data-state="basket"] .rbt-shadow{transform:translateX(-14px)}
+.rbt[data-state="basket"] .rbt-p-ar{transform:rotate(-38.5deg) scale(0.91)}
+.rbt[data-state="basket"] .rbt-p-al{transform:rotate(19.4deg) scale(0.92)}
+.rbt[data-state="basket"] .rbt-p-eyes{transform:translate(6px,4px)}
+.rbt[data-state="basket"] .rbt-a-torso{animation:rbt-k-my 0.6s ease-in-out infinite both;--a:2px;--b:-1px}
+.rbt[data-state="basket"] .rbt-a-head{animation:rbt-k-rot 1.2s ease-in-out infinite both;--a:2deg;--b:6deg}
+.rbt[data-state="basket"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="basket"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="basket"] .rbt-basket-0{animation:rbt-k-my 0.6s ease-in-out infinite both;--a:0px;--b:-24px}
+.rbt[data-state="basket"] .rbt-a-ar{animation:rbt-k-rot 0.6s ease-in-out infinite both;--a:12deg;--b:-12deg}
+.rbt[data-state="football"] .rbt-e-open,.rbt[data-state="football"] .rbt-m-smile,.rbt[data-state="football"] .rbt-x-football{opacity:1}
+.rbt[data-state="football"] .rbt-a-hop,.rbt[data-state="football"] .rbt-shadow{transform:translateX(-14px)}
+.rbt[data-state="football"] .rbt-p-ar{transform:rotate(-62.1deg) scale(0.88)}
+.rbt[data-state="football"] .rbt-p-al{transform:rotate(62.1deg) scale(0.88)}
+.rbt[data-state="football"] .rbt-p-eyes{transform:translate(6px,4px)}
+.rbt[data-state="football"] .rbt-a-look{animation:rbt-k-my 1s ease-in-out infinite both;--a:3px;--b:-7px}
+.rbt[data-state="football"] .rbt-a-fr{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-34deg;--b:0deg}
+.rbt[data-state="football"] .rbt-a-torso{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-4deg;--b:1deg}
+.rbt[data-state="football"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="football"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="football"] .rbt-football-0{animation:rbt-k-spin 2s linear infinite both;--a:0deg;--b:360deg}
+.rbt[data-state="football"] .rbt-football-1{animation:rbt-k-my 1s ease-in-out infinite both;--a:0px;--b:-74px}
+.rbt[data-state="football"] .rbt-a-ar{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-8deg;--b:8deg}
+.rbt[data-state="football"] .rbt-a-al{animation:rbt-k-rot 1s ease-in-out infinite both;--a:8deg;--b:-8deg}
+.rbt[data-state="jongler"] .rbt-e-open,.rbt[data-state="jongler"] .rbt-m-o,.rbt[data-state="jongler"] .rbt-x-jongler{opacity:1}
+.rbt[data-state="jongler"] .rbt-p-ar{transform:rotate(-26.1deg) scale(0.71)}
+.rbt[data-state="jongler"] .rbt-p-al{transform:rotate(26.1deg) scale(0.71)}
+.rbt[data-state="jongler"] .rbt-p-eyes{transform:translateY(-5px)}
+.rbt[data-state="jongler"] .rbt-a-look{animation:rbt-k-mx 1.2s ease-in-out infinite both;--a:-6px;--b:6px}
+.rbt[data-state="jongler"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="jongler"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="jongler"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="jongler"] .rbt-jongler-0{animation:rbt-k-juggle 1.8s linear infinite both}
+.rbt[data-state="jongler"] .rbt-jongler-1{animation:rbt-k-juggle 1.8s linear -0.6s infinite both}
+.rbt[data-state="jongler"] .rbt-jongler-2{animation:rbt-k-juggle 1.8s linear -1.2s infinite both}
+.rbt[data-state="jongler"] .rbt-a-ar{animation:rbt-k-rot 0.6s ease-in-out infinite both;--a:8deg;--b:-12deg}
+.rbt[data-state="jongler"] .rbt-a-al{animation:rbt-k-rot 0.6s ease-in-out infinite both;--a:12deg;--b:-8deg}
+@keyframes rbt-k-juggle{0%{transform:translate(-58px,152px)}10%{transform:translate(-40px,80px)}25%{transform:translate(0,10px)}40%{transform:translate(40px,80px)}50%{transform:translate(58px,152px)}60%{transform:translate(40px,100px)}75%{transform:translate(0,36px)}90%{transform:translate(-40px,100px)}to{transform:translate(-58px,152px)}}
+.rbt[data-state="pecher"] .rbt-e-open,.rbt[data-state="pecher"] .rbt-m-smile,.rbt[data-state="pecher"] .rbt-x-pecher{opacity:1}
+.rbt[data-state="pecher"] .rbt-a-hop,.rbt[data-state="pecher"] .rbt-shadow{transform:translateX(-34px)}
+.rbt[data-state="pecher"] .rbt-p-ant{opacity:0}
+.rbt[data-state="pecher"] .rbt-p-ar{transform:rotate(-27.1deg) scale(0.63)}
+.rbt[data-state="pecher"] .rbt-p-al{transform:rotate(-69.1deg) scale(1.11)}
+.rbt[data-state="pecher"] .rbt-p-eyes{transform:translate(6px,3px)}
+.rbt[data-state="pecher"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="pecher"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="pecher"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="pecher"] .rbt-pecher-0{animation:rbt-k-jump 3.6s ease-in-out infinite both;--a:-38px;--b:-120deg}
+.rbt[data-state="pecher"] .rbt-a-ar{animation:rbt-k-throw 3.6s ease-in-out infinite both;--a:3deg;--b:-9deg}
+.rbt[data-state="ecrire"] .rbt-e-open,.rbt[data-state="ecrire"] .rbt-m-side,.rbt[data-state="ecrire"] .rbt-x-ecrire{opacity:1}
+.rbt[data-state="ecrire"] .rbt-p-ar{transform:rotate(52.3deg) scale(0.63)}
+.rbt[data-state="ecrire"] .rbt-p-al{transform:rotate(-36.4deg) scale(1.05)}
+.rbt[data-state="ecrire"] .rbt-p-eyes{transform:translateY(6px) scaleY(.75)}
+.rbt[data-state="ecrire"] .rbt-p-head{transform:translateY(3px)}
+.rbt[data-state="ecrire"] .rbt-a-look{animation:rbt-k-mx 1.2s ease-in-out infinite both;--a:-4px;--b:4px}
+.rbt[data-state="ecrire"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="ecrire"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="ecrire"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="ecrire"] .rbt-ecrire-0{animation:rbt-k-sx 4s ease-in-out infinite both;--a:0.02;--b:1;transform-origin:103px 169px}
+.rbt[data-state="ecrire"] .rbt-ecrire-1{animation:rbt-k-sx 4s ease-in-out -0.2s infinite both;--a:0.02;--b:1;transform-origin:103px 178px}
+.rbt[data-state="ecrire"] .rbt-ecrire-2{animation:rbt-k-sx 4s ease-in-out -0.4s infinite both;--a:0.02;--b:1;transform-origin:103px 187px}
+.rbt[data-state="ecrire"] .rbt-a-ar{animation:rbt-k-rot 0.5s ease-in-out infinite both;--a:-5deg;--b:7deg}
+.rbt[data-state="chanter"] .rbt-e-happy,.rbt[data-state="chanter"] .rbt-m-laugh,.rbt[data-state="chanter"] .rbt-x-chanter{opacity:1}
+.rbt[data-state="chanter"] .rbt-p-ar{transform:rotate(177.4deg) scale(0.51)}
+.rbt[data-state="chanter"] .rbt-p-al{transform:rotate(80.5deg) scale(0.99)}
+.rbt[data-state="chanter"] .rbt-a-mouth{animation:rbt-k-sc 0.7s ease-in-out infinite both;--a:0.6;--b:1.1}
+.rbt[data-state="chanter"] .rbt-a-head{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-7deg;--b:5deg}
+.rbt[data-state="chanter"] .rbt-a-torso{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:4deg}
+.rbt[data-state="chanter"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="chanter"] .rbt-chanter-0{animation:rbt-k-drift 2.4s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="chanter"] .rbt-chanter-1{animation:rbt-k-drift 2.4s linear -0.6s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="chanter"] .rbt-chanter-2{animation:rbt-k-drift 2.4s linear -1.2s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="chanter"] .rbt-chanter-3{animation:rbt-k-drift 2.4s linear -1.7999999999999998s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="chanter"] .rbt-a-al{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-18deg;--b:14deg}
+.rbt[data-state="batterie"] .rbt-e-happy,.rbt[data-state="batterie"] .rbt-m-grin,.rbt[data-state="batterie"] .rbt-x-batterie{opacity:1}
+.rbt[data-state="batterie"] .rbt-p-ar{transform:rotate(-27.6deg) scale(0.5)}
+.rbt[data-state="batterie"] .rbt-p-al{transform:rotate(27.6deg) scale(0.5)}
+.rbt[data-state="batterie"] .rbt-a-head{animation:rbt-k-rot 0.72s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.rbt[data-state="batterie"] .rbt-a-hop{animation:rbt-k-my 0.36s ease-in-out infinite both;--a:0px;--b:-2px}
+.rbt[data-state="batterie"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="batterie"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="batterie"] .rbt-batterie-0{animation:rbt-k-rot 0.4s ease-in-out infinite both;--a:-7deg;--b:9deg;transform-origin:26px 156px}
+.rbt[data-state="batterie"] .rbt-batterie-1{animation:rbt-k-rot 0.4s ease-in-out infinite both;--a:7deg;--b:-9deg;transform-origin:214px 156px}
+.rbt[data-state="batterie"] .rbt-batterie-2{animation:rbt-k-sc 0.72s ease-in-out infinite both;--a:1;--b:1.06;transform-origin:120px 200px}
+.rbt[data-state="batterie"] .rbt-batterie-3{animation:rbt-k-drift 2s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="batterie"] .rbt-batterie-4{animation:rbt-k-drift 2s linear -0.5s infinite both;--a:5px;--b:-34px}
+.rbt[data-state="batterie"] .rbt-a-ar{animation:rbt-k-rot 0.36s ease-in-out infinite both;--a:-34deg;--b:6deg}
+.rbt[data-state="batterie"] .rbt-a-al{animation:rbt-k-rot 0.36s ease-in-out infinite both;--a:-6deg;--b:34deg}
+.rbt[data-state="casque"] .rbt-e-closed,.rbt[data-state="casque"] .rbt-m-smile,.rbt[data-state="casque"] .rbt-x-casque{opacity:1}
+.rbt[data-state="casque"] .rbt-p-ant{opacity:0}
+.rbt[data-state="casque"] .rbt-p-ar{transform:rotate(-107.1deg) scale(1.25)}
+.rbt[data-state="casque"] .rbt-p-al{transform:rotate(6.6deg) scale(1.01)}
+.rbt[data-state="casque"] .rbt-a-head{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.rbt[data-state="casque"] .rbt-a-torso{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="casque"] .rbt-a-fr{animation:rbt-k-rot 0.5s ease-in-out infinite both;--a:0deg;--b:14deg}
+.rbt[data-state="casque"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="casque"] .rbt-casque-0{animation:rbt-k-eq 0.7s ease-in-out infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-1{animation:rbt-k-eq 0.5s ease-in-out -0.2s infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-2{animation:rbt-k-eq 0.6s ease-in-out -0.1s infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-3{animation:rbt-k-eq 0.55s ease-in-out -0.1s infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-4{animation:rbt-k-eq 0.75s ease-in-out -0.3s infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-5{animation:rbt-k-eq 0.5s ease-in-out infinite both;--a:0.2;--b:1;transform-origin:0px 208px}
+.rbt[data-state="casque"] .rbt-casque-6{animation:rbt-k-drift 2.4s linear infinite both;--a:5px;--b:-34px}
+.rbt[data-state="casque"] .rbt-casque-7{animation:rbt-k-drift 2.4s linear -0.6s infinite both;--a:5px;--b:-34px}
+@keyframes rbt-k-eq{0%,to{transform:scaleY(var(--a))}50%{transform:scaleY(var(--b))}}
+.rbt[data-state="ballon"] .rbt-e-open,.rbt[data-state="ballon"] .rbt-m-grin,.rbt[data-state="ballon"] .rbt-x-ballon{opacity:1}
+.rbt[data-state="ballon"] .rbt-p-ar{transform:rotate(-109.2deg) scale(0.99)}
+.rbt[data-state="ballon"] .rbt-p-al{transform:rotate(25.8deg) scale(0.97)}
+.rbt[data-state="ballon"] .rbt-p-eyes{transform:translate(4px,-5px)}
+.rbt[data-state="ballon"] .rbt-p-torso{transform:rotate(-5deg)}
+.rbt[data-state="ballon"] .rbt-a-hop{animation:rbt-k-my 4s ease-in-out infinite both;--a:-2px;--b:-14px}
+.rbt[data-state="ballon"] .rbt-shadow{animation:rbt-k-sc 4s ease-in-out infinite both;--a:0.8;--b:0.6}
+.rbt[data-state="ballon"] .rbt-a-torso{animation:rbt-k-rot 4s ease-in-out infinite both;--a:-5deg;--b:5deg}
+.rbt[data-state="ballon"] .rbt-a-fl{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:-10deg;--b:12deg}
+.rbt[data-state="ballon"] .rbt-a-fr{animation:rbt-k-rot 1.4s ease-in-out infinite both;--a:12deg;--b:-10deg}
+.rbt[data-state="ballon"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="ballon"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="ballon"] .rbt-a-al{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-8deg;--b:14deg}
+.rbt[data-state="glace"] .rbt-e-happy,.rbt[data-state="glace"] .rbt-m-tongue,.rbt[data-state="glace"] .rbt-x-glace{opacity:1}
+.rbt[data-state="glace"] .rbt-p-ar{transform:rotate(92.9deg) scale(0.43)}
+.rbt[data-state="glace"] .rbt-p-al{transform:rotate(6.6deg) scale(1.01)}
+.rbt[data-state="glace"] .rbt-p-head{transform:rotate(-4deg)}
+.rbt[data-state="glace"] .rbt-a-head{animation:rbt-k-rot 2s ease-in-out infinite both;--a:-2deg;--b:8deg}
+.rbt[data-state="glace"] .rbt-a-ant{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-8deg;--b:8deg}
+.rbt[data-state="glace"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="glace"] .rbt-a-ar{animation:rbt-k-rot 2s ease-in-out infinite both;--a:4deg;--b:-6deg}
+.rbt[data-state="cinema"] .rbt-e-open,.rbt[data-state="cinema"] .rbt-m-wow,.rbt[data-state="cinema"] .rbt-x-cinema{opacity:1}
+.rbt[data-state="cinema"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="cinema"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="cinema"] .rbt-a-mouth{animation:rbt-k-sc 0.6s ease-in-out infinite both;--a:0.5;--b:1.05}
+.rbt[data-state="cinema"] .rbt-a-head{animation:rbt-k-rot 4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="cinema"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="cinema"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="cinema"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="cinema"] .rbt-cinema-0{animation:rbt-k-drift 1.5s linear infinite both;--a:-14px;--b:-34px}
+.rbt[data-state="cinema"] .rbt-cinema-1{animation:rbt-k-drift 1.5s linear -0.5s infinite both;--a:8px;--b:-34px}
+.rbt[data-state="cinema"] .rbt-cinema-2{animation:rbt-k-drift 1.5s linear -1s infinite both;--a:20px;--b:-34px}
+.rbt[data-state="bulles"] .rbt-e-open,.rbt[data-state="bulles"] .rbt-m-o,.rbt[data-state="bulles"] .rbt-x-bulles{opacity:1}
+.rbt[data-state="bulles"] .rbt-p-ar{transform:rotate(-41.5deg) scale(0.44)}
+.rbt[data-state="bulles"] .rbt-p-al{transform:rotate(-70.6deg) scale(0.92)}
+.rbt[data-state="bulles"] .rbt-p-eyes{transform:translateX(6px)}
+.rbt[data-state="bulles"] .rbt-p-head{transform:rotate(4deg)}
+.rbt[data-state="bulles"] .rbt-a-mouth{animation:rbt-k-sc 2.4s ease-in-out infinite both;--a:0.8;--b:1.5}
+.rbt[data-state="bulles"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="bulles"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="bulles"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="bulles"] .rbt-bulles-0{animation:rbt-k-drift 3.2s linear infinite both;--a:34px;--b:-72px}
+.rbt[data-state="bulles"] .rbt-bulles-1{animation:rbt-k-drift 3.2s linear -0.8s infinite both;--a:46px;--b:-30px}
+.rbt[data-state="bulles"] .rbt-bulles-2{animation:rbt-k-drift 3.2s linear -1.6s infinite both;--a:18px;--b:-86px}
+.rbt[data-state="bulles"] .rbt-bulles-3{animation:rbt-k-drift 3.2s linear -2.4s infinite both;--a:42px;--b:20px}
+.rbt[data-state="corde"] .rbt-e-open,.rbt[data-state="corde"] .rbt-m-grin,.rbt[data-state="corde"] .rbt-x-corde{opacity:1}
+.rbt[data-state="corde"] .rbt-p-ar{transform:rotate(-36.9deg) scale(0.98)}
+.rbt[data-state="corde"] .rbt-p-al{transform:rotate(36.9deg) scale(0.98)}
+.rbt[data-state="corde"] .rbt-a-hop{animation:rbt-k-my 0.7s ease-in-out infinite both;--a:-15px;--b:0px}
+.rbt[data-state="corde"] .rbt-shadow{animation:rbt-k-sc 0.7s ease-in-out infinite both;--a:0.75;--b:1}
+.rbt[data-state="corde"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="corde"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="corde"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="corde"] .rbt-corde-0{animation:rbt-k-rope 0.7s ease-in-out infinite both;transform-origin:120px 170px}
+.rbt[data-state="corde"] .rbt-corde-1{animation:rbt-k-my 0.7s ease-in-out infinite both;--a:-15px;--b:0px}
+.rbt[data-state="corde"] .rbt-a-ar{animation:rbt-k-rot 0.35s ease-in-out infinite both;--a:-5deg;--b:5deg}
+.rbt[data-state="corde"] .rbt-a-al{animation:rbt-k-rot 0.35s ease-in-out infinite both;--a:5deg;--b:-5deg}
+@keyframes rbt-k-rope{0%,to{transform:scaleY(1)}50%{transform:scaleY(-2.6)}}
+.rbt[data-state="camping"] .rbt-e-happy,.rbt[data-state="camping"] .rbt-m-smile,.rbt[data-state="camping"] .rbt-x-camping{opacity:1}
+.rbt[data-state="camping"] .rbt-a-hop,.rbt[data-state="camping"] .rbt-shadow{transform:translateX(-40px)}
+.rbt[data-state="camping"] .rbt-p-ar{transform:rotate(-0.7deg) scale(0.65)}
+.rbt[data-state="camping"] .rbt-p-al{transform:rotate(-1.3deg) scale(1.05)}
+.rbt[data-state="camping"] .rbt-p-torso{transform:translateY(11px)}
+.rbt[data-state="camping"] .rbt-p-fl{transform:translateX(-9px)}
+.rbt[data-state="camping"] .rbt-p-fr{transform:translateX(9px)}
+.rbt[data-state="camping"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="camping"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="camping"] .rbt-camping-0{animation:rbt-k-op 2.4s ease-in-out infinite both;--a:0.2;--b:1}
+.rbt[data-state="camping"] .rbt-camping-1{animation:rbt-k-op 2.4s ease-in-out -0.8s infinite both;--a:0.2;--b:1}
+.rbt[data-state="camping"] .rbt-camping-2{animation:rbt-k-op 2.4s ease-in-out -1.4s infinite both;--a:0.2;--b:1}
+.rbt[data-state="camping"] .rbt-camping-3{animation:rbt-k-sc 0.4s ease-in-out infinite both;--a:0.9;--b:1.1}
+.rbt[data-state="camping"] .rbt-a-ar{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="selfie"] .rbt-e-wink,.rbt[data-state="selfie"] .rbt-m-grin,.rbt[data-state="selfie"] .rbt-x-selfie{opacity:1}
+.rbt[data-state="selfie"] .rbt-p-ar{transform:rotate(-86.5deg) scale(1.26)}
+.rbt[data-state="selfie"] .rbt-p-al{transform:rotate(88.7deg) scale(0.93)}
+.rbt[data-state="selfie"] .rbt-p-head{transform:rotate(8deg)}
+.rbt[data-state="selfie"] .rbt-p-eyes{transform:translateX(4px)}
+.rbt[data-state="selfie"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="selfie"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="selfie"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="selfie"] .rbt-selfie-0{animation:rbt-k-flash 3s ease-in-out infinite both}
+.rbt[data-state="synchroniser"] .rbt-e-open,.rbt[data-state="synchroniser"] .rbt-m-smile,.rbt[data-state="synchroniser"] .rbt-x-synchroniser{opacity:1}
+.rbt[data-state="synchroniser"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="synchroniser"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="synchroniser"] .rbt-p-eyes{transform:translateY(5px) scaleY(.85)}
+.rbt[data-state="synchroniser"] .rbt-bulb{animation:rbt-k-op 1s ease-in-out infinite both;--a:1;--b:0.35}
+.rbt[data-state="synchroniser"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-4deg;--b:4deg}
+.rbt[data-state="synchroniser"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="synchroniser"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="synchroniser"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="synchroniser"] .rbt-synchroniser-0{animation:rbt-k-spin 2s linear infinite both;--a:0deg;--b:360deg}
+.rbt[data-state="synchroniser"] .rbt-synchroniser-1{animation:rbt-k-my 3s ease-in-out infinite both;--a:2px;--b:-3px}
+.rbt[data-state="envoyer"] .rbt-e-open,.rbt[data-state="envoyer"] .rbt-m-grin,.rbt[data-state="envoyer"] .rbt-x-envoyer{opacity:1}
+.rbt[data-state="envoyer"] .rbt-a-hop,.rbt[data-state="envoyer"] .rbt-shadow{transform:translateX(-24px)}
+.rbt[data-state="envoyer"] .rbt-p-ar{transform:rotate(-78.0deg) scale(0.76)}
+.rbt[data-state="envoyer"] .rbt-p-al{transform:rotate(23.9deg) scale(0.93)}
+.rbt[data-state="envoyer"] .rbt-p-eyes{transform:translate(6px,-3px)}
+.rbt[data-state="envoyer"] .rbt-a-torso{animation:rbt-k-throw 2.4s ease-in-out infinite both;--a:-5deg;--b:6deg}
+.rbt[data-state="envoyer"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="envoyer"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="envoyer"] .rbt-envoyer-0{animation:rbt-k-fly 2.4s linear infinite both}
+.rbt[data-state="envoyer"] .rbt-envoyer-1{animation:rbt-k-puff 2.4s ease-in-out infinite both}
+.rbt[data-state="envoyer"] .rbt-envoyer-2{animation:rbt-k-puff 2.4s ease-in-out -2.2399999999999998s infinite both}
+.rbt[data-state="envoyer"] .rbt-envoyer-3{animation:rbt-k-puff 2.4s ease-in-out -2.08s infinite both}
+.rbt[data-state="envoyer"] .rbt-envoyer-4{animation:rbt-k-puff 2.4s ease-in-out -1.92s infinite both}
+.rbt[data-state="envoyer"] .rbt-a-ar{animation:rbt-k-throw 2.4s ease-in-out infinite both;--a:-46deg;--b:16deg}
+@keyframes rbt-k-fly{0%,28%{transform:scale(.6);opacity:0}32%{transform:none;opacity:1}75%{transform:translate(52px,-86px) rotate(-22deg);opacity:1}85%,to{transform:translate(64px,-112px) rotate(-26deg);opacity:0}}
+@keyframes rbt-k-puff{0%,38%{opacity:0}46%,60%{opacity:1}75%,to{opacity:0}}
+.rbt[data-state="verrouiller"] .rbt-e-wink,.rbt[data-state="verrouiller"] .rbt-m-smile,.rbt[data-state="verrouiller"] .rbt-x-verrouiller{opacity:1}
+.rbt[data-state="verrouiller"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="verrouiller"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="verrouiller"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="verrouiller"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="verrouiller"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="verrouiller"] .rbt-verrouiller-0{animation:rbt-k-latch 3s ease-in-out infinite both}
+.rbt[data-state="verrouiller"] .rbt-verrouiller-1{animation:rbt-k-pop 3s ease-in-out infinite both;transform-origin:152px 160px}
+@keyframes rbt-k-latch{0%,20%,to{transform:translateY(-10px)}32%,92%{transform:none}}
+.rbt[data-state="patienter"] .rbt-e-half,.rbt[data-state="patienter"] .rbt-m-flat,.rbt[data-state="patienter"] .rbt-x-patienter{opacity:1}
+.rbt[data-state="patienter"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="patienter"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="patienter"] .rbt-a-look{animation:rbt-k-look 4s ease-in-out infinite both;--a:-6px;--b:6px}
+.rbt[data-state="patienter"] .rbt-a-fl{animation:rbt-k-rot 1s ease-in-out infinite both;--a:0deg;--b:-14deg}
+.rbt[data-state="patienter"] .rbt-a-head{animation:rbt-k-rot 4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="patienter"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="patienter"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="patienter"] .rbt-patienter-0{animation:rbt-k-drain 4s ease-in-out infinite both;transform-origin:120px 183px}
+.rbt[data-state="patienter"] .rbt-patienter-1{animation:rbt-k-fill 4s ease-in-out infinite both;transform-origin:120px 202px}
+.rbt[data-state="patienter"] .rbt-patienter-2{animation:rbt-k-op 4s ease-in-out infinite both;--a:1;--b:1}
+.rbt[data-state="patienter"] .rbt-patienter-3{animation:rbt-k-flip 4s ease-in-out infinite both;transform-origin:120px 184px}
+@keyframes rbt-k-drain{0%{transform:scale(1)}78%,95%{transform:scale(.05)}to{transform:scale(1)}}
+@keyframes rbt-k-fill{0%{transform:scaleY(.05)}78%,95%{transform:scaleY(1)}to{transform:scaleY(.05)}}
+@keyframes rbt-k-flip{0%,82%{transform:none}96%,to{transform:rotate(180deg)}}
+.rbt[data-state="nettoyer"] .rbt-e-happy,.rbt[data-state="nettoyer"] .rbt-m-smile,.rbt[data-state="nettoyer"] .rbt-x-nettoyer{opacity:1}
+.rbt[data-state="nettoyer"] .rbt-p-ar{transform:rotate(-17.1deg) scale(0.59)}
+.rbt[data-state="nettoyer"] .rbt-p-al{transform:rotate(-80.5deg) scale(1.11)}
+.rbt[data-state="nettoyer"] .rbt-p-torso{transform:rotate(3deg)}
+.rbt[data-state="nettoyer"] .rbt-a-torso{animation:rbt-k-rot 1s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.rbt[data-state="nettoyer"] .rbt-a-head{animation:rbt-k-rot 1s ease-in-out infinite both;--a:3deg;--b:-3deg}
+.rbt[data-state="nettoyer"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="nettoyer"] .rbt-nettoyer-0{animation:rbt-k-drift 1s linear infinite both;--a:18px;--b:-18px}
+.rbt[data-state="nettoyer"] .rbt-nettoyer-1{animation:rbt-k-drift 1s linear -0.3s infinite both;--a:18px;--b:-26px}
+.rbt[data-state="nettoyer"] .rbt-nettoyer-2{animation:rbt-k-drift 1s linear -0.6s infinite both;--a:18px;--b:-34px}
+.rbt[data-state="nettoyer"] .rbt-nettoyer-3{animation:rbt-k-op 1.6s ease-in-out infinite both;--a:0;--b:1}
+.rbt[data-state="nettoyer"] .rbt-nettoyer-4{animation:rbt-k-op 1.6s ease-in-out infinite both;--a:1;--b:0}
+.rbt[data-state="nettoyer"] .rbt-a-ar{animation:rbt-k-rot 1s ease-in-out infinite both;--a:14deg;--b:-10deg}
+.rbt[data-state="nettoyer"] .rbt-a-al{animation:rbt-k-rot 1s ease-in-out infinite both;--a:10deg;--b:-8deg}
+.rbt[data-state="supprimer"] .rbt-e-open,.rbt[data-state="supprimer"] .rbt-m-side,.rbt[data-state="supprimer"] .rbt-x-supprimer{opacity:1}
+.rbt[data-state="supprimer"] .rbt-a-hop,.rbt[data-state="supprimer"] .rbt-shadow{transform:translateX(-34px)}
+.rbt[data-state="supprimer"] .rbt-p-ar{transform:rotate(-90.4deg) scale(0.77)}
+.rbt[data-state="supprimer"] .rbt-p-al{transform:rotate(8.4deg) scale(0.97)}
+.rbt[data-state="supprimer"] .rbt-p-eyes{transform:translate(7px,3px)}
+.rbt[data-state="supprimer"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="supprimer"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="supprimer"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="supprimer"] .rbt-supprimer-0{animation:rbt-k-toss 2.4s ease-in-out infinite both}
+.rbt[data-state="supprimer"] .rbt-supprimer-1{animation:rbt-k-lid 2.4s ease-in-out infinite both;transform-origin:230px 176px}
+.rbt[data-state="supprimer"] .rbt-a-ar{animation:rbt-k-throw 2.4s ease-in-out infinite both;--a:-40deg;--b:20deg}
+@keyframes rbt-k-toss{0%,28%{transform:none;opacity:0}30%{opacity:1}42%{transform:translate(28px,-34px) rotate(160deg)}56%{transform:translate(54px,6px) rotate(300deg);opacity:1}64%,to{transform:translate(55px,70px) rotate(360deg);opacity:0}}
+@keyframes rbt-k-lid{0%,34%,78%,to{transform:none}44%,64%{transform:rotate(58deg)}}
+.rbt[data-state="sauvegarder"] .rbt-e-happy,.rbt[data-state="sauvegarder"] .rbt-m-smile,.rbt[data-state="sauvegarder"] .rbt-x-sauvegarder{opacity:1}
+.rbt[data-state="sauvegarder"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="sauvegarder"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="sauvegarder"] .rbt-a-head{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-4deg;--b:4deg}
+.rbt[data-state="sauvegarder"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="sauvegarder"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="sauvegarder"] .rbt-sauvegarder-0{animation:rbt-k-my 3s ease-in-out infinite both;--a:0px;--b:-3px}
+.rbt[data-state="sauvegarder"] .rbt-sauvegarder-1{animation:rbt-k-pop 3s ease-in-out infinite both;transform-origin:150px 162px}
+.rbt[data-state="deployer"] .rbt-e-open,.rbt[data-state="deployer"] .rbt-m-grin,.rbt[data-state="deployer"] .rbt-x-deployer{opacity:1}
+.rbt[data-state="deployer"] .rbt-a-hop,.rbt[data-state="deployer"] .rbt-shadow{transform:translateX(-38px)}
+.rbt[data-state="deployer"] .rbt-p-ar{transform:rotate(-124.0deg) scale(0.88)}
+.rbt[data-state="deployer"] .rbt-p-al{transform:rotate(23.9deg) scale(0.93)}
+.rbt[data-state="deployer"] .rbt-p-eyes{transform:translateX(7px)}
+.rbt[data-state="deployer"] .rbt-a-look{animation:rbt-k-gaze 3.6s ease-in-out infinite both}
+.rbt[data-state="deployer"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="deployer"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="deployer"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="deployer"] .rbt-deployer-0{animation:rbt-k-sc 0.2s ease-in-out infinite both;--a:0.8;--b:1.15}
+.rbt[data-state="deployer"] .rbt-deployer-1{animation:rbt-k-launch 3.6s ease-in-out infinite both}
+.rbt[data-state="deployer"] .rbt-deployer-2{animation:rbt-k-smoke 3.6s linear infinite both;--a:-20px;--b:-4px}
+.rbt[data-state="deployer"] .rbt-deployer-3{animation:rbt-k-smoke 3.6s linear infinite both;--a:-8px;--b:-4px}
+.rbt[data-state="deployer"] .rbt-deployer-4{animation:rbt-k-smoke 3.6s linear infinite both;--a:8px;--b:-4px}
+.rbt[data-state="deployer"] .rbt-deployer-5{animation:rbt-k-smoke 3.6s linear infinite both;--a:20px;--b:-4px}
+.rbt[data-state="deployer"] .rbt-a-ar{animation:rbt-k-rot 0.6s ease-in-out infinite both;--a:-6deg;--b:8deg}
+@keyframes rbt-k-launch{0%,8%{transform:none}12%,20%,28%{transform:translateX(-1.5px)}16%,24%,32%{transform:translateX(1.5px)}62%{transform:translateY(-105px);opacity:1}76%,92%{transform:translateY(-165px);opacity:0}93%{transform:none;opacity:0}to{transform:none;opacity:1}}
+@keyframes rbt-k-gaze{0%,32%,92%,to{transform:translateY(4px)}65%,82%{transform:translateY(-9px)}}
+@keyframes rbt-k-smoke{0%,8%{transform:scale(.2);opacity:0}25%{opacity:.9}70%,to{transform:translate(var(--a),var(--b)) scale(1.6);opacity:0}}
+.rbt[data-state="deboguer"] .rbt-e-angry,.rbt[data-state="deboguer"] .rbt-m-side,.rbt[data-state="deboguer"] .rbt-x-deboguer{opacity:1}
+.rbt[data-state="deboguer"] .rbt-a-hop,.rbt[data-state="deboguer"] .rbt-shadow{transform:translateX(-34px)}
+.rbt[data-state="deboguer"] .rbt-p-ar{transform:rotate(-86.9deg) scale(0.74)}
+.rbt[data-state="deboguer"] .rbt-p-al{transform:rotate(14.8deg) scale(0.92)}
+.rbt[data-state="deboguer"] .rbt-p-eyes{transform:translate(6px,4px)}
+.rbt[data-state="deboguer"] .rbt-a-torso{animation:rbt-k-throw 1.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="deboguer"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="deboguer"] .rbt-deboguer-0{animation:rbt-k-my 0.2s ease-in-out infinite both;--a:0px;--b:-1.5px}
+.rbt[data-state="deboguer"] .rbt-deboguer-1{animation:rbt-k-mx 3.6s ease-in-out infinite both;--a:-22px;--b:20px}
+.rbt[data-state="deboguer"] .rbt-a-ar{animation:rbt-k-throw 1.8s ease-in-out infinite both;--a:-24deg;--b:46deg}
+.rbt[data-state="wifi"] .rbt-e-happy,.rbt[data-state="wifi"] .rbt-m-smile,.rbt[data-state="wifi"] .rbt-x-wifi{opacity:1}
+.rbt[data-state="wifi"] .rbt-p-ar{transform:rotate(-80.5deg) scale(0.99)}
+.rbt[data-state="wifi"] .rbt-p-al{transform:rotate(80.5deg) scale(0.99)}
+.rbt[data-state="wifi"] .rbt-a-ant{animation:rbt-k-sc 1.6s ease-in-out infinite both;--a:1;--b:1}
+.rbt[data-state="wifi"] .rbt-bulb{animation:rbt-k-sc 1.6s ease-in-out infinite both;--a:1;--b:1.25}
+.rbt[data-state="wifi"] .rbt-wifi-0{animation:rbt-k-op 1.6s ease-in-out -1.6s infinite both;--a:0.15;--b:1}
+.rbt[data-state="wifi"] .rbt-wifi-1{animation:rbt-k-op 1.6s ease-in-out -1.3800000000000001s infinite both;--a:0.15;--b:1}
+.rbt[data-state="wifi"] .rbt-wifi-2{animation:rbt-k-op 1.6s ease-in-out -1.1600000000000001s infinite both;--a:0.15;--b:1}
+.rbt[data-state="wifi"] .rbt-a-ar{animation:rbt-k-rot 1.6s ease-in-out infinite both;--a:6deg;--b:-6deg}
+.rbt[data-state="wifi"] .rbt-a-al{animation:rbt-k-rot 1.6s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.rbt[data-state="viser"] .rbt-e-open,.rbt[data-state="viser"] .rbt-m-grin,.rbt[data-state="viser"] .rbt-x-viser{opacity:1}
+.rbt[data-state="viser"] .rbt-a-hop,.rbt[data-state="viser"] .rbt-shadow{transform:translateX(-46px)}
+.rbt[data-state="viser"] .rbt-p-ar{transform:rotate(-117.1deg) scale(0.63)}
+.rbt[data-state="viser"] .rbt-p-al{transform:rotate(14.8deg) scale(0.92)}
+.rbt[data-state="viser"] .rbt-p-eyes{transform:translateX(8px)}
+.rbt[data-state="viser"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="viser"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="viser"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="viser"] .rbt-viser-0{animation:rbt-k-dart 3s ease-in-out infinite both}
+.rbt[data-state="viser"] .rbt-viser-1{animation:rbt-k-pop 3s ease-in-out infinite both}
+.rbt[data-state="viser"] .rbt-a-ar{animation:rbt-k-throw 3s ease-in-out infinite both;--a:-34deg;--b:12deg}
+@keyframes rbt-k-dart{0%,28%{transform:translateX(-64px);opacity:0}30%{opacity:1}42%{transform:none}45%{transform:rotate(5deg)}48%,92%{transform:none;opacity:1}to{transform:none;opacity:0}}
+.rbt[data-state="calendrier"] .rbt-e-open,.rbt[data-state="calendrier"] .rbt-m-smile,.rbt[data-state="calendrier"] .rbt-x-calendrier{opacity:1}
+.rbt[data-state="calendrier"] .rbt-p-ar{transform:rotate(19.0deg) scale(0.84)}
+.rbt[data-state="calendrier"] .rbt-p-al{transform:rotate(-19.0deg) scale(0.84)}
+.rbt[data-state="calendrier"] .rbt-p-eyes{transform:translateY(5px) scaleY(.85)}
+.rbt[data-state="calendrier"] .rbt-a-head{animation:rbt-k-rot 4s ease-in-out infinite both;--a:-3deg;--b:3deg}
+.rbt[data-state="calendrier"] .rbt-a-torso{animation:rbt-breathe 2.8s ease-in-out infinite both}
+.rbt[data-state="calendrier"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="calendrier"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="calendrier"] .rbt-calendrier-0{animation:rbt-k-page 4s ease-in-out infinite both;transform-origin:120px 171px}
+@keyframes rbt-k-page{0%,55%{transform:scaleY(1);opacity:1}72%{transform:scaleY(-.35);opacity:1}76%,96%{transform:scaleY(-.4);opacity:0}97%{transform:scaleY(1);opacity:0}to{transform:scaleY(1);opacity:1}}
 </style>
 <g transform="translate(0 14)">
 <ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
-<g class="rbt-sw rbt-pr-speed"><g class="rbt-l rbt-l-prop" stroke-width="4.5"><path class="rbt-sp" d="M20 84h24"/><path class="rbt-sp rbt-sp2" d="M14 128h34"/><path class="rbt-sp rbt-sp3" d="M24 168h22"/></g><g fill="#9AA3BF"><g transform="translate(76 212)"><circle class="rbt-du" r="6" opacity=".5"/></g><g transform="translate(84 208)"><circle class="rbt-du rbt-du2" r="5" opacity=".5"/></g></g></g><g class="rbt-sw rbt-bk-aura rbt-l rbt-l-prop" stroke-width="4"><circle class="rbt-au rbt-au1" style="transform-origin:120px 108px" cx="120" cy="108" r="108"/><circle class="rbt-au rbt-au2" style="transform-origin:120px 108px" cx="120" cy="108" r="94"/><circle class="rbt-au rbt-au3" style="transform-origin:120px 108px" cx="120" cy="108" r="80"/></g><g class="rbt-sw rbt-bk-umbrella"><g class="rbt-l rbt-l-prop" stroke-width="3.5"><path class="rbt-ra" style="animation-delay:0s" d="M14 60v9"/><path class="rbt-ra" style="animation-delay:-0.3s" d="M30 120v9"/><path class="rbt-ra" style="animation-delay:-0.55s" d="M48 170v9"/><path class="rbt-ra" style="animation-delay:-0.15s" d="M22 180v9"/><path class="rbt-ra" style="animation-delay:-0.4s" d="M228 120v9"/><path class="rbt-ra" style="animation-delay:-0.1s" d="M214 170v9"/><path class="rbt-ra" style="animation-delay:-0.65s" d="M236 70v9"/><path class="rbt-ra" style="animation-delay:-0.7s" d="M44 80v9"/></g><g class="rbt-umb" style="transform-origin:185px 126px"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M185 134L163 8"/><g transform="translate(12 4) scale(.93) rotate(-10 160 40)"><path class="rbt-accent" d="M72 46a84 52 0 0 1 168 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0z"/><path fill="#fff" opacity=".28" d="M128 46Q130 10 156 -6Q182 10 184 46q-14 -11 -28 0q-14 -11 -28 0z"/></g></g></g><g class="rbt-a-hop">
+<g class="rbt-sw rbt-pr-speed"><g class="rbt-l rbt-l-prop" stroke-width="4.5"><path class="rbt-sp" d="M20 84h24"/><path class="rbt-sp rbt-sp2" d="M14 128h34"/><path class="rbt-sp rbt-sp3" d="M24 168h22"/></g><g fill="#9AA3BF"><g transform="translate(76 212)"><circle class="rbt-du" r="6" opacity=".5"/></g><g transform="translate(84 208)"><circle class="rbt-du rbt-du2" r="5" opacity=".5"/></g></g></g><g class="rbt-sw rbt-bk-aura rbt-l rbt-l-prop" stroke-width="4"><circle class="rbt-au rbt-au1" style="transform-origin:120px 108px" cx="120" cy="108" r="108"/><circle class="rbt-au rbt-au2" style="transform-origin:120px 108px" cx="120" cy="108" r="94"/><circle class="rbt-au rbt-au3" style="transform-origin:120px 108px" cx="120" cy="108" r="80"/></g><g class="rbt-sw rbt-bk-umbrella"><g class="rbt-l rbt-l-prop" stroke-width="3.5"><path class="rbt-ra" style="animation-delay:0s" d="M14 60v9"/><path class="rbt-ra" style="animation-delay:-0.3s" d="M30 120v9"/><path class="rbt-ra" style="animation-delay:-0.55s" d="M48 170v9"/><path class="rbt-ra" style="animation-delay:-0.15s" d="M22 180v9"/><path class="rbt-ra" style="animation-delay:-0.4s" d="M228 120v9"/><path class="rbt-ra" style="animation-delay:-0.1s" d="M214 170v9"/><path class="rbt-ra" style="animation-delay:-0.65s" d="M236 70v9"/><path class="rbt-ra" style="animation-delay:-0.7s" d="M44 80v9"/></g><g class="rbt-umb" style="transform-origin:185px 126px"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M185 134L163 8"/><g transform="translate(12 4) scale(.93) rotate(-10 160 40)"><path class="rbt-accent" d="M72 46a84 52 0 0 1 168 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0q-14 -11 -28 0z"/><path fill="#fff" opacity=".28" d="M128 46Q130 10 156 -6Q182 10 184 46q-14 -11 -28 0q-14 -11 -28 0z"/></g></g></g><g class="rbt-sw rbt-x-astronaute"><g class="rbt-astronaute-0"><g transform="translate(22 30) scale(0.7)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-astronaute-1"><g transform="translate(38 120) scale(0.5)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-astronaute-2"><g transform="translate(216 130) scale(0.6)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-astronaute-3"><g transform="translate(20 190) scale(0.5)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-astronaute-4"><g transform="translate(224 190) scale(0.4)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><circle fill="#E98F6B" cx="206" cy="20" r="14" /><path class="rbt-l" stroke="#FFE27A" stroke-width="4" d="M184 27Q206 32 228 12" /></g><g class="rbt-sw rbt-x-skate"><g class="rbt-skate-1"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M16 90h24" /></g><g class="rbt-skate-2"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M10 130h24" /></g><g class="rbt-skate-3"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M18 180h24" /></g></g><g class="rbt-sw rbt-x-surf"><circle fill="#FFC93D" cx="206" cy="24" r="15" /></g><g class="rbt-sw rbt-x-batterie"><path class="rbt-l" stroke="#8794C2" stroke-width="4" d="M26 158V214" /><g class="rbt-batterie-0"><ellipse fill="#FFC93D" cx="26" cy="156" rx="22" ry="5"/></g><path class="rbt-l" stroke="#8794C2" stroke-width="4" d="M214 158V214" /><g class="rbt-batterie-1"><ellipse fill="#FFC93D" cx="214" cy="156" rx="22" ry="5"/></g></g><g class="rbt-sw rbt-x-camping"><path fill="#FFE27A" d="M210 4a17 17 0 1 0 14 27a14 14 0 0 1 -14 -27z" /><g class="rbt-camping-0"><g transform="translate(180 20) scale(0.45)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-camping-1"><g transform="translate(222 66) scale(0.4)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-camping-2"><g transform="translate(24 20) scale(0.5)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g class="rbt-a-hop">
 <g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
-<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso"><g class="rbt-sw rbt-tb-jet"><g transform="translate(76 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g><g transform="translate(164 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g></g>
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso"><g class="rbt-sw rbt-tb-jet"><g transform="translate(76 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g><g transform="translate(164 0)"><g transform="translate(0 190)"><g class="rbt-flame"><path class="rbt-accent" d="M-8 0h16q2 14 -8 30q-10 -16 -8 -30z"/><path fill="#FFE27A" d="M-4 0h8q1 8 -4 17q-5 -9 -4 -17z"/></g></g><path fill="#8794C2" d="M-7 182h14l4 11h-22z"/><rect fill="#A9B5DA" x="-11" y="134" width="22" height="52" rx="11"/><rect class="rbt-accent" x="-11" y="150" width="22" height="6"/></g></g><g class="rbt-sw rbt-x-ninja"><path class="rbt-l" stroke="#A9B5DA" stroke-width="6" d="M60 118L170 196" /><path class="rbt-l" stroke="#33406B" stroke-width="8" d="M44 107L66 122" /></g><g class="rbt-sw rbt-x-super-heros"><g class="rbt-super-heros-0"><path fill="#D9483C" d="M92 136h56q26 34 40 66q-20 10 -34 0q-17 10 -34 0q-17 10 -34 0q-14 10 -34 0q14 -32 40 -66z" /></g></g><g class="rbt-sw rbt-x-astronaute"><rect fill="#A9B5DA" x="76" y="136" width="88" height="54" rx="14" /></g><g class="rbt-sw rbt-x-roi"><path fill="#8C3FA0" d="M90 136h60l24 70H66z" /><path fill="#fff" d="M66 200h108v9H66z" stroke="#A9B5DA" stroke-width="1.5"/></g>
 <rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
 <rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
 <path class="rbt-shell" d="M109 134h22a27 27 0 0 1 27 27v4a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-4a27 27 0 0 1 27-27z"/>
@@ -799,11 +1487,11 @@
 <rect class="rbt-shade" x="62" y="54" width="116" height="80" rx="35"/>
 <path class="rbt-shell" d="M97 54h46a35 35 0 0 1 35 35v4a35 35 0 0 1-35 35H97a35 35 0 0 1-35-35v-4a35 35 0 0 1 35-35z"/>
 <rect class="rbt-screen" x="74" y="67" width="92" height="54" rx="25"/>
-<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-open rbt-glow"><rect x="93" y="82" width="14" height="22" rx="7"/><rect x="133" y="82" width="14" height="22" rx="7"/></g><path class="rbt-sw rbt-e-closed rbt-l rbt-l-glow" stroke-width="4.5" d="M91 92q9 8 18 0M131 92q9 8 18 0"/><path class="rbt-sw rbt-e-happy rbt-l rbt-l-glow" stroke-width="5.5" d="M91 98q9 -14 18 0M131 98q9 -14 18 0"/><g class="rbt-sw rbt-e-heart rbt-accent"><g transform="translate(99 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g><g transform="translate(141 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><path class="rbt-sw rbt-e-x rbt-l rbt-l-glow" stroke-width="5" d="M93 86l14 14M107 86l-14 14M133 86l14 14M147 86l-14 14"/><g class="rbt-sw rbt-e-sad rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V83L88 97ZM152 80H129V83L152 97Z"/><path class="rbt-tear" style="transform-origin:97px 108px" fill="#BDE6FF" d="M97 104q6 8 0 11q-6 -3 0 -11z"/></g><g class="rbt-sw rbt-e-angry rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V97L88 83ZM152 80H129V97L152 83Z"/></g><g class="rbt-sw rbt-e-wink"><rect class="rbt-glow" x="93" y="82" width="14" height="22" rx="7"/><path class="rbt-l rbt-l-glow" stroke-width="5.5" d="M131 97q9 -13 18 0"/></g></g></g></g>
-<g class="rbt-a-mouth rbt-o-mouth"><path class="rbt-sw rbt-m-smile rbt-l rbt-l-glow" stroke-width="3.5" d="M114 109q6 5 12 0"/><circle class="rbt-sw rbt-m-o rbt-glow" cx="120" cy="110" r="4"/><path class="rbt-sw rbt-m-open rbt-accent" d="M111 106h18a9 9 0 0 1-18 0z"/><path class="rbt-sw rbt-m-flat rbt-l rbt-l-glow" stroke-width="3.5" d="M115 113h10"/><path class="rbt-sw rbt-m-grin rbt-accent" d="M109 104h22a11 11 0 0 1-22 0z"/><path class="rbt-sw rbt-m-side rbt-l rbt-l-glow" stroke-width="3.5" d="M114 111q6 1 11 -3"/><path class="rbt-sw rbt-m-zig rbt-l rbt-l-glow" stroke-width="3" d="M108 112l5 -4l5 4l5 -4l5 4l4 -4"/><g class="rbt-sw rbt-m-voice rbt-glow"><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="105.5" y="105.5" width="4" height="7" rx="2"/><rect class="rbt-v rbt-v2" style="transform-origin:120px 109px" x="111.5" y="103.0" width="4" height="12" rx="2"/><rect class="rbt-v rbt-v3" style="transform-origin:120px 109px" x="117.5" y="101.5" width="4" height="15" rx="2"/><rect class="rbt-v rbt-v4" style="transform-origin:120px 109px" x="123.5" y="103.5" width="4" height="11" rx="2"/><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="129.5" y="105.5" width="4" height="7" rx="2"/></g><path class="rbt-sw rbt-m-frown rbt-l rbt-l-glow" stroke-width="3.5" d="M112 114q8 -7 16 0"/><ellipse class="rbt-sw rbt-m-wow rbt-accent" cx="120" cy="110" rx="6" ry="7"/><g class="rbt-sw rbt-m-read rbt-l"><path class="rbt-l-glow" stroke-width="3" d="M116 114q4 3 8 0"/><path stroke="#FFF6E3" stroke-width="3" d="M116 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM156 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM116 97q4 -4 8 0"/></g><g class="rbt-sw rbt-m-laugh"><path class="rbt-light" d="M104 100h32a16 16 0 0 1-32 0z"/><path class="rbt-accent" d="M108.5 109a11.5 8 0 0 1 23 0a16 16 0 0 1-23 0z"/></g></g><g class="rbt-sw rbt-hd-cam"><rect fill="#5B6A97" x="108" y="90" width="24" height="12" rx="4"/><rect fill="#46527A" x="90" y="96" width="60" height="37" rx="8"/><rect class="rbt-accent" x="90" y="104" width="60" height="5"/><rect fill="#FFE27A" x="137" y="98.5" width="9" height="4.5" rx="1.5"/><g class="rbt-lens" style="transform-origin:120px 115px"><circle fill="#A9B5DA" cx="120" cy="115" r="14"/><circle class="rbt-screen" cx="120" cy="115" r="10"/><circle fill="#fff" opacity=".7" cx="116" cy="111" r="3"/></g></g><g class="rbt-sw rbt-hd-helmet"><path class="rbt-accent" d="M76 62a44 30 0 0 1 88 0z"/><path fill="#fff" opacity=".45" d="M112 33.5a44 30 0 0 1 16 0v27h-16z"/><rect fill="#D9483C" x="66" y="58" width="108" height="9" rx="4.5"/></g><g class="rbt-sw rbt-hd-tophat"><g style="transform-origin:120px 58px"><path fill="#33406B" d="M92 8h56l-5 48h-46z"/><path class="rbt-accent" d="M95.8 42h48.4l-1.4 13h-45.6z"/><rect fill="#33406B" x="76" y="53" width="88" height="10" rx="5"/></g></g><g class="rbt-sw rbt-hd-santa"><path class="rbt-accent" d="M76 60Q82 12 126 12Q164 13 175 44L164 60Z"/><g class="rbt-pom" style="transform-origin:160px 34px"><circle fill="#fff" stroke="#A9B5DA" stroke-width="2" cx="173" cy="45" r="10"/></g><rect fill="#fff" stroke="#A9B5DA" stroke-width="2" x="68" y="52" width="104" height="16" rx="8"/></g><g class="rbt-sw rbt-hd-band"><path class="rbt-accent" d="M80 58Q120 48 160 58L170 69Q120 59 70 69Z"/><path class="rbt-accent" d="M72 62L54 54L57 65L48 73L70 70Z"/></g><g class="rbt-sw rbt-hd-chef"><g style="transform-origin:120px 60px"><path fill="#fff" stroke="#A9B5DA" stroke-width="2.5" stroke-linejoin="round" d="M88 60V38a16 16 0 0 1 6 -31a28 24 0 0 1 52 0a16 16 0 0 1 6 31v22z"/><path fill="none" stroke="#A9B5DA" stroke-width="2.5" stroke-linecap="round" d="M88 50h64M108 40v-10M132 40v-10"/></g></g><g class="rbt-sw rbt-hd-party"><path class="rbt-prop-f" d="M120 6L146 58Q120 66 94 58Z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="5" d="M112 26l17 5M104 42l33 9"/><circle class="rbt-accent" cx="120" cy="6" r="7.5"/></g>
+<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-open rbt-glow"><rect x="93" y="82" width="14" height="22" rx="7"/><rect x="133" y="82" width="14" height="22" rx="7"/></g><path class="rbt-sw rbt-e-closed rbt-l rbt-l-glow" stroke-width="4.5" d="M91 92q9 8 18 0M131 92q9 8 18 0"/><path class="rbt-sw rbt-e-happy rbt-l rbt-l-glow" stroke-width="5.5" d="M91 98q9 -14 18 0M131 98q9 -14 18 0"/><g class="rbt-sw rbt-e-heart rbt-accent"><g transform="translate(99 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g><g transform="translate(141 93)"><path class="rbt-he" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z"/></g></g><path class="rbt-sw rbt-e-x rbt-l rbt-l-glow" stroke-width="5" d="M93 86l14 14M107 86l-14 14M133 86l14 14M147 86l-14 14"/><g class="rbt-sw rbt-e-sad rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V83L88 97ZM152 80H129V83L152 97Z"/><path class="rbt-tear" style="transform-origin:97px 108px" fill="#BDE6FF" d="M97 104q6 8 0 11q-6 -3 0 -11z"/></g><g class="rbt-sw rbt-e-angry rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H111V97L88 83ZM152 80H129V97L152 83Z"/></g><g class="rbt-sw rbt-e-wink"><rect class="rbt-glow" x="93" y="82" width="14" height="22" rx="7"/><path class="rbt-l rbt-l-glow" stroke-width="5.5" d="M131 97q9 -13 18 0"/></g><g class="rbt-sw rbt-e-half rbt-glow"><rect x="92" y="83" width="16" height="21" rx="7"/><rect x="132" y="83" width="16" height="21" rx="7"/><path class="rbt-screen" d="M88 80H152V94H88Z"/></g><g class="rbt-sw rbt-e-puppy"><circle class="rbt-glow" cx="99" cy="93" r="12" /><circle class="rbt-screen" cx="99" cy="94" r="7" /><circle fill="#fff" cx="96" cy="90" r="3.5" /><circle fill="#fff" cx="102" cy="97" r="1.8" /><circle class="rbt-glow" cx="141" cy="93" r="12" /><circle class="rbt-screen" cx="141" cy="94" r="7" /><circle fill="#fff" cx="138" cy="90" r="3.5" /><circle fill="#fff" cx="144" cy="97" r="1.8" /></g><g class="rbt-sw rbt-e-spiral"><g transform="translate(99 93)"><path class="rbt-spi rbt-l rbt-l-glow" stroke-width="3" d="M0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1 -10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1 -18 5"/></g><g transform="translate(141 93)"><path class="rbt-spi rbt-l rbt-l-glow" stroke-width="3" d="M0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1 -10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1 -18 5"/></g></g><g class="rbt-sw rbt-e-star rbt-glow"><path transform="translate(99 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/><path transform="translate(141 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/></g></g></g></g>
+<g class="rbt-a-mouth rbt-o-mouth"><path class="rbt-sw rbt-m-smile rbt-l rbt-l-glow" stroke-width="3.5" d="M114 109q6 5 12 0"/><circle class="rbt-sw rbt-m-o rbt-glow" cx="120" cy="110" r="4"/><path class="rbt-sw rbt-m-open rbt-accent" d="M111 106h18a9 9 0 0 1-18 0z"/><path class="rbt-sw rbt-m-flat rbt-l rbt-l-glow" stroke-width="3.5" d="M115 113h10"/><path class="rbt-sw rbt-m-grin rbt-accent" d="M109 104h22a11 11 0 0 1-22 0z"/><path class="rbt-sw rbt-m-side rbt-l rbt-l-glow" stroke-width="3.5" d="M114 111q6 1 11 -3"/><path class="rbt-sw rbt-m-zig rbt-l rbt-l-glow" stroke-width="3" d="M108 112l5 -4l5 4l5 -4l5 4l4 -4"/><g class="rbt-sw rbt-m-voice rbt-glow"><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="105.5" y="105.5" width="4" height="7" rx="2"/><rect class="rbt-v rbt-v2" style="transform-origin:120px 109px" x="111.5" y="103.0" width="4" height="12" rx="2"/><rect class="rbt-v rbt-v3" style="transform-origin:120px 109px" x="117.5" y="101.5" width="4" height="15" rx="2"/><rect class="rbt-v rbt-v4" style="transform-origin:120px 109px" x="123.5" y="103.5" width="4" height="11" rx="2"/><rect class="rbt-v rbt-v1" style="transform-origin:120px 109px" x="129.5" y="105.5" width="4" height="7" rx="2"/></g><path class="rbt-sw rbt-m-frown rbt-l rbt-l-glow" stroke-width="3.5" d="M112 114q8 -7 16 0"/><ellipse class="rbt-sw rbt-m-wow rbt-accent" cx="120" cy="110" rx="6" ry="7"/><g class="rbt-sw rbt-m-read rbt-l"><path class="rbt-l-glow" stroke-width="3" d="M116 114q4 3 8 0"/><path stroke="#FFF6E3" stroke-width="3" d="M116 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM156 98a16 15 0 1 0-32 0a16 15 0 1 0 32 0ZM116 97q4 -4 8 0"/></g><g class="rbt-sw rbt-m-laugh"><path class="rbt-light" d="M104 100h32a16 16 0 0 1-32 0z"/><path class="rbt-accent" d="M108.5 109a11.5 8 0 0 1 23 0a16 16 0 0 1-23 0z"/></g><ellipse class="rbt-sw rbt-m-yawn rbt-accent" cx="120" cy="108" rx="10" ry="9"/><path class="rbt-sw rbt-m-kiss rbt-l rbt-l-accent" stroke-width="4" d="M117 104q7 0 3 5q6 2 -3 6"/><g class="rbt-sw rbt-m-tongue"><path class="rbt-l rbt-l-glow" stroke-width="3.5" d="M111 106q9 6 18 0"/><path class="rbt-accent" d="M119 109.5h9v4a4.5 4.5 0 0 1 -9 0z"/></g></g><g class="rbt-sw rbt-hd-cam"><rect fill="#5B6A97" x="108" y="90" width="24" height="12" rx="4"/><rect fill="#46527A" x="90" y="96" width="60" height="37" rx="8"/><rect class="rbt-accent" x="90" y="104" width="60" height="5"/><rect fill="#FFE27A" x="137" y="98.5" width="9" height="4.5" rx="1.5"/><g class="rbt-lens" style="transform-origin:120px 115px"><circle fill="#A9B5DA" cx="120" cy="115" r="14"/><circle class="rbt-screen" cx="120" cy="115" r="10"/><circle fill="#fff" opacity=".7" cx="116" cy="111" r="3"/></g></g><g class="rbt-sw rbt-hd-helmet"><path class="rbt-accent" d="M76 62a44 30 0 0 1 88 0z"/><path fill="#fff" opacity=".45" d="M112 33.5a44 30 0 0 1 16 0v27h-16z"/><rect fill="#D9483C" x="66" y="58" width="108" height="9" rx="4.5"/></g><g class="rbt-sw rbt-hd-tophat"><g style="transform-origin:120px 58px"><path fill="#33406B" d="M92 8h56l-5 48h-46z"/><path class="rbt-accent" d="M95.8 42h48.4l-1.4 13h-45.6z"/><rect fill="#33406B" x="76" y="53" width="88" height="10" rx="5"/></g></g><g class="rbt-sw rbt-hd-santa"><path class="rbt-accent" d="M76 60Q82 12 126 12Q164 13 175 44L164 60Z"/><g class="rbt-pom" style="transform-origin:160px 34px"><circle fill="#fff" stroke="#A9B5DA" stroke-width="2" cx="173" cy="45" r="10"/></g><rect fill="#fff" stroke="#A9B5DA" stroke-width="2" x="68" y="52" width="104" height="16" rx="8"/></g><g class="rbt-sw rbt-hd-band"><path class="rbt-accent" d="M80 58Q120 48 160 58L170 69Q120 59 70 69Z"/><path class="rbt-accent" d="M72 62L54 54L57 65L48 73L70 70Z"/></g><g class="rbt-sw rbt-hd-chef"><g style="transform-origin:120px 60px"><path fill="#fff" stroke="#A9B5DA" stroke-width="2.5" stroke-linejoin="round" d="M88 60V38a16 16 0 0 1 6 -31a28 24 0 0 1 52 0a16 16 0 0 1 6 31v22z"/><path fill="none" stroke="#A9B5DA" stroke-width="2.5" stroke-linecap="round" d="M88 50h64M108 40v-10M132 40v-10"/></g></g><g class="rbt-sw rbt-hd-party"><path class="rbt-prop-f" d="M120 6L146 58Q120 66 94 58Z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="5" d="M112 26l17 5M104 42l33 9"/><circle class="rbt-accent" cx="120" cy="6" r="7.5"/></g><g class="rbt-sw rbt-x-timide"><circle class="rbt-accent" cx="84" cy="107" r="6.5" opacity=".55"/><circle class="rbt-accent" cx="156" cy="107" r="6.5" opacity=".55"/></g><g class="rbt-sw rbt-x-calin"><circle class="rbt-accent" cx="84" cy="107" r="6.5" opacity=".55"/><circle class="rbt-accent" cx="156" cy="107" r="6.5" opacity=".55"/></g><g class="rbt-sw rbt-x-malade"><circle class="rbt-accent" cx="84" cy="107" r="6.5" opacity=".55"/><circle class="rbt-accent" cx="156" cy="107" r="6.5" opacity=".55"/><path fill="#8CCBF2" d="M92 58q-6 -30 26 -32q34 0 30 32q-28 8 -56 0z" /><rect fill="#33406B" x="110" y="17" width="20" height="11" rx="4" /><path class="rbt-l" stroke="#fff" stroke-width="3.5" d="M104 40q8 -6 16 -3" /><path class="rbt-l" stroke="#fff" stroke-width="7" d="M126 113L156 125" /><path class="rbt-l rbt-l-accent" stroke-width="3" d="M126 113L144 120" /></g><g class="rbt-sw rbt-x-cool"><g class="rbt-cool-0"><path class="rbt-l" stroke="#33406B" stroke-width="5" d="M78 84h84" /><path fill="#33406B" d="M82 82h34v9q-2 14 -17 14t-17 -14z" stroke="#FF6B5E" stroke-width="3"/><path class="rbt-l" stroke="#fff" stroke-width="3" d="M90 88l7 9" opacity=".7"/><path fill="#33406B" d="M124 82h34v9q-2 14 -17 14t-17 -14z" stroke="#FF6B5E" stroke-width="3"/><path class="rbt-l" stroke="#fff" stroke-width="3" d="M132 88l7 9" opacity=".7"/></g></g><g class="rbt-sw rbt-x-bisou"><circle class="rbt-accent" cx="84" cy="107" r="6.5" opacity=".55"/><circle class="rbt-accent" cx="156" cy="107" r="6.5" opacity=".55"/></g><g class="rbt-sw rbt-x-pirate"><path fill="#33406B" d="M62 62Q66 20 120 14Q174 20 178 62Q120 38 62 62Z" /><path class="rbt-l" stroke="#FFC93D" stroke-width="3.5" d="M66 58Q120 36 174 58" /><circle class="rbt-light" cx="120" cy="32" r="8" /><rect class="rbt-light" x="115" y="38" width="10" height="6" rx="2" /><circle class="rbt-screen" cx="117" cy="32" r="2" /><circle class="rbt-screen" cx="123" cy="32" r="2" /><path class="rbt-l" stroke="#33406B" stroke-width="4" d="M66 74L172 104" /><circle fill="#33406B" cx="100" cy="92" r="13" stroke="#5B6A97" stroke-width="2"/></g><g class="rbt-sw rbt-x-ninja"><path fill="#33406B" fill-rule="evenodd" d="M97 53h46a36 36 0 0 1 36 36v10a36 36 0 0 1 -36 36H97a36 36 0 0 1 -36 -36V89a36 36 0 0 1 36 -36zM86 76a10 10 0 0 0 -10 10v12a10 10 0 0 0 10 10h68a10 10 0 0 0 10 -10V86a10 10 0 0 0 -10 -10z"/><g class="rbt-ninja-0"><path class="rbt-accent" d="M64 66L40 56L46 68L36 80L64 74Z" /></g></g><g class="rbt-sw rbt-x-astronaute"><circle fill="#BFD4FF" cx="120" cy="92" r="74" opacity=".2"/><circle fill="none" cx="120" cy="92" r="74" stroke="#A9B5DA" stroke-width="5"/><path class="rbt-l" stroke="#fff" stroke-width="6" d="M68 66Q78 44 98 34" opacity=".8"/></g><g class="rbt-sw rbt-x-roi"><path fill="#FFC93D" d="M80 60L74 22L98 40L120 12L142 40L166 22L160 60Q120 70 80 60Z" stroke="#EE9328" stroke-width="2.5" stroke-linejoin="round"/><circle class="rbt-accent" cx="120" cy="48" r="5" /><circle class="rbt-glow" cx="97" cy="50" r="4" /><circle class="rbt-glow" cx="143" cy="50" r="4" /></g><g class="rbt-sw rbt-x-halloween"><path fill="#6B4FA0" d="M88 58Q104 8 142 -4Q134 14 152 58Z" /><path fill="#E8702A" d="M91 48Q120 56 149 48L152 59H87Z" /><ellipse fill="#573E87" cx="120" cy="60" rx="58" ry="8"/></g><g class="rbt-sw rbt-x-scientifique"><path class="rbt-l" stroke="#33406B" stroke-width="6" d="M64 84h112" /><circle fill="none" cx="99" cy="93" r="17" stroke="#A9B5DA" stroke-width="5"/><circle fill="none" cx="141" cy="93" r="17" stroke="#A9B5DA" stroke-width="5"/></g><g class="rbt-sw rbt-x-pompier"><path fill="#D9483C" d="M74 62a46 36 0 0 1 92 0z" /><rect fill="#B93A30" x="58" y="57" width="124" height="9" rx="4.5" /><path fill="#FFC93D" d="M120 30l12 6v10q-2 9 -12 13q-10 -4 -12 -13V36z" /></g><g class="rbt-sw rbt-x-peindre"><ellipse class="rbt-accent" cx="112" cy="50" rx="50" ry="17" transform="rotate(-8 112 50)"/><path class="rbt-l rbt-l-accent" stroke-width="6" d="M112 34v-8" /></g><g class="rbt-sw rbt-x-diplome"><path fill="#46527A" d="M88 46h64v16q-32 9 -64 0z" /><path fill="#33406B" d="M120 20L182 40L120 60L58 40Z" /><g class="rbt-diplome-0"><path class="rbt-l" stroke="#FFC93D" stroke-width="3.5" d="M120 40L168 48V66" /><circle fill="#FFC93D" cx="168" cy="69" r="5" /></g></g><g class="rbt-sw rbt-x-basket"><path class="rbt-accent" d="M80 58Q120 48 160 58L170 69Q120 59 70 69Z" /></g><g class="rbt-sw rbt-x-pecher"><path fill="#2FBF8A" d="M82 58q4 -32 38 -32t38 32z" /><path fill="#27A677" d="M68 60q52 -14 104 0q-10 8 -52 6t-52 -6z" /></g><g class="rbt-sw rbt-x-casque"><path class="rbt-l" stroke="#33406B" stroke-width="8" d="M56 92C56 8 184 8 184 92" /><rect class="rbt-accent" x="42" y="76" width="20" height="36" rx="9" /><rect class="rbt-accent" x="178" y="76" width="20" height="36" rx="9" /></g><g class="rbt-sw rbt-x-glace"><circle class="rbt-accent" cx="84" cy="107" r="6.5" opacity=".55"/><circle class="rbt-accent" cx="156" cy="107" r="6.5" opacity=".55"/></g><g class="rbt-sw rbt-x-cinema"><rect fill="#fff" x="78" y="78" width="84" height="30" rx="6" stroke="#A9B5DA" stroke-width="2"/><rect fill="#4E9AD4" x="83" y="83" width="33" height="20" rx="4" /><rect fill="#E5533D" x="124" y="83" width="33" height="20" rx="4" /><path class="rbt-l" stroke="#fff" stroke-width="3" d="M88 88l6 -2M129 88l6 -2" /></g>
 </g></g>
-<g class="rbt-sw rbt-ft-guitar"><g transform="rotate(-24 110 180)"><rect fill="#8A5A3C" x="124" y="175" width="66" height="10" rx="3"/><rect fill="#6E452C" x="186" y="172" width="17" height="16" rx="4"/><circle class="rbt-accent" cx="98" cy="180" r="24"/><circle class="rbt-accent" cx="124" cy="180" r="17"/><circle class="rbt-screen" cx="115" cy="180" r="8"/><rect fill="#8A5A3C" x="84" y="174" width="6" height="12" rx="2"/><path fill="none" stroke="#FFF6E3" stroke-width="1.5" d="M88 177.5h100M88 182.5h100"/></g></g><g class="rbt-sw rbt-ft-scarf"><path fill="#D9483C" d="M94 138l20 2l-3 38q-9 4 -17 0z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M96 166l14 1"/><rect class="rbt-accent" x="80" y="126" width="80" height="19" rx="9.5"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M100 130l-3 11M121 130v11M141 130l3 11"/></g><g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-l" style="transform-origin:66px 184px"><g transform="rotate(-34 66 184)"><rect fill="#5B6A97" x="46" y="181" width="40" height="6" rx="3"/><g fill="#8794C2"><rect x="42" y="167" width="11" height="34" rx="4"/><rect x="79" y="167" width="11" height="34" rx="4"/></g></g></g></g><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
-<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><g class="rbt-sw rbt-pr-lens"><g transform="rotate(136 174 184)"><path class="rbt-l" stroke="#8794C2" stroke-width="8" d="M174 184L164 173"/><circle class="rbt-screen" cx="147" cy="155" r="23" stroke="#A9B5DA" stroke-width="6"/><rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/><path class="rbt-l" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M132 148q3 -8 10 -10"/></g></g><g class="rbt-sw rbt-pr-mug"><g class="rbt-mug" style="transform-origin:174px 184px"><g transform="rotate(-68 174 184)"><path class="rbt-steam rbt-l rbt-l-prop" stroke-width="3.5" d="M157 158q-5 -6 0 -12t0 -12M169 158q-5 -6 0 -12t0 -12"/><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M176 171q10 0 8 9q-2 7 -9 7"/><path class="rbt-prop-f" d="M149 164h28v22a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z"/><path class="rbt-light" d="M149 173h28v7h-28z"/></g></g></g><g class="rbt-sw rbt-pr-ok"><rect class="rbt-hand" transform="rotate(66 174 184)" x="169" y="165" width="10" height="20" rx="5"/></g><g class="rbt-sw rbt-pr-phone"><g transform="rotate(116 174 184)"><path class="rbt-l rbt-l-accent" stroke-width="9" d="M166 164q14 20 0 40"/><path class="rbt-l rbt-l-accent" stroke-width="13" d="M164 163l-3 2M164 205l-3 -2"/></g></g><g class="rbt-sw rbt-pr-fix"><g transform="rotate(10 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="6" d="M168 184h32"/><rect fill="#8794C2" x="196" y="171" width="14" height="25" rx="4"/></g></g><g class="rbt-sw rbt-pr-point"><rect class="rbt-hand" transform="rotate(66 174 184)" x="176" y="179" width="20" height="10" rx="5"/></g><g class="rbt-sw rbt-pr-magic"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#1E2943" stroke-width="5" d="M174 184h24"/><path class="rbt-l" stroke="#A9B5DA" stroke-width="5" d="M198 184h5"/><g transform="translate(208 184)"><g class="rbt-tip"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g></g><g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-r" style="transform-origin:174px 184px"><g transform="rotate(34 174 184)"><rect fill="#5B6A97" x="154" y="181" width="40" height="6" rx="3"/><g fill="#8794C2"><rect x="150" y="167" width="11" height="34" rx="4"/><rect x="187" y="167" width="11" height="34" rx="4"/></g></g></g></g><g class="rbt-sw rbt-pr-board"><path class="rbt-l" transform="rotate(30 174 184)" stroke="#B98352" stroke-width="5" d="M174 184h34"/></g><g class="rbt-sw rbt-pr-pan"><g class="rbt-pan" style="transform-origin:174px 184px"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="7" d="M172 184h28"/><g class="rbt-cake" style="transform-origin:226px 174px"><rect fill="#E9A24D" x="204" y="169" width="44" height="10" rx="5"/><rect fill="#FFE0A0" x="207" y="169" width="38" height="4.5" rx="2"/></g><path class="rbt-limb" d="M196 178h60q0 15 -13 15h-34q-13 0 -13 -15z"/></g></g></g><g class="rbt-sw rbt-pr-plant"><g class="rbt-can" style="transform-origin:174px 184px"><g transform="rotate(76 174 184)"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M162 198q0 -14 12 -14t14 14"/><path class="rbt-l rbt-l-prop" stroke-width="6" d="M188 212L206 192"/><path class="rbt-l rbt-l-prop" stroke-width="5" d="M201 187l11 10"/><rect class="rbt-prop-f" x="156" y="196" width="36" height="25" rx="6"/><rect class="rbt-light" x="156" y="204" width="36" height="5"/></g></g></g><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
+<g class="rbt-sw rbt-ft-guitar"><g transform="rotate(-24 110 180)"><rect fill="#8A5A3C" x="124" y="175" width="66" height="10" rx="3"/><rect fill="#6E452C" x="186" y="172" width="17" height="16" rx="4"/><circle class="rbt-accent" cx="98" cy="180" r="24"/><circle class="rbt-accent" cx="124" cy="180" r="17"/><circle class="rbt-screen" cx="115" cy="180" r="8"/><rect fill="#8A5A3C" x="84" y="174" width="6" height="12" rx="2"/><path fill="none" stroke="#FFF6E3" stroke-width="1.5" d="M88 177.5h100M88 182.5h100"/></g></g><g class="rbt-sw rbt-ft-scarf"><path fill="#D9483C" d="M94 138l20 2l-3 38q-9 4 -17 0z"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M96 166l14 1"/><rect class="rbt-accent" x="80" y="126" width="80" height="19" rx="9.5"/><path class="rbt-l" stroke="#FFF6E3" stroke-width="4" d="M100 130l-3 11M121 130v11M141 130l3 11"/></g><g class="rbt-sw rbt-x-fier"><path class="rbt-l rbt-l-accent" stroke-width="6" d="M110 142L118 160M130 142L122 160" /><circle fill="#FFC93D" cx="120" cy="167" r="12" stroke="#EE9328" stroke-width="2.5"/><g transform="translate(120 167) scale(0.55)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-sw rbt-x-super-heros"><path fill="#FFC93D" d="M120 149l20 10l-20 24l-20 -24z" stroke="#D9483C" stroke-width="3" stroke-linejoin="round"/><path fill="#D9483C" d="M121 155l-8 11h6l-2 9l9 -12h-6z" /></g><g class="rbt-sw rbt-x-servir"><path fill="#D9483C" d="M120 146l-15 -9v18zM120 146l15 -9v18z" /><circle fill="#B93A30" cx="120" cy="146" r="4" /></g><g class="rbt-sw rbt-x-ecrire"><rect fill="#B98352" x="92" y="154" width="56" height="52" rx="5" /><rect fill="#fff" x="97" y="160" width="46" height="42" rx="2" /><rect fill="#8794C2" x="111" y="150" width="18" height="8" rx="3" /><g class="rbt-ecrire-0"><path class="rbt-l rbt-l-prop" stroke-width="3.5" d="M103 169h30" /></g><g class="rbt-ecrire-1"><path class="rbt-l rbt-l-prop" stroke-width="3.5" d="M103 178h33" /></g><g class="rbt-ecrire-2"><path class="rbt-l rbt-l-prop" stroke-width="3.5" d="M103 187h24" /></g></g><g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-l" style="transform-origin:66px 184px"><g transform="rotate(-34 66 184)"><rect fill="#5B6A97" x="46" y="181" width="40" height="6" rx="3"/><g fill="#8794C2"><rect x="42" y="167" width="11" height="34" rx="4"/><rect x="79" y="167" width="11" height="34" rx="4"/></g></g></g></g><g class="rbt-sw rbt-x-scientifique"><g transform="translate(66 184) rotate(-23.9) scale(1.08)"><rect fill="#DCE8FF" x="-5" y="-34" width="10" height="38" rx="5" stroke="#8794C2" stroke-width="2"/><rect class="rbt-accent" x="-4" y="-14" width="8" height="17" rx="4" /></g></g><g class="rbt-sw rbt-x-peindre"><g transform="translate(66 184) rotate(-11.4) scale(1.35)"><ellipse fill="#B98352" cx="-6" cy="-6" rx="21" ry="15"/><circle class="rbt-accent" cx="-16" cy="-9" r="4" /><circle fill="#FFC93D" cx="-7" cy="-14" r="4" /><circle fill="#2FBF8A" cx="4" cy="-11" r="4" /></g></g><g class="rbt-sw rbt-x-batterie"><g transform="translate(66 184) rotate(-27.6) scale(2.00)"><path class="rbt-l" stroke="#B98352" stroke-width="4.5" d="M0 0L18 20" /></g></g><g class="rbt-sw rbt-x-selfie"><g transform="translate(66 184) rotate(-88.7) scale(1.08)"><path class="rbt-l" stroke="#EE9328" stroke-width="7" d="M-3 -6L-9 -22M3 -6L6 -23" /><path class="rbt-l" stroke="#FFB43D" stroke-width="4.5" d="M-3 -6L-9 -22M3 -6L6 -23" /></g></g><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><g class="rbt-sw rbt-pr-lens"><g transform="rotate(136 174 184)"><path class="rbt-l" stroke="#8794C2" stroke-width="8" d="M174 184L164 173"/><circle class="rbt-screen" cx="147" cy="155" r="23" stroke="#A9B5DA" stroke-width="6"/><rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/><path class="rbt-l" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M132 148q3 -8 10 -10"/></g></g><g class="rbt-sw rbt-pr-mug"><g class="rbt-mug" style="transform-origin:174px 184px"><g transform="rotate(-68 174 184)"><path class="rbt-steam rbt-l rbt-l-prop" stroke-width="3.5" d="M157 158q-5 -6 0 -12t0 -12M169 158q-5 -6 0 -12t0 -12"/><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M176 171q10 0 8 9q-2 7 -9 7"/><path class="rbt-prop-f" d="M149 164h28v22a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8z"/><path class="rbt-light" d="M149 173h28v7h-28z"/></g></g></g><g class="rbt-sw rbt-pr-ok"><rect class="rbt-hand" transform="rotate(66 174 184)" x="169" y="165" width="10" height="20" rx="5"/></g><g class="rbt-sw rbt-pr-phone"><g transform="rotate(116 174 184)"><path class="rbt-l rbt-l-accent" stroke-width="9" d="M166 164q14 20 0 40"/><path class="rbt-l rbt-l-accent" stroke-width="13" d="M164 163l-3 2M164 205l-3 -2"/></g></g><g class="rbt-sw rbt-pr-fix"><g transform="rotate(10 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="6" d="M168 184h32"/><rect fill="#8794C2" x="196" y="171" width="14" height="25" rx="4"/></g></g><g class="rbt-sw rbt-pr-point"><rect class="rbt-hand" transform="rotate(66 174 184)" x="176" y="179" width="20" height="10" rx="5"/></g><g class="rbt-sw rbt-pr-magic"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#1E2943" stroke-width="5" d="M174 184h24"/><path class="rbt-l" stroke="#A9B5DA" stroke-width="5" d="M198 184h5"/><g transform="translate(208 184)"><g class="rbt-tip"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g></g><g class="rbt-sw rbt-hl-bell"><g class="rbt-bell-r" style="transform-origin:174px 184px"><g transform="rotate(34 174 184)"><rect fill="#5B6A97" x="154" y="181" width="40" height="6" rx="3"/><g fill="#8794C2"><rect x="150" y="167" width="11" height="34" rx="4"/><rect x="187" y="167" width="11" height="34" rx="4"/></g></g></g></g><g class="rbt-sw rbt-pr-board"><path class="rbt-l" transform="rotate(30 174 184)" stroke="#B98352" stroke-width="5" d="M174 184h34"/></g><g class="rbt-sw rbt-pr-pan"><g class="rbt-pan" style="transform-origin:174px 184px"><g transform="rotate(44 174 184)"><path class="rbt-l" stroke="#B98352" stroke-width="7" d="M172 184h28"/><g class="rbt-cake" style="transform-origin:226px 174px"><rect fill="#E9A24D" x="204" y="169" width="44" height="10" rx="5"/><rect fill="#FFE0A0" x="207" y="169" width="38" height="4.5" rx="2"/></g><path class="rbt-limb" d="M196 178h60q0 15 -13 15h-34q-13 0 -13 -15z"/></g></g></g><g class="rbt-sw rbt-pr-plant"><g class="rbt-can" style="transform-origin:174px 184px"><g transform="rotate(76 174 184)"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M162 198q0 -14 12 -14t14 14"/><path class="rbt-l rbt-l-prop" stroke-width="6" d="M188 212L206 192"/><path class="rbt-l rbt-l-prop" stroke-width="5" d="M201 187l11 10"/><rect class="rbt-prop-f" x="156" y="196" width="36" height="25" rx="6"/><rect class="rbt-light" x="156" y="204" width="36" height="5"/></g></g></g><g class="rbt-sw rbt-x-idee"><g transform="translate(174 184) rotate(93.5) scale(0.91)"><rect class="rbt-shell" x="-4.5" y="-22" width="9" height="20" rx="4.5" stroke="#EE9328" stroke-width="2"/></g></g><g class="rbt-sw rbt-x-silence"><g transform="translate(174 184) rotate(-148.9) scale(1.32)"><rect class="rbt-shell" x="-15" y="-30" width="9" height="25" rx="4.5" stroke="#EE9328" stroke-width="2"/></g></g><g class="rbt-sw rbt-x-pirate"><g transform="translate(174 184) rotate(68.8) scale(1.12)"><path class="rbt-l" stroke="#A9B5DA" stroke-width="8" d="M0 -8Q16 -40 4 -68" /><path class="rbt-l" stroke="#FFC93D" stroke-width="6" d="M-10 -8h20" /><path class="rbt-l" stroke="#B98352" stroke-width="6" d="M0 -4v12" /></g></g><g class="rbt-sw rbt-x-roi"><g transform="translate(174 184) rotate(47.6) scale(1.20)"><path class="rbt-l" stroke="#FFC93D" stroke-width="6" d="M0 46V-30" /><circle class="rbt-accent" cx="0" cy="-38" r="10" stroke="#FFC93D" stroke-width="3.5"/></g></g><g class="rbt-sw rbt-x-scientifique"><g transform="translate(174 184) rotate(52.1) scale(1.11)"><path fill="#DCE8FF" d="M-6 -34h12v12l15 26a6 6 0 0 1 -5 9h-32a6 6 0 0 1 -5 -9l15 -26z" opacity=".9" stroke="#8794C2" stroke-width="2.5"/><path fill="#2FBF8A" d="M-13 -7h26l7 11a5 5 0 0 1 -4 7h-32a5 5 0 0 1 -4 -7z" /></g></g><g class="rbt-sw rbt-x-pompier"><g transform="translate(174 184) rotate(57.3) scale(1.59)"><path class="rbt-l" stroke="#D9483C" stroke-width="7" d="M-44 24Q-20 14 0 0" /><path class="rbt-l" stroke="#8794C2" stroke-width="10" d="M0 0l18 4" /></g></g><g class="rbt-sw rbt-x-peindre"><g transform="translate(174 184) rotate(109.2) scale(1.01)"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M-10 16L10 -14" /><path class="rbt-l rbt-l-accent" stroke-width="7" d="M10 -14l5 -7" /></g></g><g class="rbt-sw rbt-x-servir"><g transform="translate(174 184) rotate(81.5) scale(1.06)"><ellipse fill="#8794C2" cx="8" cy="-12" rx="34" ry="5"/><g transform="translate(8 -14)"><g class="rbt-servir-0"><path fill="#A9B5DA" d="M-23 0a23 21 0 0 1 46 0z" /><circle fill="#8794C2" cx="0" cy="-23" r="4" /><path class="rbt-l" stroke="#fff" stroke-width="3" d="M-13 -7q3 -7 9 -9" /></g></g></g></g><g class="rbt-sw rbt-x-diplome"><g transform="translate(174 184) rotate(99.0) scale(0.96)"><g transform="translate(0 -6) rotate(-20)"><rect class="rbt-light" x="-24" y="-7" width="48" height="14" rx="7" stroke="#A9B5DA" stroke-width="2"/><rect class="rbt-accent" x="-4" y="-8" width="8" height="16" rx="2" /></g></g></g><g class="rbt-sw rbt-x-pecher"><g transform="translate(174 184) rotate(27.1) scale(1.59)"><path class="rbt-l" stroke="#B98352" stroke-width="4.5" d="M-10 14Q18 -20 66 -64" /><path class="rbt-l" stroke="#8794C2" stroke-width="1.8" d="M66 -64V26" /><circle class="rbt-accent" cx="66" cy="30" r="5" /></g></g><g class="rbt-sw rbt-x-ecrire"><g transform="translate(174 184) rotate(-52.3) scale(1.59)"><path class="rbt-l" stroke="#FFC93D" stroke-width="6" d="M-10 12L8 -14" /><path class="rbt-l" stroke="#33406B" stroke-width="4" d="M-13 16l3 -4" /><path class="rbt-l rbt-l-accent" stroke-width="6" d="M8 -14l2 -3" /></g></g><g class="rbt-sw rbt-x-chanter"><g transform="translate(174 184) rotate(-177.4) scale(1.96)"><path class="rbt-l" stroke="#46527A" stroke-width="8" d="M0 14L-7 -8" /><circle fill="#8794C2" cx="-10" cy="-15" r="9" /><path class="rbt-l" stroke="#46527A" stroke-width="3" d="M-17 -10l13 -4" /></g></g><g class="rbt-sw rbt-x-batterie"><g transform="translate(174 184) rotate(27.6) scale(2.00)"><path class="rbt-l" stroke="#B98352" stroke-width="4.5" d="M0 0L-18 20" /></g></g><g class="rbt-sw rbt-x-ballon"><g transform="translate(174 184) rotate(109.2) scale(1.01)"><path class="rbt-l" stroke="#8794C2" stroke-width="2.5" d="M0 0Q14 -26 14 -50" /><path class="rbt-accent" d="M14 -96a21 24 0 0 1 4 46h-8a21 24 0 0 1 4 -46z" /><path fill="#D9483C" d="M9 -46l5 -6l5 6z" /><path class="rbt-l" stroke="#fff" stroke-width="3.5" d="M4 -82q3 -7 9 -8" /></g></g><g class="rbt-sw rbt-x-glace"><g transform="translate(174 184) rotate(-92.9) scale(2.33)"><path fill="#D9A05B" d="M-11 -8h22L0 26z" /><path class="rbt-l" stroke="#B98352" stroke-width="1.8" d="M-6 -2l9 14M6 -2l-9 14" /><circle fill="#F7A8B8" cx="0" cy="-14" r="13" /><circle fill="#A8E6CF" cx="0" cy="-30" r="10" /><circle fill="#D9483C" cx="0" cy="-41" r="4" /></g></g><g class="rbt-sw rbt-x-bulles"><g transform="translate(174 184) rotate(41.5) scale(2.27)"><path class="rbt-l rbt-l-accent" stroke-width="4" d="M0 0L-6 -22" /><circle fill="none" cx="-9" cy="-31" r="8" stroke="#FF6B5E" stroke-width="3.5"/></g></g><g class="rbt-sw rbt-x-camping"><g transform="translate(174 184) rotate(0.7) scale(1.54)"><path class="rbt-l" stroke="#B98352" stroke-width="4" d="M-6 4L44 0" /><rect fill="#fff" x="38" y="-7" width="15" height="13" rx="4" stroke="#A9B5DA" stroke-width="2"/></g></g><g class="rbt-sw rbt-x-selfie"><g transform="translate(174 184) rotate(86.5) scale(0.79)"><g transform="translate(4 -6) rotate(-8)"><rect fill="#33406B" x="-13" y="-26" width="26" height="44" rx="5" stroke="#8794C2" stroke-width="2.5"/><circle fill="#8794C2" cx="-5" cy="-18" r="3.5" /><circle fill="#fff" cx="-5" cy="-18" r="1.5" /><g transform="translate(6 -18)"><g class="rbt-selfie-0"><path fill="#FFE27A" d="M0 -22L4 -5L20 -9L7 0L20 9L4 5L0 22L-4 5L-20 9L-7 0L-20 -9L-4 -5Z" /></g></g></g></g></g><g class="rbt-sw rbt-x-nettoyer"><g transform="translate(174 184) rotate(17.1) scale(1.69)"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M-14 -46L16 28" /><path fill="#FFC93D" d="M8 26l18 -7l12 26q-14 6 -29 3z" /><path class="rbt-l rbt-l-accent" stroke-width="6" d="M8 27l18 -7" /></g></g><g class="rbt-sw rbt-x-deboguer"><g transform="translate(174 184) rotate(86.9) scale(1.35)"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M-8 8L20 -26" /><path fill="#DCE8FF" d="M16 -44a17 12 40 0 1 26 22q6 12 14 14q-20 6 -40 -36z" opacity=".85"/><ellipse fill="none" stroke="#8794C2" stroke-width="4" cx="29" cy="-34" rx="17" ry="9" transform="rotate(40 29 -34)"/></g></g><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
 </g></g>
 <g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>
 <g class="rbt-pose rbt-p-fr"><rect class="rbt-a-fr rbt-o-fr rbt-shade" x="123" y="199" width="28" height="17" rx="8.5"/></g>
@@ -845,5 +1533,49 @@
 <g class="rbt-sw rbt-pr-tune"><g transform="translate(26 72) scale(1)"><g class="rbt-r rbt-r1"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-r rbt-r2"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-r rbt-r3"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-r rbt-r4"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g></g>
 <g class="rbt-sw rbt-pr-frost"><g transform="translate(18 0)"><circle class="rbt-sn" style="animation-delay:0s" transform="translate(0 30)" r="4" fill="#B4C1E6"/></g><g transform="translate(40 0)"><circle class="rbt-sn" style="animation-delay:-1.3s" transform="translate(0 96)" r="3" fill="#B4C1E6"/></g><g transform="translate(30 0)"><circle class="rbt-sn" style="animation-delay:-2.6s" transform="translate(0 160)" r="3.5" fill="#B4C1E6"/></g><g transform="translate(62 0)"><circle class="rbt-sn" style="animation-delay:-3.7s" transform="translate(0 12)" r="3" fill="#B4C1E6"/></g><g transform="translate(200 0)"><circle class="rbt-sn" style="animation-delay:-0.7s" transform="translate(0 24)" r="3.5" fill="#B4C1E6"/></g><g transform="translate(222 0)"><circle class="rbt-sn" style="animation-delay:-1.9s" transform="translate(0 80)" r="4" fill="#B4C1E6"/></g><g transform="translate(206 0)"><circle class="rbt-sn" style="animation-delay:-3.1s" transform="translate(0 140)" r="3" fill="#B4C1E6"/></g><g transform="translate(226 0)"><circle class="rbt-sn" style="animation-delay:-4.3s" transform="translate(0 180)" r="3.5" fill="#B4C1E6"/></g><g transform="translate(176 0)"><circle class="rbt-sn" style="animation-delay:-2.2s" transform="translate(0 8)" r="3" fill="#B4C1E6"/></g><g transform="translate(146 118)"><circle class="rbt-breath" r="8" fill="#C3CDEB" opacity=".7"/></g></g>
 <g class="rbt-sw rbt-pr-bday"><g transform="translate(14 -4)"><rect class="rbt-cf rbt-accent" style="animation-delay:-3.60s" transform="translate(0 28) rotate(120)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(34 16)"><rect class="rbt-cf rbt-glow" style="animation-delay:-3.44s" transform="translate(0 84) rotate(0)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(52 -10)"><rect class="rbt-cf rbt-prop-f" style="animation-delay:-3.31s" transform="translate(0 10) rotate(42)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(24 28)"><rect class="rbt-cf rbt-shell" style="animation-delay:-3.22s" transform="translate(0 119) rotate(150)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(188 -9)"><rect class="rbt-cf rbt-glow" style="animation-delay:-3.53s" transform="translate(0 14) rotate(60)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(206 8)"><rect class="rbt-cf rbt-accent" style="animation-delay:-3.37s" transform="translate(0 63) rotate(90)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(222 24)"><rect class="rbt-cf rbt-prop-f" style="animation-delay:-3.26s" transform="translate(0 105) rotate(90)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(226 -2)"><rect class="rbt-cf rbt-shell" style="animation-delay:-3.47s" transform="translate(0 32) rotate(138)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(74 -12)"><rect class="rbt-cf rbt-shell" style="animation-delay:-3.40s" transform="translate(0 6) rotate(24)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><g transform="translate(166 -12)"><rect class="rbt-cf rbt-accent" style="animation-delay:-3.20s" transform="translate(0 6) rotate(24)" x="-4" y="-2.5" width="8" height="5" rx="1.5"/></g><rect class="rbt-prop-f" x="100.5" y="157" width="5" height="16" rx="2"/><g class="rbt-fire" transform="translate(103 155)"><path class="rbt-accent" d="M0 -17q11 12 0 18q-11 -6 0 -18z"/><path fill="#FFE27A" d="M0 -8q5 6 0 9q-5 -3 0 -9z"/></g><g transform="translate(103 150)"><circle class="rbt-wisp" r="3.5" fill="#9AA3BF" opacity="0"/></g><rect class="rbt-glow" x="117.5" y="157" width="5" height="16" rx="2"/><g class="rbt-fire" transform="translate(120 155)"><path class="rbt-accent" d="M0 -17q11 12 0 18q-11 -6 0 -18z"/><path fill="#FFE27A" d="M0 -8q5 6 0 9q-5 -3 0 -9z"/></g><g transform="translate(120 150)"><circle class="rbt-wisp" r="3.5" fill="#9AA3BF" opacity="0"/></g><rect class="rbt-prop-f" x="134.5" y="157" width="5" height="16" rx="2"/><g class="rbt-fire" transform="translate(137 155)"><path class="rbt-accent" d="M0 -17q11 12 0 18q-11 -6 0 -18z"/><path fill="#FFE27A" d="M0 -8q5 6 0 9q-5 -3 0 -9z"/></g><g transform="translate(137 150)"><circle class="rbt-wisp" r="3.5" fill="#9AA3BF" opacity="0"/></g><rect fill="#A9B5DA" x="76" y="203" width="88" height="6" rx="3"/><rect fill="#B5714B" x="86" y="172" width="68" height="32" rx="6"/><path class="rbt-light" d="M86 178a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v7q-5 7 -9.5 0q-5 8 -10 0q-5 7 -10 0q-5 8 -10 0q-5 7 -10 0q-5 8 -10 0q-4 6 -8.5 0z"/><rect class="rbt-accent" x="86" y="193" width="68" height="4"/></g>
+<g class="rbt-sw rbt-x-fier"><g transform="translate(26 72)"><g class="rbt-fier-0"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-fier-1"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-fier-2"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-fier-3"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-perplexe"><g transform="translate(26 72)"><g class="rbt-perplexe-0"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M-6 -6a6.5 6.5 0 1 1 9 6q-3 1.5 -3 5M0 12v.1" /></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-perplexe-1"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M-6 -6a6.5 6.5 0 1 1 9 6q-3 1.5 -3 5M0 12v.1" /></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-perplexe-2"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M-6 -6a6.5 6.5 0 1 1 9 6q-3 1.5 -3 5M0 12v.1" /></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-perplexe-3"><path class="rbt-l rbt-l-prop" stroke-width="4.5" d="M-6 -6a6.5 6.5 0 1 1 9 6q-3 1.5 -3 5M0 12v.1" /></g></g></g>
+<g class="rbt-sw rbt-x-idee"><g transform="translate(207 34)"><g class="rbt-idee-0"><circle fill="#FFE27A" cx="0" cy="0" r="17" stroke="#EE9328" stroke-width="2"/><rect fill="#8794C2" x="-7" y="15" width="14" height="10" rx="3" /><path class="rbt-l" stroke="#EE9328" stroke-width="2.5" d="M-5 3l5 -6l5 6v10" /></g><g class="rbt-idee-1"><path class="rbt-l" stroke="#FFC93D" stroke-width="4" d="M0 -23v-7" transform="rotate(-120)"/><path class="rbt-l" stroke="#FFC93D" stroke-width="4" d="M0 -23v-7" transform="rotate(-60)"/><path class="rbt-l" stroke="#FFC93D" stroke-width="4" d="M0 -23v-7" transform="rotate(0)"/><path class="rbt-l" stroke="#FFC93D" stroke-width="4" d="M0 -23v-7" transform="rotate(60)"/><path class="rbt-l" stroke="#FFC93D" stroke-width="4" d="M0 -23v-7" transform="rotate(120)"/></g></g></g>
+<g class="rbt-sw rbt-x-peur"><g transform="translate(208 82)"><g class="rbt-peur-0"><path fill="#F4F6FF" d="M-18 24V-4a18 20 0 0 1 36 0V24q-5 -7 -9 0q-5 -7 -9 0q-5 -7 -9 0q-5 -7 -9 0z" stroke="#A9B5DA" stroke-width="2.5"/><circle class="rbt-screen" cx="-6" cy="-4" r="3" /><circle class="rbt-screen" cx="6" cy="-4" r="3" /><circle class="rbt-screen" cx="0" cy="6" r="3.5" /></g></g></g>
+<g class="rbt-sw rbt-x-ennui"><g class="rbt-ennui-0"><circle class="rbt-prop-f" cx="200" cy="44" r="4" /></g><g class="rbt-ennui-1"><circle class="rbt-prop-f" cx="213" cy="44" r="4" /></g><g class="rbt-ennui-2"><circle class="rbt-prop-f" cx="226" cy="44" r="4" /></g></g>
+<g class="rbt-sw rbt-x-calin"><g transform="translate(26 72)"><g class="rbt-calin-0"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-calin-1"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-calin-2"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-calin-3"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g></g>
+<g class="rbt-sw rbt-x-applaudir"><g class="rbt-applaudir-0"><path class="rbt-l rbt-l-accent" stroke-width="4.5" d="M94 146l-9 -7M146 146l9 -7" /></g><g transform="translate(30 90) scale(0.8)"><g class="rbt-applaudir-1"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g transform="translate(210 84) scale(0.8)"><g class="rbt-applaudir-2"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-silence"><g transform="translate(206 38)"><g class="rbt-silence-0"><path class="rbt-prop-f" d="M-14 -5h7l9 -8v26l-9 -8h-7z" /><path class="rbt-l rbt-l-accent" stroke-width="4" d="M9 -6l12 12M21 -6l-12 12" /></g></g></g>
+<g class="rbt-sw rbt-x-etourdi"><g transform="translate(120 46)"><g class="rbt-etourdi-0"><g transform="translate(0 0) scale(0.75)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g transform="translate(120 46)"><g class="rbt-etourdi-1"><g transform="translate(0 0) scale(0.75)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g transform="translate(120 46)"><g class="rbt-etourdi-2"><g transform="translate(0 0) scale(0.75)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g transform="translate(120 46)"><g class="rbt-etourdi-3"><g transform="translate(0 0) scale(0.75)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g transform="translate(120 46)"><g class="rbt-etourdi-4"><g transform="translate(0 0) scale(0.75)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g></g>
+<g class="rbt-sw rbt-x-depite"><g transform="translate(58 58) scale(1.4)"><g class="rbt-depite-0"><path fill="#8CCBF2" d="M0 -6q6 8 0 11q-6 -3 0 -11z" /></g></g></g>
+<g class="rbt-sw rbt-x-cool"><g class="rbt-cool-1"><g transform="translate(172 74) scale(1.1)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-bisou"><g transform="translate(172 112) scale(1.1)"><g class="rbt-bisou-0"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g><g transform="translate(172 120) scale(0.9000000000000001)"><g class="rbt-bisou-1"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g><g transform="translate(172 128) scale(0.7000000000000001)"><g class="rbt-bisou-2"><path class="rbt-accent" d="M0 10C-15 0 -10 -10 -5 -10C-2 -10 0 -8 0 -6C0 -8 2 -10 5 -10C10 -10 15 0 0 10Z" /></g></g></g>
+<g class="rbt-sw rbt-x-ninja"><g transform="translate(182 146)"><g class="rbt-ninja-2"><g class="rbt-ninja-1"><path fill="#8794C2" d="M0 -12L3.5 -3.5L12 0L3.5 3.5L0 12L-3.5 3.5L-12 0L-3.5 -3.5Z" /><circle class="rbt-screen" cx="0" cy="0" r="2.5" /></g></g></g><g transform="translate(182 146)"><g class="rbt-ninja-4"><g class="rbt-ninja-3"><path fill="#8794C2" d="M0 -12L3.5 -3.5L12 0L3.5 3.5L0 12L-3.5 3.5L-12 0L-3.5 -3.5Z" /><circle class="rbt-screen" cx="0" cy="0" r="2.5" /></g></g></g></g>
+<g class="rbt-sw rbt-x-roi"><g class="rbt-roi-0"><g transform="translate(196 86) scale(0.9)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-halloween"><g transform="translate(30 56)"><g class="rbt-halloween-1"><g class="rbt-halloween-0"><path fill="#6B4FA0" d="M0 -3q4 -9 6 -3q8 -6 16 2q-8 0 -9 6q-6 -3 -9 3l-4 3l-4 -3q-3 -6 -9 -3q-1 -6 -9 -6q8 -8 16 -2q2 -6 6 3z" /></g></g></g><g transform="translate(212 42)"><g class="rbt-halloween-3"><g class="rbt-halloween-2"><path fill="#6B4FA0" d="M0 -3q4 -9 6 -3q8 -6 16 2q-8 0 -9 6q-6 -3 -9 3l-4 3l-4 -3q-3 -6 -9 -3q-1 -6 -9 -6q8 -8 16 -2q2 -6 6 3z" /></g></g></g><g class="rbt-halloween-5"><ellipse fill="#C95A1E" cx="102" cy="184" rx="18" ry="20"/><ellipse fill="#C95A1E" cx="138" cy="184" rx="18" ry="20"/><ellipse fill="#E8702A" cx="120" cy="184" rx="21" ry="22"/><path class="rbt-l" stroke="#2FBF8A" stroke-width="6" d="M120 163q0 -8 7 -10" /><g class="rbt-halloween-4"><path fill="#FFE27A" d="M102 178l7 -9l6 9zM125 178l6 -9l7 9zM101 187h38q-4 11 -9 9l-3 -5l-5 6l-5 -6l-5 5q-8 2 -11 -9z" /></g></g></g>
+<g class="rbt-sw rbt-x-scientifique"><g transform="translate(184 120)"><g class="rbt-scientifique-0"><circle fill="#2FBF8A" cx="0" cy="0" r="5" opacity=".75"/></g></g><g transform="translate(194 120)"><g class="rbt-scientifique-1"><circle fill="#2FBF8A" cx="0" cy="0" r="7" opacity=".75"/></g></g><g transform="translate(199 120)"><g class="rbt-scientifique-2"><circle fill="#2FBF8A" cx="0" cy="0" r="4" opacity=".75"/></g></g></g>
+<g class="rbt-sw rbt-x-pompier"><g transform="translate(214 217)"><g class="rbt-pompier-0"><path class="rbt-accent" d="M0 0q-17 -3 -15 -19q2 -11 9 -18q0 7 5 9q0 -14 9 -21q-1 12 7 21q7 12 0 21q-5 8 -15 7z" /><path fill="#FFC93D" d="M1 -1q-9 -2 -8 -12q3 -7 8 -13q8 9 8 16q-1 8 -8 9z" /></g></g><g transform="translate(172 150)"><g class="rbt-pompier-1"><circle fill="#6FB7EA" cx="0" cy="0" r="4.5" /></g></g><g transform="translate(172 150)"><g class="rbt-pompier-2"><circle fill="#6FB7EA" cx="0" cy="0" r="4.5" /></g></g><g transform="translate(172 150)"><g class="rbt-pompier-3"><circle fill="#6FB7EA" cx="0" cy="0" r="4.5" /></g></g><g transform="translate(172 150)"><g class="rbt-pompier-4"><circle fill="#6FB7EA" cx="0" cy="0" r="4.5" /></g></g><g transform="translate(172 150)"><g class="rbt-pompier-5"><circle fill="#6FB7EA" cx="0" cy="0" r="4.5" /></g></g></g>
+<g class="rbt-sw rbt-x-peindre"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M176 118l-10 98M218 118l10 98" /><rect fill="#fff" x="162" y="42" width="70" height="80" rx="4" stroke="#B98352" stroke-width="4"/><g class="rbt-peindre-0"><path class="rbt-l" stroke="#2FBF8A" stroke-width="8" d="M175 104Q190 86 222 102" /></g><g class="rbt-peindre-1"><path class="rbt-l" stroke="#6FB7EA" stroke-width="8" d="M176 78q14 -10 26 -2" /></g><g class="rbt-peindre-2"><circle fill="#FFC93D" cx="212" cy="64" r="9" /></g></g>
+<g class="rbt-sw rbt-x-diplome"><g transform="translate(14 0)"><g class="rbt-diplome-1"><rect class="rbt-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(34 0)"><g class="rbt-diplome-2"><rect class="rbt-glow" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(52 0)"><g class="rbt-diplome-3"><rect class="rbt-prop-f" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(24 0)"><g class="rbt-diplome-4"><rect class="rbt-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(188 0)"><g class="rbt-diplome-5"><rect class="rbt-glow" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(206 0)"><g class="rbt-diplome-6"><rect class="rbt-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(222 0)"><g class="rbt-diplome-7"><rect class="rbt-prop-f" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(226 0)"><g class="rbt-diplome-8"><rect class="rbt-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(74 0)"><g class="rbt-diplome-9"><rect class="rbt-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(166 0)"><g class="rbt-diplome-10"><rect class="rbt-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g></g>
+<g class="rbt-sw rbt-x-skate"><g class="rbt-skate-0"><path class="rbt-l rbt-l-accent" stroke-width="6" d="M70 210q6 6 16 6h68q10 0 16 -6" /><circle fill="#33406B" cx="92" cy="221" r="5" /><circle fill="#fff" cx="92" cy="221" r="2" /><circle fill="#33406B" cx="148" cy="221" r="5" /><circle fill="#fff" cx="148" cy="221" r="2" /></g></g>
+<g class="rbt-sw rbt-x-surf"><g class="rbt-surf-0"><ellipse class="rbt-glow" cx="120" cy="222" rx="72" ry="7"/><path class="rbt-l rbt-l-accent" stroke-width="3" d="M64 222h112" /></g><svg x="0" y="-14" width="240" height="240" viewBox="0 -14 240 240"><g class="rbt-surf-1"><path fill="#6FB7EA" d="M-60 206q15 -14 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V236H-60z" /></g><g class="rbt-surf-2"><path fill="#4E9AD4" d="M-60 206q15 -14 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V236H-60z" transform="translate(0 10)"/></g></svg></g>
+<g class="rbt-sw rbt-x-basket"><g transform="translate(184 202)"><g class="rbt-basket-0"><circle fill="#E8702A" cx="0" cy="0" r="16" /><path class="rbt-l" stroke="#7A3412" stroke-width="2" d="M-16 0h32M0 -16v32M-11 -11q9 11 0 22M11 -11q-9 11 0 22" /></g></g></g>
+<g class="rbt-sw rbt-x-football"><g transform="translate(166 194)"><g class="rbt-football-1"><g class="rbt-football-0"><circle fill="#fff" cx="0" cy="0" r="15" stroke="#33406B" stroke-width="2.5"/><path fill="#33406B" d="M0 -6l6 4l-2 7h-8l-2 -7z" /><path class="rbt-l" stroke="#33406B" stroke-width="2" d="M0 -6v-8M6 -2l7 -3M4 5l5 6M-4 5l-5 6M-6 -2l-7 -3" /></g></g></g></g>
+<g class="rbt-sw rbt-x-jongler"><g transform="translate(120 0)"><g class="rbt-jongler-0"><circle class="rbt-accent" cx="0" cy="0" r="10" stroke="#fff" stroke-width="2"/></g></g><g transform="translate(120 0)"><g class="rbt-jongler-1"><circle fill="#2FBF8A" cx="0" cy="0" r="10" stroke="#fff" stroke-width="2"/></g></g><g transform="translate(120 0)"><g class="rbt-jongler-2"><circle class="rbt-prop-f" cx="0" cy="0" r="10" stroke="#fff" stroke-width="2"/></g></g></g>
+<g class="rbt-sw rbt-x-pecher"><ellipse fill="#6FB7EA" cx="206" cy="212" rx="32" ry="9"/><ellipse fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" cx="206" cy="211" rx="15" ry="4"/><g transform="translate(222 206)"><g class="rbt-pecher-0"><g transform="translate(0 0) rotate(70)"><path fill="#E8702A" d="M-12 0q10 -11 22 0l8 -7v14l-8 -7q-12 11 -22 0z" /><circle class="rbt-screen" cx="-5" cy="-2" r="1.8" /></g></g></g></g>
+<g class="rbt-sw rbt-x-chanter"><g transform="translate(26 72)"><g class="rbt-chanter-0"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(214 64) scale(0.9)"><g class="rbt-chanter-1"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(44 34) scale(0.7)"><g class="rbt-chanter-2"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(202 112) scale(0.75)"><g class="rbt-chanter-3"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g></g>
+<g class="rbt-sw rbt-x-batterie"><rect class="rbt-accent" x="62" y="184" width="36" height="20" rx="4" /><rect class="rbt-light" x="61" y="181" width="38" height="5" rx="2.5" stroke="#A9B5DA"/><rect class="rbt-accent" x="142" y="184" width="36" height="20" rx="4" /><rect class="rbt-light" x="141" y="181" width="38" height="5" rx="2.5" stroke="#A9B5DA"/><g class="rbt-batterie-2"><circle class="rbt-accent" cx="120" cy="200" r="22" /><circle class="rbt-light" cx="120" cy="200" r="17" /></g><g transform="translate(22 70) scale(0.8)"><g class="rbt-batterie-3"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(214 60) scale(0.9)"><g class="rbt-batterie-4"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g></g>
+<g class="rbt-sw rbt-x-casque"><g class="rbt-casque-0"><rect class="rbt-prop-f" x="10" y="172" width="7" height="36" rx="3.5" /></g><g class="rbt-casque-1"><rect class="rbt-accent" x="20" y="172" width="7" height="36" rx="3.5" /></g><g class="rbt-casque-2"><rect class="rbt-glow" x="30" y="172" width="7" height="36" rx="3.5" /></g><g class="rbt-casque-3"><rect class="rbt-glow" x="204" y="172" width="7" height="36" rx="3.5" /></g><g class="rbt-casque-4"><rect class="rbt-accent" x="214" y="172" width="7" height="36" rx="3.5" /></g><g class="rbt-casque-5"><rect class="rbt-prop-f" x="224" y="172" width="7" height="36" rx="3.5" /></g><g transform="translate(28 72) scale(0.9)"><g class="rbt-casque-6"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g><g transform="translate(212 58) scale(0.9)"><g class="rbt-casque-7"><path class="rbt-l rbt-l-prop" stroke-width="3" d="M-4 7V-9L9 -12V4"/><circle class="rbt-prop-f" cx="-7.5" cy="7.5" r="4.5"/><circle class="rbt-prop-f" cx="5.5" cy="4.5" r="4.5"/></g></g></g>
+<g class="rbt-sw rbt-x-cinema"><circle fill="#FFF1C2" cx="97" cy="164" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="108" cy="160" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="120" cy="158" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="132" cy="160" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="143" cy="164" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="114" cy="166" r="7" stroke="#E9C46A" stroke-width="1.5"/><circle fill="#FFF1C2" cx="127" cy="166" r="7" stroke="#E9C46A" stroke-width="1.5"/><path fill="#fff" d="M92 166h56l-7 42h-42z" stroke="#A9B5DA" stroke-width="1.5"/><path fill="#D9483C" d="M92 166h11l2 42h-6zM114.5 166h11l-1 42h-9zM137 166h11l-7 42h-6z" /><g transform="translate(106 152)"><g class="rbt-cinema-0"><circle fill="#FFF1C2" cx="0" cy="0" r="5.5" stroke="#E9C46A" stroke-width="1.5"/></g></g><g transform="translate(128 152)"><g class="rbt-cinema-1"><circle fill="#FFF1C2" cx="0" cy="0" r="5.5" stroke="#E9C46A" stroke-width="1.5"/></g></g><g transform="translate(140 152)"><g class="rbt-cinema-2"><circle fill="#FFF1C2" cx="0" cy="0" r="5.5" stroke="#E9C46A" stroke-width="1.5"/></g></g></g>
+<g class="rbt-sw rbt-x-bulles"><g transform="translate(172 104)"><g class="rbt-bulles-0"><circle fill="#9ED8FF" cx="0" cy="0" r="12" fill-opacity=".25" stroke="#6FB7EA" stroke-width="2.5"/><path class="rbt-l" stroke="#fff" stroke-width="2.5" d="M-6.0 -2.4q1 -4.2 4.8 -4.8" /></g></g><g transform="translate(172 104)"><g class="rbt-bulles-1"><circle fill="#9ED8FF" cx="0" cy="0" r="8" fill-opacity=".25" stroke="#6FB7EA" stroke-width="2.5"/><path class="rbt-l" stroke="#fff" stroke-width="2.5" d="M-4.0 -1.6q1 -2.8 3.2 -3.2" /></g></g><g transform="translate(172 104)"><g class="rbt-bulles-2"><circle fill="#9ED8FF" cx="0" cy="0" r="15" fill-opacity=".25" stroke="#6FB7EA" stroke-width="2.5"/><path class="rbt-l" stroke="#fff" stroke-width="2.5" d="M-7.5 -3.0q1 -5.2 6.0 -6.0" /></g></g><g transform="translate(172 104)"><g class="rbt-bulles-3"><circle fill="#9ED8FF" cx="0" cy="0" r="9" fill-opacity=".25" stroke="#6FB7EA" stroke-width="2.5"/><path class="rbt-l" stroke="#fff" stroke-width="2.5" d="M-4.5 -1.8q1 -3.1 3.6 -3.6" /></g></g></g>
+<g class="rbt-sw rbt-x-corde"><g class="rbt-corde-1"><g class="rbt-corde-0"><path class="rbt-l rbt-l-accent" stroke-width="4.5" d="M48 170Q120 284 192 170" vector-effect="non-scaling-stroke"/></g></g></g>
+<g class="rbt-sw rbt-x-camping"><path class="rbt-l" stroke="#B98352" stroke-width="8" d="M186 218L220 208M186 208L220 218" /><g transform="translate(203 210) scale(0.95)"><g class="rbt-camping-3"><path class="rbt-accent" d="M0 0q-17 -3 -15 -19q2 -11 9 -18q0 7 5 9q0 -14 9 -21q-1 12 7 21q7 12 0 21q-5 8 -15 7z" /><path fill="#FFC93D" d="M1 -1q-9 -2 -8 -12q3 -7 8 -13q8 9 8 16q-1 8 -8 9z" /></g></g></g>
+<g class="rbt-sw rbt-x-synchroniser"><g transform="translate(120 180)"><g class="rbt-synchroniser-1"><g transform="translate(0 0) scale(1.75)"><path class="rbt-prop-f" d="M-24 14a13 13 0 0 1 3 -25a19 19 0 0 1 35 0a12.5 12.5 0 0 1 8 25z" /></g><g transform="translate(0 -1) scale(1.05)"><g class="rbt-synchroniser-0"><path class="rbt-l" stroke="#fff" stroke-width="4" d="M-11 -3a11.5 11.5 0 0 1 20 -5M11 3a11.5 11.5 0 0 1 -20 5" /><path class="rbt-l" stroke="#fff" stroke-width="4" d="M10 -14v7h-7M-10 14v-7h7" /></g></g></g></g></g>
+<g class="rbt-sw rbt-x-envoyer"><g transform="translate(172 120)"><g class="rbt-envoyer-0"><path fill="#fff" d="M-20 2L22 -14L6 16L-2 6Z" stroke="#8794C2" stroke-width="2.5" stroke-linejoin="round"/><path class="rbt-l" stroke="#8794C2" stroke-width="2.5" d="M-2 6L22 -14" /></g></g><g transform="translate(176 112)"><g class="rbt-envoyer-1"><circle class="rbt-prop-f" cx="0" cy="0" r="2.5" /></g></g><g transform="translate(188 102)"><g class="rbt-envoyer-2"><circle class="rbt-prop-f" cx="0" cy="0" r="2.5" /></g></g><g transform="translate(200 90)"><g class="rbt-envoyer-3"><circle class="rbt-prop-f" cx="0" cy="0" r="2.5" /></g></g><g transform="translate(210 76)"><g class="rbt-envoyer-4"><circle class="rbt-prop-f" cx="0" cy="0" r="2.5" /></g></g></g>
+<g class="rbt-sw rbt-x-verrouiller"><g class="rbt-verrouiller-0"><path class="rbt-l" stroke="#8794C2" stroke-width="7" d="M105 172v-9a15 15 0 0 1 30 0v9" /></g><rect fill="#FFC93D" x="92" y="168" width="56" height="40" rx="8" stroke="#EE9328" stroke-width="2.5"/><circle class="rbt-screen" cx="120" cy="184" r="5.5" /><path class="rbt-l" stroke="#1E2943" stroke-width="5" d="M120 186v9" /><g class="rbt-verrouiller-1"><circle fill="#2FBF8A" cx="152" cy="160" r="13" /><path class="rbt-l" stroke="#fff" stroke-width="4" d="M146 160l4.5 5l8 -9" /></g></g>
+<g class="rbt-sw rbt-x-patienter"><g class="rbt-patienter-3"><path fill="#DCE8FF" d="M100 162h40q0 14 -14 22q14 8 14 22h-40q0 -14 14 -22q-14 -8 -14 -22z" stroke="#8794C2" stroke-width="2.5"/><g class="rbt-patienter-0"><path fill="#FFC93D" d="M105 168h30q-3 8 -15 14q-12 -6 -15 -14z" /></g><g class="rbt-patienter-1"><path fill="#FFC93D" d="M105 202h30q-3 -9 -15 -13q-12 4 -15 13z" /></g><g class="rbt-patienter-2"><path class="rbt-l" stroke="#FFC93D" stroke-width="2.5" d="M120 182v18" /></g><rect fill="#B98352" x="94" y="157" width="52" height="7" rx="3" /><rect fill="#B98352" x="94" y="204" width="52" height="7" rx="3" /></g></g>
+<g class="rbt-sw rbt-x-nettoyer"><g transform="translate(206 208)"><g class="rbt-nettoyer-0"><circle fill="#9AA3BF" cx="0" cy="0" r="6" opacity=".6"/></g></g><g transform="translate(212 208)"><g class="rbt-nettoyer-1"><circle fill="#9AA3BF" cx="0" cy="0" r="5" opacity=".6"/></g></g><g transform="translate(218 208)"><g class="rbt-nettoyer-2"><circle fill="#9AA3BF" cx="0" cy="0" r="4" opacity=".6"/></g></g><g class="rbt-nettoyer-3"><g transform="translate(30 70) scale(0.8)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="rbt-nettoyer-4"><g transform="translate(206 60) scale(0.9)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-supprimer"><g transform="translate(152 120)"><g class="rbt-supprimer-0"><circle fill="#fff" cx="0" cy="0" r="9" stroke="#A9B5DA" stroke-width="2"/><path class="rbt-l" stroke="#A9B5DA" stroke-width="1.8" d="M-4 -2l5 3l-3 3M2 -5l3 3" /></g></g><path fill="#8794C2" d="M186 178h42l-5 36a4 4 0 0 1 -4 3h-24a4 4 0 0 1 -4 -3z" /><path class="rbt-l" stroke="#5B6A97" stroke-width="3" d="M199 186l2 23M207 186v23M215 186l-2 23" /><g class="rbt-supprimer-1"><rect fill="#5B6A97" x="182" y="171" width="50" height="8" rx="4" /><path class="rbt-l" stroke="#5B6A97" stroke-width="5" d="M202 169h10" /></g></g>
+<g class="rbt-sw rbt-x-sauvegarder"><g class="rbt-sauvegarder-0"><path class="rbt-prop-f" d="M95 158h43l9 9v35a5 5 0 0 1 -5 5H98a5 5 0 0 1 -5 -5v-42z" stroke="#5B6A97" stroke-width="2.5"/><rect fill="#DCE2F5" x="104" y="159" width="29" height="15" rx="2" /><rect fill="#5B6A97" x="122" y="161" width="7" height="11" rx="1" /><rect fill="#fff" x="101" y="182" width="38" height="24" rx="3" /><path class="rbt-l" stroke="#A9B5DA" stroke-width="3" d="M107 189h26M107 196h18" /></g><g class="rbt-sauvegarder-1"><circle fill="#2FBF8A" cx="150" cy="162" r="13" /><path class="rbt-l" stroke="#fff" stroke-width="4" d="M144 162l4.5 5l8 -9" /></g></g>
+<g class="rbt-sw rbt-x-deployer"><path class="rbt-l" stroke="#8794C2" stroke-width="6" d="M184 217h46" /><g transform="translate(207 190)"><g class="rbt-deployer-1"><g transform="translate(0 10)"><g class="rbt-deployer-0"><path class="rbt-accent" d="M-8 0h16q2 13 -8 27q-10 -14 -8 -27z" /><path fill="#FFE27A" d="M-4 0h8q1 8 -4 15q-5 -7 -4 -15z" /></g></g><path fill="#fff" d="M0 -36q17 16 14 44h-28q-3 -28 14 -44z" stroke="#A9B5DA" stroke-width="2"/><path class="rbt-accent" d="M0 -36q8 7 11 17h-22q3 -10 11 -17zM-14 -4l-10 18l11 -5zM14 -4l10 18l-11 -5z" /><circle fill="#4E9AD4" cx="0" cy="-7" r="5.5" stroke="#33406B" stroke-width="2"/></g></g><g transform="translate(187 212)"><g class="rbt-deployer-2"><circle fill="#B4C1E6" cx="0" cy="0" r="9" /></g></g><g transform="translate(199 212)"><g class="rbt-deployer-3"><circle fill="#B4C1E6" cx="0" cy="0" r="9" /></g></g><g transform="translate(215 212)"><g class="rbt-deployer-4"><circle fill="#B4C1E6" cx="0" cy="0" r="9" /></g></g><g transform="translate(227 212)"><g class="rbt-deployer-5"><circle fill="#B4C1E6" cx="0" cy="0" r="9" /></g></g></g>
+<g class="rbt-sw rbt-x-deboguer"><g transform="translate(200 208)"><g class="rbt-deboguer-1"><g class="rbt-deboguer-0"><path class="rbt-l" stroke="#33406B" stroke-width="3" d="M-12 6l-5 5M-2 8v7M8 6l5 5M-12 -6l-5 -5M8 -6l5 -5" /><ellipse class="rbt-accent" cx="-2" cy="0" rx="14" ry="10"/><path class="rbt-l" stroke="#33406B" stroke-width="2" d="M-15 0h20" /><circle fill="#33406B" cx="-6" cy="-5" r="2.2" /><circle fill="#33406B" cx="-6" cy="5" r="2.2" /><circle fill="#33406B" cx="12" cy="0" r="6" /><circle fill="#fff" cx="14" cy="-2" r="1.5" /></g></g></g></g>
+<g class="rbt-sw rbt-x-wifi"><g class="rbt-wifi-0"><path class="rbt-l rbt-l-prop" stroke-width="5" d="M117.1 15.9A17 17 0 0 1 142.9 15.9" /></g><g class="rbt-wifi-1"><path class="rbt-l rbt-l-prop" stroke-width="5" d="M108.0 8.1A29 29 0 0 1 152.0 8.1" /></g><g class="rbt-wifi-2"><path class="rbt-l rbt-l-prop" stroke-width="5" d="M98.8 0.3A41 41 0 0 1 161.2 0.3" /></g></g>
+<g class="rbt-sw rbt-x-viser"><path class="rbt-l" stroke="#B98352" stroke-width="5" d="M190 140l-10 76M218 140l10 76" /><circle fill="#fff" cx="204" cy="106" r="34" stroke="#A9B5DA" stroke-width="1"/><circle class="rbt-accent" cx="204" cy="106" r="26" stroke="#A9B5DA" stroke-width="1"/><circle fill="#fff" cx="204" cy="106" r="17" stroke="#A9B5DA" stroke-width="1"/><circle class="rbt-accent" cx="204" cy="106" r="8" stroke="#A9B5DA" stroke-width="1"/><g transform="translate(204 106)"><g class="rbt-viser-0"><path class="rbt-l" stroke="#33406B" stroke-width="4" d="M-3 0h-22" /><path class="rbt-prop-f" d="M-22 0l-9 -7h-7l5 7l-5 7h7z" /></g></g><g transform="translate(204 62)"><g class="rbt-viser-1"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g>
+<g class="rbt-sw rbt-x-calendrier"><rect fill="#fff" x="86" y="158" width="68" height="50" rx="6" stroke="#A9B5DA" stroke-width="2.5"/><rect fill="#C9D3EE" x="94" y="178" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="94" y="188" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="94" y="198" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="106" y="178" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="106" y="188" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="106" y="198" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="118" y="178" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="118" y="188" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="118" y="198" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="130" y="178" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="130" y="188" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="130" y="198" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="142" y="178" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="142" y="188" width="7" height="6" rx="1.5" /><rect fill="#C9D3EE" x="142" y="198" width="7" height="6" rx="1.5" /><circle fill="none" cx="121.5" cy="191" r="8" stroke="#FF6B5E" stroke-width="3"/><g class="rbt-calendrier-0"><rect fill="#F4F6FF" x="88" y="172" width="64" height="34" rx="2" stroke="#A9B5DA" stroke-width="1.5"/><rect fill="#DDE4F6" x="94" y="178" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="94" y="188" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="94" y="198" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="106" y="178" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="106" y="188" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="106" y="198" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="118" y="178" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="118" y="188" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="118" y="198" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="130" y="178" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="130" y="188" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="130" y="198" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="142" y="178" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="142" y="188" width="7" height="6" rx="1.5" /><rect fill="#DDE4F6" x="142" y="198" width="7" height="6" rx="1.5" /></g><path class="rbt-accent" d="M86 172v-8a6 6 0 0 1 6 -6h56a6 6 0 0 1 6 6v8z" /><path class="rbt-l" stroke="#33406B" stroke-width="4.5" d="M102 162v-8M138 162v-8" /></g>
 </g>
 </svg>
