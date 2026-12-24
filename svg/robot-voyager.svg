@@ -25,7 +25,7 @@
 .rbt[data-state="voyager"] .rbt-a-torso{animation:rbt-k-rot 1.2s ease-in-out infinite both;--a:-2deg;--b:3deg}
 .rbt[data-state="voyager"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
 .rbt[data-state="voyager"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
-.rbt[data-state="voyager"] .rbt-voyager-0{animation:rbt-k-across 5s ease-in-out infinite both;--a:0px;--b:-10px}
+.rbt[data-state="voyager"] .rbt-voyager-0{animation:rbt-k-across 5s ease-in-out infinite both;--a:0deg;--b:-10px}
 .rbt[data-state="voyager"] .rbt-a-al{animation:rbt-k-rot 1.2s ease-in-out infinite both;--a:-14deg;--b:14deg}
 @keyframes rbt-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
 @keyframes rbt-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}

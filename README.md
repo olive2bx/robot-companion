@@ -49,7 +49,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 375 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 470 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -136,31 +136,78 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Envoyer | `envoyer` | lance un avion en papier |
 | Sauvegarder | `sauvegarder` | disquette et coche |
 | Supprimer | `supprimer` | jette une feuille à la corbeille |
-| Verrouiller | `verrouiller` | cadenas qui se ferme |
-| Protéger | `proteger` | bouclier qui repousse des attaques |
-| Wi-Fi | `wifi` | l'antenne capte le réseau |
-| Hors ligne | `hors-ligne` | nuage barré, antenne éteinte |
 | Calendrier | `calendrier` | tourne les pages, jour coché |
 | Noter | `noter` | cinq étoiles |
 | Acheter | `acheter` | deux sacs bien remplis |
 | Payer | `payer` | carte sans contact et coche |
 | Localiser | `localiser` | repère sur une carte |
 | Traduire | `traduire` | bulles en deux langues |
-| Filtrer | `filtrer` | entonnoir qui trie des données |
 | Scanner | `scanner` | faisceau de haut en bas |
 
-### Développement et données
+### Code
 
 | Action | `data-state` | Description |
 | --- | --- | --- |
+| Programmer | `programmer` | accolades et chevrons qui fusent |
 | Compiler | `compiler` | terminal qui défile |
 | Déboguer | `deboguer` | filet contre insecte |
+| Canard en plastique | `canard` | débogage au canard en plastique |
+| Tester | `tester` | les tests passent au vert un à un |
+| Refactoriser | `refactoriser` | remet les blocs de code en ordre |
+| Commit | `commit` | ajoute un point à l'historique |
+| Branche Git | `git-branche` | graphe de commits qui bifurque |
+| Fusionner | `fusionner` | deux branches qui se rejoignent |
+| Conflit | `conflit` | deux versions qui s'entrechoquent |
+| Revue de code | `revue-code` | lignes ajoutées et supprimées, à la loupe |
+| API | `api` | requêtes et réponses entre deux systèmes |
+| Documenter | `documenter` | rédige une page bien structurée |
+
+### DevOps et infrastructure
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Pipeline CI/CD | `pipeline` | étapes validées l'une après l'autre |
 | Déployer | `deployer` | fait décoller une fusée |
-| Base de données | `base-donnees` | disques empilés, voyants |
+| Rollback | `rollback` | la flèche remonte le temps |
+| Conteneurs | `conteneur` | un nouveau conteneur sur la pile |
+| Orchestrer | `orchestrer` | dirige les conteneurs à la baguette |
+| Mise à l'échelle | `echelle` | des répliques apparaissent |
+| Répartition de charge | `repartir` | envoie les requêtes à gauche, à droite |
 | Héberger | `heberger` | baie de serveurs qui clignote |
-| Connecter | `connecter` | prise mâle et femelle |
+| Migrer vers le cloud | `migrer` | les serveurs montent dans le nuage |
+| Monitorer | `monitorer` | courbe en direct et voyants |
+| Incident | `incident` | serveur en feu, gyrophare et extincteur |
+| Astreinte | `astreinte` | réveillé par une alerte en pleine nuit |
+| Tâche planifiée | `planifier` | horloge qui déclenche un engrenage |
+| File d'attente | `file-attente` | traite les colis sur un tapis roulant |
+
+### Données et IA
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Base de données | `base-donnees` | disques empilés, voyants |
+| Requête | `requete` | lignes sélectionnées dans une table |
 | Statistiques | `statistiques` | courbe et camembert animés |
 | Présenter | `presenter` | graphique au tableau |
+| Réseau de neurones | `reseau-neurones` | les neurones s'activent couche par couche |
+| Générer | `generer` | une image naît d'une étincelle |
+| Filtrer | `filtrer` | entonnoir qui trie des données |
+
+### Réseau, sécurité et matériel
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Connecter | `connecter` | prise mâle et femelle |
+| Wi-Fi | `wifi` | l'antenne capte le réseau |
+| Hors ligne | `hors-ligne` | nuage barré, antenne éteinte |
+| VPN | `vpn` | globe verrouillé dans un tunnel |
+| Pare-feu | `pare-feu` | mur enflammé qui bloque les intrus |
+| Antivirus | `antivirus` | pulvérise un vilain virus |
+| Chiffrer | `chiffrer` | pluie de 0 et de 1, clé en main |
+| S'authentifier | `authentifier` | lecture d'empreinte puis accès accordé |
+| Verrouiller | `verrouiller` | cadenas qui se ferme |
+| Protéger | `proteger` | bouclier qui repousse des attaques |
+| Redémarrer | `redemarrer` | s'éteint puis se rallume |
 | Réparer | `reparer` | casque de chantier, coups de marteau |
 
 ### Métiers

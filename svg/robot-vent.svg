@@ -23,12 +23,12 @@
 .rbt[data-state="vent"] .rbt-a-ant{animation:rbt-k-rot 0.3s ease-in-out infinite both;--a:-7deg;--b:7deg}
 .rbt[data-state="vent"] .rbt-a-torso{animation:rbt-k-rot 1.2s ease-in-out infinite both;--a:-2deg;--b:3deg}
 .rbt[data-state="vent"] .rbt-vent-0{animation:rbt-k-rot 0.4s ease-in-out infinite both;--a:-8deg;--b:9deg;transform-origin:148px 136px}
-.rbt[data-state="vent"] .rbt-vent-1{animation:rbt-k-across 2.2s ease-in-out infinite both;--a:300px;--b:20px}
-.rbt[data-state="vent"] .rbt-vent-2{animation:rbt-k-across 1.9s ease-in-out -0.8s infinite both;--a:300px;--b:-24px}
-.rbt[data-state="vent"] .rbt-vent-3{animation:rbt-k-across 2.4s ease-in-out -1.5s infinite both;--a:300px;--b:18px}
-.rbt[data-state="vent"] .rbt-vent-4{animation:rbt-k-across 2s ease-in-out -0.4s infinite both;--a:300px;--b:-16px}
-.rbt[data-state="vent"] .rbt-vent-5{animation:rbt-k-across 1.6s ease-in-out -0.2s infinite both;--a:0px;--b:0px}
-.rbt[data-state="vent"] .rbt-vent-6{animation:rbt-k-across 1.6s ease-in-out -0.9s infinite both;--a:0px;--b:0px}
+.rbt[data-state="vent"] .rbt-vent-1{animation:rbt-k-across 2.2s ease-in-out infinite both;--a:300deg;--b:20px}
+.rbt[data-state="vent"] .rbt-vent-2{animation:rbt-k-across 1.9s ease-in-out -0.8s infinite both;--a:300deg;--b:-24px}
+.rbt[data-state="vent"] .rbt-vent-3{animation:rbt-k-across 2.4s ease-in-out -1.5s infinite both;--a:300deg;--b:18px}
+.rbt[data-state="vent"] .rbt-vent-4{animation:rbt-k-across 2s ease-in-out -0.4s infinite both;--a:300deg;--b:-16px}
+.rbt[data-state="vent"] .rbt-vent-5{animation:rbt-k-across 1.6s ease-in-out -0.2s infinite both;--a:0deg;--b:0px}
+.rbt[data-state="vent"] .rbt-vent-6{animation:rbt-k-across 1.6s ease-in-out -0.9s infinite both;--a:0deg;--b:0px}
 .rbt[data-state="vent"] .rbt-a-ar{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:-30deg;--b:-4deg}
 @keyframes rbt-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
 @keyframes rbt-k-across{0%{transform:translate(-50px,0) rotate(0deg);opacity:0}12%,88%{opacity:1}50%{transform:translate(120px,var(--b)) rotate(var(--a))}to{transform:translate(290px,0) rotate(0deg);opacity:0}}
