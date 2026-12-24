@@ -1,6 +1,6 @@
 # robot-companion
 
-Quatre petits compagnons animés en SVG pour une application : un robot, un chat, un castor et Tison, un petit dragon. Fond transparent, animations CSS en boucle, aucune dépendance.
+Cinq petits compagnons animés en SVG pour une application : un robot, un chat, un castor, un petit dragon (Tison) et un petit orignal. Fond transparent, animations CSS en boucle, aucune dépendance.
 
 | Personnage | Un fichier par action | Toutes les actions, avec transitions | Classe CSS |
 | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ Quatre petits compagnons animés en SVG pour une application : un robot, un chat
 | Chat | `svg/chat/chat-<data-state>.svg` | `svg/chat/chat-complet.svg` | `.cht` |
 | Castor | `svg/castor/castor-<data-state>.svg` | `svg/castor/castor-complet.svg` | `.cst` |
 | Dragon | `svg/dragon/dragon-<data-state>.svg` | `svg/dragon/dragon-complet.svg` | `.drg` |
+| Orignal | `svg/orignal/orignal-<data-state>.svg` | `svg/orignal/orignal-complet.svg` | `.ong` |
 
 Tous partagent les mêmes `data-state`, sauf la rubrique « Exclusivités ». Chacun a son préfixe CSS : ils peuvent cohabiter dans une même page. Tous portent aussi la classe `.companion`.
 
@@ -43,7 +44,7 @@ document.querySelector('.companion').dataset.state = 'travailler';
 
 Quand le SVG est intégré dans la page, ces variables CSS changent ses couleurs :
 `--rbt-shell`, `--rbt-shade`, `--rbt-limb`, `--rbt-screen`, `--rbt-glow`, `--rbt-accent`, `--rbt-prop`.
-Pour les autres personnages, remplacer `rbt` par `cht`, `cst` ou `drg` ; ils ont en plus `--cht-main` (pattes) et `--cht-ink` (traits du visage).
+Pour les autres personnages, remplacer `rbt` par `cht`, `cst`, `drg` ou `ong` ; ils ont en plus `--cht-main` (pattes) et `--cht-ink` (traits du visage).
 
 Les animations sont coupées si `prefers-reduced-motion` est actif.
 
@@ -63,7 +64,7 @@ python3 tools/build.py
 python3 tools/build.py --seulement attendre,dormir,alarme
 ```
 
-Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. Ajouter `--perso chat`, `castor` ou `dragon` pour les autres personnages (`svg/chat/chat-leger.svg`, `svg/castor/castor-leger.svg`, `svg/dragon/dragon-leger.svg`).
+Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. Ajouter `--perso chat`, `castor`, `dragon` ou `orignal` pour les autres personnages (`svg/chat/chat-leger.svg`, `svg/castor/castor-leger.svg`, `svg/dragon/dragon-leger.svg`, `svg/orignal/orignal-leger.svg`).
 
 ## Liste des actions
 
@@ -386,5 +387,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Cracher du feu | `cracher-feu` | un grand jet de flammes (dragon seulement) |
 | Garder son trésor | `tresor` | veille sur un tas d'or (dragon seulement) |
 | Griller une guimauve | `guimauve` | à la flamme de son propre souffle (dragon seulement) |
+| À l'érablière | `erabliere` | l'eau d'érable coule goutte à goutte (orignal seulement) |
+| Patauger | `patauger` | broute des plantes aquatiques (orignal seulement) |
+| Passage d'orignal | `panneau` | attention, ralentissez ! (orignal seulement) |
 
 <!-- /actions -->
