@@ -49,7 +49,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 470 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 550 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -161,6 +161,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Revue de code | `revue-code` | lignes ajoutées et supprimées, à la loupe |
 | API | `api` | requêtes et réponses entre deux systèmes |
 | Documenter | `documenter` | rédige une page bien structurée |
+| Pair programming | `pair-programming` | un petit collègue à côté de lui |
+| Copier-coller | `copier-coller` | une feuille devient deux |
+| Dépendances | `dependances` | l'arbre des paquets se déploie |
+| Publier une version | `publier` | le paquet part, étiquette au vent |
+| Code spaghetti | `spaghetti` | démêle un plat de code emmêlé |
+| Code legacy | `legacy` | époussette un ordinateur antique |
+| Boucle infinie | `boucle-infinie` | un point qui tourne sans fin |
+| Débordement de pile | `debordement` | la pile vacille et perd des blocs |
+| Plantage | `plantage` | écran figé, main sur le visage |
 
 ### DevOps et infrastructure
 
@@ -180,6 +189,11 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Astreinte | `astreinte` | réveillé par une alerte en pleine nuit |
 | Tâche planifiée | `planifier` | horloge qui déclenche un engrenage |
 | File d'attente | `file-attente` | traite les colis sur un tapis roulant |
+| Journaux | `logs` | les lignes de log défilent |
+| Feature flag | `feature-flag` | active une fonctionnalité, drapeau levé |
+| Déploiement canari | `canari` | le canari teste en premier |
+| Infra as code | `infra-code` | le plan se trace tout seul |
+| Coût du cloud | `budget` | il pleut des pièces |
 
 ### Données et IA
 
@@ -192,6 +206,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Réseau de neurones | `reseau-neurones` | les neurones s'activent couche par couche |
 | Générer | `generer` | une image naît d'une étincelle |
 | Filtrer | `filtrer` | entonnoir qui trie des données |
+| ETL | `etl` | du vrac entre, du propre ressort |
+| Chatbot | `chatbot` | messages et points de suspension |
 
 ### Réseau, sécurité et matériel
 
@@ -209,6 +225,11 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Protéger | `proteger` | bouclier qui repousse des attaques |
 | Redémarrer | `redemarrer` | s'éteint puis se rallume |
 | Réparer | `reparer` | casque de chantier, coups de marteau |
+| Hacker éthique | `hacker` | pianote dans la pénombre verte |
+| Hameçonnage | `hameconnage` | un courriel au bout d'un hameçon |
+| Mot de passe | `mot-de-passe` | des points, puis c'est bon |
+| Câbler | `cabler` | branche un commutateur |
+| Imprimer | `imprimer` | la feuille sort de l'imprimante |
 
 ### Métiers
 
@@ -289,6 +310,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Selfie | `selfie` | sourire et flash |
 | Cinéma | `cinema` | lunettes 3D et popcorn |
 | Bulles | `bulles` | bulles de savon |
+| Puzzle | `puzzle` | les deux pièces s'emboîtent |
+| Échecs | `echecs` | avance sa dame, mûrement réfléchie |
 
 ### Gourmandises
 
@@ -298,6 +321,9 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Pizza | `pizza` | croque une part |
 | Jus de fruits | `jus` | verre, paille et tranche d'orange |
 | Barbecue | `barbecue` | grillades, tablier et fumée |
+| Sushi | `sushi` | baguettes et plateau |
+| Soupe | `soupe` | bol fumant et cuillère |
+| Biscuit | `biscuit` | croque et fait des miettes |
 
 ### Nature et météo
 
@@ -324,6 +350,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Hélice | `helice` | casquette-hélice qui le soulève |
 | Ballon | `ballon` | emporté par un ballon rouge |
 | Parachute | `parachute` | descend doucement |
+| Train | `train` | locomotive qui fume |
+| Randonnée | `randonnee` | sac à dos, bâton et montagnes |
 
 ### Fêtes
 
