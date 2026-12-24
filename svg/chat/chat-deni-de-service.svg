@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cht companion" data-state="deni-de-service" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Chat submergé de requêtes">
+<style>
+.cht{--shell:var(--cht-shell,#F59B4C);--shade:var(--cht-shade,#DB782B);--main:var(--cht-main,#fff);--ink:var(--cht-ink,#4A271C);--limb:var(--cht-limb,#5B6A97);--screen:var(--cht-screen,#1E2943);--glow:var(--cht-glow,#7DF3E1);--accent:var(--cht-accent,#FF6B5E);--prop:var(--cht-prop,#7F8FD0);overflow:visible}
+.cht g,.cht path,.cht rect,.cht circle,.cht ellipse{transform-box:view-box}
+.cht-shell{fill:var(--shell)}.cht-shade{fill:var(--shade)}.cht-limb{fill:var(--limb)}.cht-screen{fill:var(--screen)}.cht-glow{fill:var(--glow)}.cht-accent{fill:var(--accent)}.cht-prop-f{fill:var(--prop)}.cht-light{fill:#FFF6E3}
+.cht-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cht-l-limb{stroke:var(--limb)}.cht-l-glow{stroke:var(--glow)}.cht-l-prop{stroke:var(--prop)}.cht-l-accent{stroke:var(--accent)}
+.cht-pose,.cht-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.cht-sw{opacity:0}
+.cht-a-hop,.cht-shadow{transition:transform .45s}
+.cht-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.cht-bras{stroke:var(--shade);stroke-width:13}.cht-ink{fill:var(--ink)}.cht-l-ink{stroke:var(--ink)}.cht-dore{fill:#FFC93D}.cht-o-fr{transform-origin:148px 214px}
+.cht-o-torso,.cht-p-torso{transform-origin:120px 198px}.cht-o-head{transform-origin:120px 134px}.cht-o-ant{transform-origin:92px 190px}
+.cht-o-al{transform-origin:84px 150px}.cht-o-ar{transform-origin:156px 150px}.cht-o-eyes{transform-origin:120px 93px}
+.cht-o-fl{transform-origin:92px 214px}.cht-o-shadow{transform-origin:120px 217px}.cht-o-bulb{transform-origin:130px 27px}
+.cht-o-mouth{transform-origin:120px 111px}.cht-o-gear{transform-origin:38px 62px}.cht-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.cht *{animation:none!important;transition:none!important}}
+.cht[data-state="deni-de-service"] .cht-e-spiral,.cht[data-state="deni-de-service"] .cht-m-zig,.cht[data-state="deni-de-service"] .cht-x-deni-de-service{opacity:1}
+.cht[data-state="deni-de-service"] .cht-p-ar{transform:rotate(8.2deg) scale(0.77)}
+.cht[data-state="deni-de-service"] .cht-p-al{transform:rotate(-8.2deg) scale(0.77)}
+.cht[data-state="deni-de-service"] .cht-a-torso{animation:cht-k-mx 0.14s ease-in-out infinite both;--a:-1.2px;--b:1.2px}
+.cht[data-state="deni-de-service"] .cht-a-head{animation:cht-k-rot 0.5s ease-in-out infinite both;--a:-4deg;--b:4deg}
+.cht[data-state="deni-de-service"] .cht-a-ant{animation:cht-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-0{animation:cht-k-aspire 1.6s ease-in-out infinite both;--a:-112px;--b:-70px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-1{animation:cht-k-aspire 1.6s ease-in-out -0.2s infinite both;--a:104px;--b:-90px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-2{animation:cht-k-aspire 1.6s ease-in-out -0.4s infinite both;--a:-114px;--b:30px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-3{animation:cht-k-aspire 1.6s ease-in-out -0.6s infinite both;--a:112px;--b:10px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-4{animation:cht-k-aspire 1.6s ease-in-out -0.8s infinite both;--a:-90px;--b:-110px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-5{animation:cht-k-aspire 1.6s ease-in-out -1s infinite both;--a:108px;--b:70px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-6{animation:cht-k-aspire 1.6s ease-in-out -1.2s infinite both;--a:-106px;--b:86px}
+.cht[data-state="deni-de-service"] .cht-deni-de-service-7{animation:cht-k-aspire 1.6s ease-in-out -1.4s infinite both;--a:80px;--b:-114px}
+.cht[data-state="deni-de-service"] .cht-spi{animation:cht-k-spin 1.6s linear infinite;--b:360deg}
+@keyframes cht-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes cht-k-mx{0%,to{transform:translateX(var(--a))}50%{transform:translateX(var(--b))}}
+@keyframes cht-k-spin{to{transform:rotate(var(--b))}}
+@keyframes cht-k-aspire{0%{transform:translate(var(--a),var(--b));opacity:0}15%{opacity:1}80%{transform:translate(0,0) scale(.12) rotate(400deg);opacity:1}85%,to{transform:scale(0);opacity:0}}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="cht-shadow cht-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="cht-a-hop">
+<g class="cht-l" stroke="var(--shade)" stroke-width="13"><path class="cht-a-ll" d="M105 190v14"/><path class="cht-a-lr" d="M135 190v14"/></g>
+<g class="cht-pose cht-p-torso"><g class="cht-a-torso cht-o-torso">
+<g class="cht-pose cht-p-ant cht-o-ant"><g class="cht-a-ant cht-o-ant"><path class="cht-l" stroke="var(--shade)" stroke-width="15" d="M94 188Q50 194 50 162T34 124"/><path class="cht-l" stroke="var(--shell)" stroke-width="11" d="M94 188Q50 194 50 162T34 124"/><path class="cht-l" stroke="#fff" stroke-width="11" d="M47.4 140.6Q43.6 127.6 34 124"/></g></g>
+<rect class="cht-shade" x="82" y="130" width="76" height="68" rx="28"/>
+<path class="cht-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<ellipse fill="#fff" cx="120" cy="172" rx="22" ry="20"/><path class="cht-l" stroke="#4E9AD4" stroke-width="7" d="M94 139Q120 153 146 139"/><circle fill="#FFC93D" stroke="#C98A1A" stroke-width="1.5" cx="120" cy="150" r="6.5"/><circle class="cht-led" fill="#fff" cx="118" cy="148" r="2"/>
+<g class="cht-pose cht-p-head cht-o-head"><g class="cht-a-head cht-o-head">
+<g class="cht-pose cht-ears"><path fill="var(--shell)" stroke="var(--shade)" stroke-width="3" stroke-linejoin="round" d="M66 88L64 26Q90 36 110 58zM174 88L176 26Q150 36 130 58z"/><path fill="#F7A8B8" d="M73 62L72 40Q84 46 93 56zM167 62L168 40Q156 46 147 56z"/></g><path fill="var(--shell)" d="M63 88l-12 5l10 5l-8 8l14 3zM177 88l12 5l-10 5l8 8l-14 3z"/>
+<rect class="cht-shade" x="62" y="54" width="116" height="80" rx="39"/>
+<path class="cht-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<path class="cht-l" stroke="var(--shade)" stroke-width="5" d="M108 58v9M120 56v14M132 58v9M66 84l7 1M174 84l-7 1"/><g class="cht-a-nez"><ellipse fill="#fff" cx="110" cy="111" rx="15" ry="11"/><ellipse fill="#fff" cx="130" cy="111" rx="15" ry="11"/><ellipse fill="#fff" cx="120" cy="117" rx="13" ry="9"/><path fill="#F0788C" d="M114 98.5h12q1 4 -6 7.5q-7 -3.5 -6 -7.5z"/><path class="cht-l" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2" d="M92 107L60 102M92 112L61 114M148 107L180 102M148 112L179 114"/></g>
+<g class="cht-pose cht-p-eyes cht-o-eyes"><g class="cht-a-look"><g class="cht-a-blink cht-o-eyes"><g class="cht-sw cht-e-spiral"><g transform="translate(99 93)"><path class="cht-spi cht-l cht-l-ink" stroke-width="3" d="M0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1 -10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1 -18 5"/></g><g transform="translate(141 93)"><path class="cht-spi cht-l cht-l-ink" stroke-width="3" d="M0 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1 -10 0a7.5 7.5 0 0 1 15 0a10 10 0 0 1 -18 5"/></g></g></g></g></g>
+<g class="cht-a-mouth cht-o-mouth"><g transform="translate(0 0)"><path class="cht-sw cht-m-zig cht-l cht-l-ink" stroke-width="3" d="M108 112l5 -4l5 4l5 -4l5 4l4 -4"/></g></g><g class="cht-a-nez"></g>
+</g></g>
+<g class="cht-pose cht-p-al cht-o-al"><g class="cht-a-al cht-o-al"><path class="cht-l cht-bras" d="M84 150L68 180"/><circle class="cht-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="cht-pose cht-p-ar cht-o-ar"><g class="cht-a-ar cht-o-ar"><path class="cht-l cht-bras" d="M156 150L172 180"/><circle class="cht-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="cht-pose cht-p-fl"><g class="cht-a-fl cht-o-fl"><rect fill="#fff" stroke="var(--shade)" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="cht-l" stroke="var(--shade)" stroke-width="1.8" d="M99 210v4M107 210v4"/></g></g>
+<g class="cht-pose cht-p-fr"><g class="cht-a-fr cht-o-fr"><rect fill="#fff" stroke="var(--shade)" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="cht-l" stroke="var(--shade)" stroke-width="1.8" d="M133 210v4M141 210v4"/></g></g>
+</g>
+<g class="cht-sw cht-x-deni-de-service"><g transform="translate(120 110)"><g class="cht-deni-de-service-0"><rect class="cht-accent" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-1"><rect class="cht-prop-f" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-2"><rect fill="#FFC93D" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-3"><rect class="cht-accent" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-4"><rect class="cht-prop-f" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-5"><rect fill="#FFC93D" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-6"><rect class="cht-accent" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(120 110)"><g class="cht-deni-de-service-7"><rect fill="#2FBF8A" x="-7" y="-5" width="14" height="10" rx="2.5" stroke="#fff" stroke-width="1.5"/></g></g><rect fill="#fff" x="82" y="158" width="76" height="44" rx="6" stroke="#E5533D" stroke-width="4"/><text x="120" y="190" font-family="system-ui,sans-serif" font-weight="800" font-size="28" text-anchor="middle" fill="#E5533D">503</text></g>
+</g>
+</svg>

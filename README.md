@@ -58,7 +58,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 640 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 720 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -185,6 +185,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Algorithme | `algorithme` | le schéma se parcourt pas à pas |
 | Open source | `open-source` | un grand cœur de code |
 | Nuit blanche | `nuit-blanche` | trop de code, trop de café |
+| Hello, world ! | `hello-world` | le tout premier programme |
+| Pas à pas | `pas-a-pas` | point d'arrêt, puis ligne par ligne |
+| Autocomplétion | `autocompletion` | la bonne suggestion apparaît |
+| Tabulation ou espaces | `indentation` | tabulation ou espaces ? |
+| Dette technique | `dette-technique` | un boulet bien lourd |
+| Correctif d'urgence | `hotfix` | un pansement sur le serveur |
+| C'est une fonctionnalité | `bug-cravate` | « ce n'est pas un bug » |
+| Monolithe | `monolithe` | un seul bloc, rien ne bouge |
+| Bac à sable | `bac-a-sable` | un environnement sans danger |
 
 ### DevOps et infrastructure
 
@@ -215,6 +224,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Performance | `performance` | le compteur s'emballe |
 | Latence | `latence` | le paquet arrive à dos d'escargot |
 | Mise à jour | `mise-a-jour` | la flèche monte, l'anneau se remplit |
+| Déploiement bleu-vert | `bleu-vert` | du bleu au vert, sans coupure |
+| Ingénierie du chaos | `chaos` | coupe un câble, juste pour voir |
+| 99,9 % | `sla` | trois neuf, et ça tient |
+| Coffre à secrets | `coffre-fort` | les mots de passe sous clé |
+| Post-mortem | `post-mortem` | srv-01, parti trop tôt |
+| Multicloud | `multi-cloud` | trois nuages, deux mains |
+| Processus zombie | `zombie` | il refuse de mourir |
+| Fuite de mémoire | `fuite-memoire` | les octets s'échappent goutte à goutte |
+| /dev/null | `dev-null` | tout ce qui entre disparaît |
 
 ### Données et IA
 
@@ -229,6 +247,10 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Filtrer | `filtrer` | entonnoir qui trie des données |
 | ETL | `etl` | du vrac entre, du propre ressort |
 | Chatbot | `chatbot` | messages et points de suspension |
+| Rédiger un prompt | `prompt` | quelques mots et la magie opère |
+| Hallucination | `hallucination` | un poisson à pattes, évidemment |
+| Carte graphique | `gpu` | deux ventilateurs à plein régime |
+| Big data | `big-data` | une montagne de données |
 
 ### Réseau, sécurité et matériel
 
@@ -258,6 +280,14 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Impression 3D | `impression-3d` | sa propre figurine, couche par couche |
 | Réalité virtuelle | `realite-virtuelle` | attrape des formes imaginaires |
 | Drone | `drone` | manette en main, les yeux au ciel |
+| Déni de service | `deni-de-service` | erreur 503, revenez plus tard |
+| Proxy | `proxy` | fait passer le message sans dire d'où |
+| Double authentification | `double-facteur` | le code arrive sur le téléphone |
+| Code QR | `code-qr` | bip, c'est lu |
+| Clé USB | `cle-usb` | jamais dans le bon sens du premier coup |
+| Écrans multiples | `ecrans-multiples` | il en manque sûrement un |
+| Liaison satellite | `satellite` | la parabole accroche le signal |
+| Informatique quantique | `quantique` | ici et là à la fois |
 
 ### Équipe et design
 
@@ -272,6 +302,9 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Maquette | `maquette` | la maquette se compose, palette en main |
 | Responsive | `responsive` | téléphone, tablette, ordinateur |
 | Mode sombre | `mode-sombre` | un clic et la nuit tombe |
+| Bandeau de cookies | `cookies` | accepter ? refuser ? grignoter ! |
+| Test anti-robot | `captcha` | moment de malaise |
+| Pixel art | `pixel-art` | un cœur, carré par carré |
 
 ### Métiers
 
