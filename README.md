@@ -58,7 +58,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 550 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 640 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -179,6 +179,12 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Boucle infinie | `boucle-infinie` | un point qui tourne sans fin |
 | Débordement de pile | `debordement` | la pile vacille et perd des blocs |
 | Plantage | `plantage` | écran figé, main sur le visage |
+| Expression régulière | `regex` | des symboles plein la tête |
+| Trier | `trier` | les barres se rangent par taille |
+| Récursivité | `recursivite` | un écran dans un écran dans un écran |
+| Algorithme | `algorithme` | le schéma se parcourt pas à pas |
+| Open source | `open-source` | un grand cœur de code |
+| Nuit blanche | `nuit-blanche` | trop de code, trop de café |
 
 ### DevOps et infrastructure
 
@@ -203,6 +209,12 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Déploiement canari | `canari` | le canari teste en premier |
 | Infra as code | `infra-code` | le plan se trace tout seul |
 | Coût du cloud | `budget` | il pleut des pièces |
+| Microservices | `microservices` | de petits modules qui se parlent |
+| Restaurer | `restaurer` | la base de données est repêchée |
+| Déployer un vendredi | `vendredi` | le doigt au-dessus du bouton rouge |
+| Performance | `performance` | le compteur s'emballe |
+| Latence | `latence` | le paquet arrive à dos d'escargot |
+| Mise à jour | `mise-a-jour` | la flèche monte, l'anneau se remplit |
 
 ### Données et IA
 
@@ -239,6 +251,27 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Mot de passe | `mot-de-passe` | des points, puis c'est bon |
 | Câbler | `cabler` | branche un commutateur |
 | Imprimer | `imprimer` | la feuille sort de l'imprimante |
+| Certificat | `certificat` | document scellé et valide |
+| DNS | `dns` | quel chemin mène au bon serveur ? |
+| Barrette de mémoire | `memoire` | la barrette se clipse sur la carte |
+| Surchauffe | `surchauffe` | puce brûlante et gouttes de sueur |
+| Impression 3D | `impression-3d` | sa propre figurine, couche par couche |
+| Réalité virtuelle | `realite-virtuelle` | attrape des formes imaginaires |
+| Drone | `drone` | manette en main, les yeux au ciel |
+
+### Équipe et design
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Kanban | `kanban` | un ticket passe de colonne en colonne |
+| Mêlée quotidienne | `daily` | chacun son tour de parole |
+| Estimer | `estimer` | cartes de planning poker |
+| Ticket | `ticket` | tamponné, réglé |
+| Pomodoro | `pomodoro` | vingt-cinq minutes de concentration |
+| Visioconférence | `visio` | toute l'équipe à l'écran |
+| Maquette | `maquette` | la maquette se compose, palette en main |
+| Responsive | `responsive` | téléphone, tablette, ordinateur |
+| Mode sombre | `mode-sombre` | un clic et la nuit tombe |
 
 ### Métiers
 
@@ -390,5 +423,33 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | À l'érablière | `erabliere` | l'eau d'érable coule goutte à goutte (orignal seulement) |
 | Patauger | `patauger` | broute des plantes aquatiques (orignal seulement) |
 | Passage d'orignal | `panneau` | attention, ralentissez ! (orignal seulement) |
+| Se huiler | `huiler` | une goutte dans les rouages (robot seulement) |
+| Tête volante | `tete-volante` | elle décolle sur son ressort (robot seulement) |
+| Hologramme | `hologramme` | un cube bleu jaillit de son plastron (robot seulement) |
+| Aimant | `aimant` | attire boulons et écrous (robot seulement) |
+| Sur ressort | `ressort` | boing, boing (robot seulement) |
+| Énergie solaire | `solaire` | panneau déployé, plein d'énergie (robot seulement) |
+| Mode disco | `disco` | boule à facettes et pas de danse (robot seulement) |
+| Chasser la souris | `souris` | d'ordinateur, évidemment (chat seulement) |
+| Dormir sur le clavier | `clavier` | « jjjjjjjjjj » envoyé en production (chat seulement) |
+| Point laser | `laser` | impossible à attraper (chat seulement) |
+| Pousser la tasse | `renverser` | sans la quitter des yeux (chat seulement) |
+| Ronronner | `ronronner` | moteur de tendresse (chat seulement) |
+| Claquer de la queue | `claquer-queue` | le signal d'alerte des castors (castor seulement) |
+| Abattre un arbre | `abattre` | quelques coups de dents, et timber ! (castor seulement) |
+| Dans sa hutte | `hutte` | pointe le bout du museau (castor seulement) |
+| Flotter | `flotter` | fait la planche avec son rondin (castor seulement) |
+| Plan du barrage | `plan-barrage` | casque et plans, tout est calculé (castor seulement) |
+| Faire ses provisions | `provisions` | des branches plein les bras (castor seulement) |
+| Prendre son envol | `envol` | grands battements d'ailes (dragon seulement) |
+| L'œuf éclot | `oeuf` | un petit pointe le museau (dragon seulement) |
+| Ronds de fumée | `ronds-de-fumee` | pause bien méritée (dragon seulement) |
+| À la forge | `forge` | martèle une lame rougeoyante (dragon seulement) |
+| Sur le donjon | `chateau` | veille sur son royaume (dragon seulement) |
+| Crêpes au sirop | `crepes` | une bonne coulée de sirop d'érable (orignal seulement) |
+| Aurore boréale | `aurore` | le ciel danse au-dessus de lui (orignal seulement) |
+| Bois illuminés | `guirlande` | une guirlande dans les bois (orignal seulement) |
+| Perchoir à oiseaux | `perchoir` | ses bois affichent complet (orignal seulement) |
+| En canot | `canot` | pagaie sur le lac (orignal seulement) |
 
 <!-- /actions -->
