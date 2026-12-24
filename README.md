@@ -73,7 +73,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 780 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 900 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -249,6 +249,27 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | C'est une fonctionnalité | `bug-cravate` | « ce n'est pas un bug » |
 | Monolithe | `monolithe` | un seul bloc, rien ne bouge |
 | Bac à sable | `bac-a-sable` | un environnement sans danger |
+| Terminal | `terminal` | la commande part, le curseur clignote |
+| Webhook | `webhook` | ça mord ! |
+| WebSocket | `websocket` | ça circule dans les deux sens |
+| Mise en cache | `cache` | déjà prêt, servi tout de suite |
+| JSON | `json` | des clés, des valeurs, des accolades |
+| Typage | `typage` | chaque valeur dans sa case |
+| Asynchrone | `asynchrone` | tout avance en même temps |
+| Accès concurrent | `concurrence` | qui a écrit en dernier ? |
+| Interblocage | `interblocage` | après vous. Non, après vous… |
+| Référence nulle | `null` | il n'y a… rien |
+| Linter | `linter` | plus aucun soulignement rouge |
+| Couverture de tests | `couverture` | de plus en plus de vert |
+| Composants | `composants` | des blocs réutilisables |
+| Bissection | `bissection` | on coupe en deux, encore et encore |
+| Rebase | `rebase` | la branche repart du bon endroit |
+| Versions | `semver` | majeure, mineure, correctif |
+| TODO | `todo` | on s'en occupera… un jour |
+| Ça marche chez moi | `chez-moi` | sur son poste, oui… |
+| Heisenbug | `heisenbug` | il file dès qu'on le regarde |
+| Complexité | `complexite` | celle-là, il vaut mieux l'éviter |
+| Accessibilité | `accessibilite` | utilisable par tout le monde |
 
 ### DevOps et infrastructure
 
@@ -289,7 +310,43 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Fuite de mémoire | `fuite-memoire` | les octets s'échappent goutte à goutte |
 | /dev/null | `dev-null` | tout ce qui entre disparaît |
 
-### Données et IA
+### Intelligence artificielle
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Chatbot | `chatbot` | messages et points de suspension |
+| Rédiger un prompt | `prompt` | quelques mots et la magie opère |
+| Générer | `generer` | une image naît d'une étincelle |
+| Réseau de neurones | `reseau-neurones` | les neurones s'activent couche par couche |
+| Hallucination | `hallucination` | un poisson à pattes, évidemment |
+| Carte graphique | `gpu` | deux ventilateurs à plein régime |
+| Agent autonome | `agent-ia` | réfléchir, agir, observer, recommencer |
+| Équipe d'agents | `multi-agents` | chacun sa mission |
+| Appeler un outil | `appel-outils` | le bon outil au bon moment |
+| Recherche augmentée (RAG) | `rag` | il vérifie dans ses documents avant de répondre |
+| Chaîne de pensée | `chaine-pensee` | une idée en amène une autre |
+| Mémoire à long terme | `memoire-agent` | c'est noté, pour de bon |
+| Découper en tokens | `tokens` | la phrase devient des petits morceaux |
+| Fenêtre de contexte | `fenetre-contexte` | les vieux messages sortent du cadre |
+| Mécanisme d'attention | `attention` | chaque mot regarde les autres |
+| Vecteurs | `embeddings` | les idées proches se regroupent |
+| Température du modèle | `temperature-ia` | de sage à très créatif |
+| Entraîner un modèle | `entrainer-modele` | allez, encore une époque ! |
+| Ajustement fin | `ajustement-fin` | un poil plus à gauche… |
+| Surapprentissage | `surapprentissage` | la courbe passe par tous les points, même les faux |
+| Évaluer un modèle | `evaluer-modele` | fort ici, un peu moins là |
+| Compresser un modèle | `compresser-modele` | presque aussi malin, deux fois plus petit |
+| Étiqueter les données | `etiqueter` | une par une, avec patience |
+| Vision par ordinateur | `vision-ia` | pomme, sûr à 98 % |
+| Reconnaissance vocale | `commande-vocale` | la voix devient du texte |
+| Garde-fous | `garde-fous` | ça, ça ne passera pas |
+| Injection de prompt | `injection-prompt` | bien essayé |
+| Validation humaine | `humain-boucle` | il attend ton feu vert |
+| Boîte noire | `boite-noire` | ça marche, mais comment ? |
+| IA locale | `ia-locale` | elle tourne à la maison, sans nuage |
+| Coder au feeling | `vibe-coding` | casque sur les oreilles, le code s'écrit tout seul |
+
+### Données
 
 | Action | `data-state` | Description |
 | --- | --- | --- |
@@ -297,14 +354,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Requête | `requete` | lignes sélectionnées dans une table |
 | Statistiques | `statistiques` | courbe et camembert animés |
 | Présenter | `presenter` | graphique au tableau |
-| Réseau de neurones | `reseau-neurones` | les neurones s'activent couche par couche |
-| Générer | `generer` | une image naît d'une étincelle |
 | Filtrer | `filtrer` | entonnoir qui trie des données |
 | ETL | `etl` | du vrac entre, du propre ressort |
-| Chatbot | `chatbot` | messages et points de suspension |
-| Rédiger un prompt | `prompt` | quelques mots et la magie opère |
-| Hallucination | `hallucination` | un poisson à pattes, évidemment |
-| Carte graphique | `gpu` | deux ventilateurs à plein régime |
 | Big data | `big-data` | une montagne de données |
 
 ### Réseau, sécurité et matériel

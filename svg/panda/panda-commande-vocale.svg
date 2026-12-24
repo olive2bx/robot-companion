@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pnd companion" data-state="commande-vocale" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Panda qui transcrit la voix">
+<style>
+.pnd{--shell:var(--pnd-shell,#FAFAF6);--shade:var(--pnd-shade,#AEB8CC);--main:var(--pnd-main,#3D4256);--ink:var(--pnd-ink,#262A36);--limb:var(--pnd-limb,#5B6A97);--screen:var(--pnd-screen,#1E2943);--glow:var(--pnd-glow,#7DF3E1);--accent:var(--pnd-accent,#FF6B5E);--prop:var(--pnd-prop,#7F8FD0);overflow:visible}
+.pnd g,.pnd path,.pnd rect,.pnd circle,.pnd ellipse{transform-box:view-box}
+.pnd-shell{fill:var(--shell)}.pnd-shade{fill:var(--shade)}.pnd-limb{fill:var(--limb)}.pnd-screen{fill:var(--screen)}.pnd-glow{fill:var(--glow)}.pnd-accent{fill:var(--accent)}.pnd-prop-f{fill:var(--prop)}.pnd-light{fill:#FFF6E3}
+.pnd-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pnd-l-limb{stroke:var(--limb)}.pnd-l-glow{stroke:var(--glow)}.pnd-l-prop{stroke:var(--prop)}.pnd-l-accent{stroke:var(--accent)}
+.pnd-pose,.pnd-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.pnd-sw{opacity:0}
+.pnd-a-hop,.pnd-shadow{transition:transform .45s}
+.pnd-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.pnd-bras{stroke:#3D4256;stroke-width:13}.pnd-hand{stroke:#6C748C}.pnd-clair{fill:#fff}.pnd-l-clair{stroke:#fff}.pnd-ink{fill:var(--ink)}.pnd-l-ink{stroke:var(--ink)}.pnd-dore{fill:#FFC93D}.pnd-o-fr{transform-origin:148px 214px}
+.pnd-o-torso,.pnd-p-torso{transform-origin:120px 198px}.pnd-o-head{transform-origin:120px 134px}.pnd-o-ant{transform-origin:92px 190px}
+.pnd-o-al{transform-origin:84px 150px}.pnd-o-ar{transform-origin:156px 150px}.pnd-o-eyes{transform-origin:120px 93px}
+.pnd-o-fl{transform-origin:92px 214px}.pnd-o-shadow{transform-origin:120px 217px}.pnd-o-bulb{transform-origin:130px 27px}
+.pnd-o-mouth{transform-origin:120px 111px}.pnd-o-gear{transform-origin:38px 62px}.pnd-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.pnd *{animation:none!important;transition:none!important}}
+.pnd[data-state="commande-vocale"] .pnd-e-open,.pnd[data-state="commande-vocale"] .pnd-m-voice,.pnd[data-state="commande-vocale"] .pnd-x-commande-vocale{opacity:1}
+.pnd[data-state="commande-vocale"] .pnd-a-hop,.pnd[data-state="commande-vocale"] .pnd-shadow{transform:translateX(-36px)}
+.pnd[data-state="commande-vocale"] .pnd-p-ar{transform:rotate(-81.8deg) scale(0.77)}
+.pnd[data-state="commande-vocale"] .pnd-p-al{transform:rotate(8.4deg) scale(0.97)}
+.pnd[data-state="commande-vocale"] .pnd-p-eyes{transform:translate(7px,-3px)}
+.pnd[data-state="commande-vocale"] .pnd-a-torso{animation:pnd-breathe 2.8s ease-in-out infinite both}
+.pnd[data-state="commande-vocale"] .pnd-a-ant{animation:pnd-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.pnd[data-state="commande-vocale"] .pnd-a-blink{animation:pnd-blink 3.4s linear infinite both}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-0{animation:pnd-k-eq 0.6s ease-in-out infinite both;--a:0.25;--b:1;transform-origin:165px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-1{animation:pnd-k-eq 0.8s ease-in-out -0.13s infinite both;--a:0.25;--b:1;transform-origin:174px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-2{animation:pnd-k-eq 1.0s ease-in-out -0.26s infinite both;--a:0.25;--b:1;transform-origin:183px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-3{animation:pnd-k-eq 0.6s ease-in-out -0.39s infinite both;--a:0.25;--b:1;transform-origin:192px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-4{animation:pnd-k-eq 0.8s ease-in-out -0.52s infinite both;--a:0.25;--b:1;transform-origin:201px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-5{animation:pnd-k-eq 1.0s ease-in-out -0.65s infinite both;--a:0.25;--b:1;transform-origin:210px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-6{animation:pnd-k-eq 0.6s ease-in-out -0.78s infinite both;--a:0.25;--b:1;transform-origin:219px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-7{animation:pnd-k-eq 0.8s ease-in-out -0.91s infinite both;--a:0.25;--b:1;transform-origin:228px 42px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-8{animation:pnd-k-sx 3.6s ease-in-out infinite both;--a:0.03;--b:1;transform-origin:166px 72px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-9{animation:pnd-k-sx 3.6s ease-in-out 0.25s infinite both;--a:0.03;--b:1;transform-origin:166px 83px}
+.pnd[data-state="commande-vocale"] .pnd-commande-vocale-10{animation:pnd-k-sx 3.6s ease-in-out 0.5s infinite both;--a:0.03;--b:1;transform-origin:166px 94px}
+.pnd[data-state="commande-vocale"] .pnd-v{animation:pnd-voice .5s ease-in-out infinite alternate}
+.pnd[data-state="commande-vocale"] .pnd-v2{animation-duration:.34s}.pnd[data-state="commande-vocale"] .pnd-v3{animation-duration:.42s;animation-delay:-.2s}.pnd[data-state="commande-vocale"] .pnd-v4{animation-duration:.3s;animation-delay:-.1s}
+@keyframes pnd-voice{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.pnd[data-state="commande-vocale"] .pnd-a-ar{animation:pnd-k-rot 2.4s ease-in-out infinite both;--a:6deg;--b:-8deg}
+@keyframes pnd-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes pnd-k-sx{0%,to{transform:scaleX(var(--a))}85%{transform:scaleX(var(--b))}}
+@keyframes pnd-breathe{50%{transform:scale(1.015,.98)}}
+@keyframes pnd-blink{0%,91%,to{transform:none}95%{transform:scaleY(.08)}}
+@keyframes pnd-k-eq{0%,to{transform:scaleY(var(--a))}50%{transform:scaleY(var(--b))}}
+.pnd[data-state="commande-vocale"] .pnd-p-ant{transform:rotate(24deg)}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="pnd-shadow pnd-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="pnd-a-hop">
+<g class="pnd-l" stroke="#3D4256" stroke-width="13"><path class="pnd-a-ll" d="M105 190v14"/><path class="pnd-a-lr" d="M135 190v14"/></g>
+<g class="pnd-pose pnd-p-torso"><g class="pnd-a-torso pnd-o-torso">
+<g class="pnd-pose pnd-p-ant pnd-o-ant"><g class="pnd-a-ant pnd-o-ant"><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="80" cy="184" r="12"/></g></g>
+<rect class="pnd-shade" x="82" y="130" width="76" height="68" rx="28" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<path fill="#3D4256" d="M109 130h22a27 27 0 0 1 27 27v3Q120 146 82 160v-3a27 27 0 0 1 27-27z"/><path fill="#2FB3A3" stroke="#1F8377" stroke-width="2" stroke-linejoin="round" d="M88 135Q120 149 152 135L148 145L122 168Q120 170 118 168L92 145z"/><path fill="#DFF5EF" d="M120 159q-9 -5 -5 -13q8 3 5 13zM121 159q9 -4 6 -12q-8 2 -6 12z"/>
+<g class="pnd-pose pnd-p-head pnd-o-head"><g class="pnd-a-head pnd-o-head">
+<g class="pnd-pose pnd-ears"><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="73" cy="57" r="16"/><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="167" cy="57" r="16"/><circle fill="#6C748C" cx="74" cy="58" r="7.5"/><circle fill="#6C748C" cx="166" cy="58" r="7.5"/></g>
+<rect class="pnd-shade" x="62" y="54" width="116" height="80" rx="39" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<g class="pnd-a-nez"><ellipse fill="#3D4256" cx="97" cy="93" rx="17" ry="20" transform="rotate(24 97 93)"/><ellipse fill="#3D4256" cx="143" cy="93" rx="17" ry="20" transform="rotate(-24 143 93)"/><ellipse fill="#fff" cx="120" cy="111" rx="18" ry="12"/><ellipse class="pnd-ink" cx="120" cy="102" rx="7" ry="4.8"/><ellipse fill="#fff" opacity=".55" cx="118" cy="100.5" rx="2.2" ry="1.3"/></g>
+<g class="pnd-pose pnd-p-eyes pnd-o-eyes"><g class="pnd-a-look"><g class="pnd-a-blink pnd-o-eyes"><g class="pnd-sw pnd-e-open"><ellipse cx="100" cy="93" rx="8.5" ry="10.5" fill="#fff"/><ellipse cx="100" cy="93" rx="5.4" ry="9.0" class="pnd-ink"/><circle cx="97.5" cy="88.8" r="2.8" fill="#fff"/><ellipse cx="140" cy="93" rx="8.5" ry="10.5" fill="#fff"/><ellipse cx="140" cy="93" rx="5.4" ry="9.0" class="pnd-ink"/><circle cx="137.5" cy="88.8" r="2.8" fill="#fff"/></g></g></g></g>
+<g class="pnd-a-mouth pnd-o-mouth"><g transform="translate(0 0)"><g class="pnd-sw pnd-m-voice"><path class="pnd-v pnd-v2" style="transform-origin:120px 107px" fill="#B23A48" d="M111 107h18a9 9 0 0 1-18 0z"/></g></g></g><g class="pnd-a-nez"></g>
+</g></g>
+<g class="pnd-pose pnd-p-al pnd-o-al"><g class="pnd-a-al pnd-o-al"><path class="pnd-l pnd-bras" d="M84 150L68 180"/><circle class="pnd-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="pnd-pose pnd-p-ar pnd-o-ar"><g class="pnd-a-ar pnd-o-ar"><path class="pnd-l pnd-bras" d="M156 150L172 180"/><circle class="pnd-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="pnd-pose pnd-p-fl"><g class="pnd-a-fl pnd-o-fl"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M99 210v4M107 210v4"/></g></g>
+<g class="pnd-pose pnd-p-fr"><g class="pnd-a-fr pnd-o-fr"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M133 210v4M141 210v4"/></g></g>
+</g>
+<g class="pnd-sw pnd-x-commande-vocale"><rect fill="#fff" x="156" y="18" width="80" height="88" rx="6" stroke="#8794C2" stroke-width="3"/><g class="pnd-commande-vocale-0"><rect fill="#9A6BE0" x="163" y="35.0" width="5" height="14" rx="2.5" /></g><g class="pnd-commande-vocale-1"><rect fill="#9A6BE0" x="172" y="29.0" width="5" height="26" rx="2.5" /></g><g class="pnd-commande-vocale-2"><rect fill="#9A6BE0" x="181" y="25.0" width="5" height="34" rx="2.5" /></g><g class="pnd-commande-vocale-3"><rect fill="#9A6BE0" x="190" y="32.0" width="5" height="20" rx="2.5" /></g><g class="pnd-commande-vocale-4"><rect fill="#9A6BE0" x="199" y="27.0" width="5" height="30" rx="2.5" /></g><g class="pnd-commande-vocale-5"><rect fill="#9A6BE0" x="208" y="24.0" width="5" height="36" rx="2.5" /></g><g class="pnd-commande-vocale-6"><rect fill="#9A6BE0" x="217" y="30.0" width="5" height="24" rx="2.5" /></g><g class="pnd-commande-vocale-7"><rect fill="#9A6BE0" x="226" y="36.0" width="5" height="12" rx="2.5" /></g><g class="pnd-commande-vocale-8"><path class="pnd-l" stroke="#33406B" stroke-width="4" d="M166 72h58" /></g><g class="pnd-commande-vocale-9"><path class="pnd-l" stroke="#33406B" stroke-width="4" d="M166 83h44" /></g><g class="pnd-commande-vocale-10"><path class="pnd-l" stroke="#33406B" stroke-width="4" d="M166 94h52" /></g></g>
+</g>
+</svg>
