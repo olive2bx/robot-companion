@@ -1,6 +1,6 @@
 """Génère svg/*.svg et index.html. Usage : python3 tools/build.py
 Fichier allégé : python3 tools/build.py --seulement attendre,dormir,alarme  ->  svg/robot-leger.svg"""
-import math, os, sys
+import math, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.makedirs("svg", exist_ok=True)
 STATES={'attendre':'Robot qui attend','dormir':'Robot qui dort','interpeller':'Robot qui interpelle','travailler':'Robot qui travaille'}
@@ -1244,7 +1244,7 @@ rocket=pth('M0 -36q17 16 14 44h-28q-3 -28 14 -44z','#fff',f'stroke="{STEEL}" str
 act('deployer','Déployer','Robot qui déploie','fait décoller une fusée','open','grin',r=(172,120),l=(56,172),shift=-38,look=('gaze',3.6),pose={'eyes':'translateX(7px)'},mr=('rot',.6,-6,8),P_=lin('M184 217h46','#8794C2',6)+at(207,190,A(at(0,10,A(pth('M-8 0h16q2 13 -8 27q-10 -14 -8 -27z','accent')+pth('M-4 0h8q1 8 -4 15q-5 -7 -4 -15z','#FFE27A'),'sc',.2,.8,1.15))+rocket,'launch',3.6))+''.join(at(207+x,212,A(cir(0,0,9,'#B4C1E6'),'smoke',3.6,x,-4,e='linear')) for x in(-20,-8,8,20)))
 bug=lin('M-12 6l-5 5M-2 8v7M8 6l5 5M-12 -6l-5 -5M8 -6l5 -5',NAVY,3)+'<ellipse class="rbt-accent" cx="-2" cy="0" rx="14" ry="10"/>'+lin('M-15 0h20',NAVY,2)+cir(-6,-5,2.2,NAVY)+cir(-6,5,2.2,NAVY)+cir(12,0,6,NAVY)+cir(14,-2,1.5,'#fff')
 act('deboguer','Déboguer','Robot qui chasse un bug','filet contre insecte','angry','side',r=(182,138),l=(60,176),shift=-34,pose={'eyes':'translate(6px,4px)'},held=lin('M-8 8L20 -26',WOOD,5)+pth('M16 -44a17 12 40 0 1 26 22q6 12 14 14q-20 6 -40 -36z','#DCE8FF','opacity=".85"')+'<ellipse fill="none" stroke="#8794C2" stroke-width="4" cx="29" cy="-34" rx="17" ry="9" transform="rotate(40 29 -34)"/>',mr=('throw',1.8,-24,46),torso=('throw',1.8,-4,5),P_=at(200,208,A(A(bug,'my',.2,0,-1.5),'mx',3.6,-22,20)))
-act('wifi','Wi-Fi','Robot connecté','l\'antenne capte le réseau','happy','smile',r=(192,138),l=(48,138),ant=('sc',1.6,1,1),bulb=('sc',1.6,1,1.25),mr=('rot',1.6,6,-6),ml=('rot',1.6,-6,6),head=None,torso=None,P_=''.join(A(lin(f'M{130-r*.76:.1f} {27-r*.65:.1f}A{r} {r} 0 0 1 {130+r*.76:.1f} {27-r*.65:.1f}','prop',5),'op',1.6,.15,1,d=1.6-i*.22) for i,r in enumerate((17,29,41))))
+act('wifi','Wi-Fi','Robot connecté','capte le réseau, bras ouverts','happy','smile',r=(192,138),l=(48,138),ant=('sc',1.6,1,1),bulb=('sc',1.6,1,1.25),mr=('rot',1.6,6,-6),ml=('rot',1.6,-6,6),head=None,torso=None,P_=''.join(A(lin(f'M{130-r*.76:.1f} {27-r*.65:.1f}A{r} {r} 0 0 1 {130+r*.76:.1f} {27-r*.65:.1f}','prop',5),'op',1.6,.15,1,d=1.6-i*.22) for i,r in enumerate((17,29,41))))
 act('viser','Viser','Robot qui vise dans le mille','fléchette au centre de la cible','open','grin',r=(170,130),l=(60,176),shift=-46,pose={'eyes':'translateX(8px)'},mr=('throw',3,-34,12),hop=None,P_=lin('M190 140l-10 76M218 140l10 76',WOOD,5)+''.join(cir(204,106,r,c,f'stroke="{STEEL}" stroke-width="1"') for r,c in((34,'#fff'),(26,'accent'),(17,'#fff'),(8,'accent')))+at(204,106,A(lin('M-3 0h-22',NAVY,4)+pth('M-22 0l-9 -7h-7l5 7l-5 7h7z','prop-f'),'dart',3))+at(204,62,A(STAR,'pop',3)))
 act('calendrier','Calendrier','Robot avec un calendrier','tourne les pages, jour coché','open','smile',r=HR,l=HL,pose={'eyes':'translateY(5px) scaleY(.85)'},head=('rot',4,-3,3),P_=box(86,158,68,50,6,'#fff',f'stroke="{STEEL}" stroke-width="2.5"')+''.join(box(94+i*12,178+j*10,7,6,1.5,'#C9D3EE') for i in range(5) for j in range(3))+cir(121.5,191,8,'none','stroke="#FF6B5E" stroke-width="3"')+A(box(88,172,64,34,2,'#F4F6FF',f'stroke="{STEEL}" stroke-width="1.5"')+''.join(box(94+i*12,178+j*10,7,6,1.5,'#DDE4F6') for i in range(5) for j in range(3)),'page',4,o=(120,171))+pth('M86 172v-8a6 6 0 0 1 6 -6h56a6 6 0 0 1 6 6v8z','accent')+lin('M102 162v-8M138 162v-8',NAVY,4.5))
 # --- Troisième vague : appli, métiers, sports, voyages… ----------------------
@@ -1285,7 +1285,7 @@ bubble=lambda c,f:pth('M-22 -20h44a8 8 0 0 1 8 8v22a8 8 0 0 1 -8 8h-30l-10 9v-9h
 act('traduire','Traduire','Robot qui traduit','bulles en deux langues','open','voice',r=(190,150),l=(50,150),look=('look',2.8,-6,6),mr=('rot',2.8,8,-10),ml=('rot',2.8,-10,8),css=VOICE,P_=at(34,22,A(bubble('prop-f','transform="scale(-1 1)"')+lin('M-7 8L0 -9L7 8M-4.5 3h9','#fff',3.5),'sc',2.8,1.08,.85))+at(206,22,A(bubble('accent','')+lin('M0 -13v4M-10 -8h20M6 -8Q2 3 -9 8M-6 -8Q-2 3 9 8','#fff',3),'sc',2.8,.85,1.08)))
 act('noter','Noter','Robot qui donne une note','cinq étoiles','star','grin',r=(168,180),l=(72,180),hop=('my',.8,0,-4),P_=box(62,164,116,34,10,'screen',sk('#8794C2',3))+''.join(A(at(78+i*21,181,STAR.replace('M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z','M0 -10L3 -3.5L10 -3L4.6 1.7L6.2 9L0 5L-6.2 9L-4.6 1.7L-10 -3L-3 -3.5Z')),'pop',3.4,o=(78+i*21,181),d=3.4-i*.25) for i in range(5)))
 act('connecter','Connecter','Robot qui branche','prise mâle et femelle','open','grin',r=(172,178),l=(68,178),pose=LOOKDOWN,mr=('rot',2,-6,6),ml=('rot',2,6,-6),P_=A(lin('M76 180H60','#5B6A97',5)+box(74,170,26,20,6,'prop-f')+lin('M100 175h9M100 185h9',STEEL,4),'mx',2,-10,4)+A(lin('M164 180h16','#5B6A97',5)+box(130,168,34,24,6,'accent')+box(130,173,8,4,1,NAVY)+box(130,183,8,4,1,NAVY),'mx',2,12,-10)+A(at(118,156,STAR,1),'op',2,0,1))
-act('hors-ligne','Hors ligne','Robot hors ligne','nuage barré, antenne éteinte','sad','frown',r=(186,166),l=(54,166),pose={'ant':'rotate(44deg)','head':'translateY(4px) rotate(4deg)'},bulb=('op',2,.25,.45),led=('op',2,.2,.5),P_=at(204,36,A(at(0,0,cloudb,1.1)+lin('M-24 -20L24 20','#fff',10)+lin('M-24 -20L24 20','accent',5.5),'my',2.6,0,-5)))
+act('hors-ligne','Hors ligne','Robot hors ligne','nuage barré, mine déconfite','sad','frown',r=(186,166),l=(54,166),pose={'ant':'rotate(44deg)','head':'translateY(4px) rotate(4deg)'},bulb=('op',2,.25,.45),led=('op',2,.2,.5),P_=at(204,36,A(at(0,0,cloudb,1.1)+lin('M-24 -20L24 20','#fff',10)+lin('M-24 -20L24 20','accent',5.5),'my',2.6,0,-5)))
 # Métiers et personnages
 act('medecin','Médecin','Robot médecin','stéthoscope, miroir et mallette','open','smile',r=(178,166),l=(56,166),head_=lin('M72 64Q120 50 168 64','#5B6A97',7)+cir(120,54,13,'#DCE8FF',sk('#8794C2',3))+cir(120,54,4,'#8794C2'),front=lin('M100 138Q98 168 120 170T140 138',NAVY,4.5)+lin('M120 170v10',NAVY,4.5)+cir(120,186,8,STEEL,sk(NAVY,2.5)),heldl=A(lin('M-8 8v-6h16v6','#5B6A97',3.5)+box(-20,7,40,28,5,'#fff',sk(STEEL,2.5))+pth('M-3.5 11h7v6h6v7h-6v6h-7v-6h-6v-7h6z',GREEN),'rot',2,-6,6,(0,0)),mr=('rot',2,-12,6),P_=at(206,54,A(at(0,0,HEARTP,1.7)+lin('M-13 0h7l3 -6l5 12l3 -6h8','#fff',2.5),'sc',.9,.92,1.12)))
 sole=ell(0,0,4.5,7,'#8794C2')+ell(0,10,3.5,3.5,'#8794C2')
@@ -1328,7 +1328,7 @@ act('barbecue','Barbecue','Robot au barbecue','grillades, tablier et fumée','op
 sun=at(204,26,A(''.join(lin('M0 -27v-9',GOLD,5,f'transform="rotate({a})"') for a in range(0,360,45)),'spin',8,0,360)+cir(0,0,20,GOLD,sk('#EE9328',2)))
 act('canicule','Canicule','Robot qui a chaud','soleil, éventail et sueur','half','tongue',r=(180,142),l=(66,186),pose={'head':'translateY(4px) rotate(-5deg)','ant':'rotate(-30deg)'},held=pth('M0 0L-26 -26A36 36 0 0 1 24 -28z','#F7A8B8',sk('#D9483C',2)+' stroke-linejoin="round"')+lin('M0 0L-13 -34M0 0L0 -37M0 0L12 -35','#D9483C',2),mr=('rot',.5,-14,14),torso=('sc',1.6,1,1.03),back=sun,P_=drops(((54,76),(74,46),(184,96))))
 leaf=lambda c:pth('M0 -9q12 8 0 18q-12 -10 0 -18z',c)+lin('M0 -6v16','#8A5A3C',1.5)
-act('vent','Vent','Robot dans le vent','feuilles emportées, antenne pliée','closed','zig',r=(172,184),l=(62,170),pose={'torso':'rotate(-7deg)','ant':'rotate(48deg)','head':'rotate(4deg)'},ant=('rot',.3,-7,7),torso=('rot',1.2,-2,3),mr=('rot',.8,-30,-4),front=box(82,127,76,15,7,'accent')+A(pth('M146 130q28 -8 52 4q-2 8 -10 10q-20 -8 -42 0z','accent'),'rot',.4,-8,9,(148,136)),P_=clip(''.join(at(0,y,A(leaf(c),'across',t,300,b,d=d),1) for y,c,t,b,d in((30,ORANGE,2.2,20,0),(96,GOLD,1.9,-24,.8),(150,'#D9483C',2.4,18,1.5),(196,ORANGE,2,-16,.4)))+''.join(at(0,y,A(lin('M0 0h34q12 0 10 -9t-12 -4','prop',3.5),'across',1.6,0,0,d=d)) for y,d in((62,.2),(172,.9)))))
+act('vent','Vent','Robot dans le vent','feuilles emportées, écharpe au vent','closed','zig',r=(172,184),l=(62,170),pose={'torso':'rotate(-7deg)','ant':'rotate(48deg)','head':'rotate(4deg)'},ant=('rot',.3,-7,7),torso=('rot',1.2,-2,3),mr=('rot',.8,-30,-4),front=box(82,127,76,15,7,'accent')+A(pth('M146 130q28 -8 52 4q-2 8 -10 10q-20 -8 -42 0z','accent'),'rot',.4,-8,9,(148,136)),P_=clip(''.join(at(0,y,A(leaf(c),'across',t,300,b,d=d),1) for y,c,t,b,d in((30,ORANGE,2.2,20,0),(96,GOLD,1.9,-24,.8),(150,'#D9483C',2.4,18,1.5),(196,ORANGE,2,-16,.4)))+''.join(at(0,y,A(lin('M0 0h34q12 0 10 -9t-12 -4','prop',3.5),'across',1.6,0,0,d=d)) for y,d in((62,.2),(172,.9)))))
 act('orage','Orage','Robot sous l\'orage','éclair et gros nuage','open','wow',r=(160,122),l=(80,122),shift=-14,pose={'head':'translateY(6px)','eyes':'translate(4px,-4px) scale(1.1)'},torso=('mx',.14,-1,1),P_=at(196,60,A(pth('M4 0L-14 34h12l-6 30l26 -40H8l10 -24z','#FFE27A',sk('#EE9328',2)+' stroke-linejoin="round"'),'op',1.6,0,1.4))+at(196,34,at(0,0,cloudb.replace('class="rbt-prop-f"','fill="#5B6385"'),1.6))+''.join(A(lin(f'M{x} {y}l-3 9','prop',3.5),'my',.5,-6,18,d=d,e='linear') for x,y,d in((168,78,0),(222,80,.2),(234,120,.35),(180,130,.1),(24,60,.3),(16,130,.15))))
 wing=ell(-9,-7,9,11,'#B08CE0')+ell(-7,8,6,7,'#D3BDF2')
 act('papillon','Papillon','Robot et papillon','suit un papillon du regard','open','smile',r=(190,134),l=(62,182),look=('look',5,5,-6),pose={'eyes':'translateY(-4px)'},head=('rot',5,4,-4),mr=('rot',5,-3,6),P_=at(196,92,A(A(wing,'sc',.3,1,.45)+A(at(0,0,f'<g transform="scale(-1 1)">{wing}</g>'),'sc',.3,1,.45)+lin('M0 -10V12',NAVY,4)+lin('M0 -10l-5 -8M0 -10l5 -8',NAVY,1.8),'flutter',5))+''.join(lin(f'M{x} 218v-16',GREEN,3.5)+cir(x,200,6,c)+cir(x,200,2.5,GOLD) for x,c in((30,'accent'),(48,'#fff'),(204,'#F7A8B8'))))
@@ -1476,7 +1476,15 @@ dame=lambda c,s:pth('M-7 -20l3 6l4 -8l4 8l3 -6l-2 11h-10zM-4 -9h8l3 9h-14z',c,sk
 act('echecs','Échecs','Robot joueur d\'échecs','avance sa dame, mûrement réfléchie','open','side',r=(148,166),l=(112,168),pose={'eyes':'translateY(6px) scaleY(.8)','head':'rotate(-4deg)'},mr=('rot',4,8,-10),P_=box(50,190,140,18,3,WOOD)+''.join(box(54+i*16.5,192,16.5,7,0,'#FFF1D6' if i%2 else '#6E452C') for i in range(8))+at(66,189,pion(NAVY,'#8794C2'))+at(88,189,pion(NAVY,'#8794C2'))+at(176,189,pion('#fff',STEEL))+at(154,189,pion('#fff',STEEL))+A(at(134,189,dame('#fff',STEEL),1.15),'jump',4,-16,0))
 act('randonnee','Randonnée','Robot en randonnée','sac à dos, bâton et montagnes','open','smile',r=(182,150),l=(60,170),pose={'noant':1,'eyes':'translateX(5px)','torso':'rotate(3deg)'},back=pth('M-4 214L44 96L78 160L96 128L130 214z','#B9C8EA')+pth('M44 96l-13 32l12 -6l9 8l7 -8z','#fff')+pth('M120 214L188 84L246 214z','#9FB2E0')+pth('M188 84l-17 33l14 -6l8 9l12 -4z','#fff'),torso_=box(66,132,108,58,16,GREEN,sk('#27A677',3)),front=lin('M96 138V176M144 138V176','#27A677',7),head_=pth('M82 58q4 -32 38 -32t38 32z','#D9A860')+pth('M62 60q58 -14 116 0q-10 8 -58 6t-58 -6z',WOOD),held=lin('M0 -24V64',WOOD,5),hop=('my',.6,0,-4),fl=('rot',.6,-14,8),fr=('rot',.6,8,-14),mr=('rot',1.2,-6,8),ml=('rot',1.2,14,-14))
 act('train','Train','Robot conducteur de train','locomotive qui fume','happy','grin',r=(150,166),l=(56,142),pose={'torso':'translateY(6px)','noant':1},css='\n@ .rbt-shadow{opacity:0}\n@ .rbt-a-fl,@ .rbt-a-fr,@ .rbt-a-ll,@ .rbt-a-lr{opacity:0}',hop=('my',.4,0,-2),ml=('rot',.8,-14,12),head_=pth('M78 58q2 -28 42 -28t42 28z','#4E6FB8')+box(74,54,92,9,4,NAVY)+lin('M96 34v20M120 30v24M144 34v20','#8FA8E0',3),P_=''.join(at(204,128,A(cir(0,0,9,'#B4C1E6'),'drift',1.6,-26-i*8,-56,d=i*.4)) for i in range(4))+A(box(62,160,110,46,6,RED)+box(160,172,64,34,14,RED)+pth('M196 172l-4 -34h24l-4 34z',NAVY)+box(188,132,32,8,3,GOLD)+box(62,160,110,8,3,GOLD)+cir(222,186,6,'#FFE27A')+box(74,176,60,14,4,'#B93A30'),'my',.4,0,-2)+''.join(at(x,208,A(cir(0,0,r_,NAVY)+cir(0,0,r_*.4,GOLD)+lin(f'M{-r_+3} 0h{2*r_-6}M0 {-r_+3}v{2*r_-6}',STEEL,2),'spin',.8,0,360)) for x,r_ in((88,14),(130,14),(176,10),(204,10)))+lin('M0 224h240','#8794C2',3.5))
-assert len(STATES)==220,len(STATES)
+
+# --- Actions propres à un personnage ------------------------------------------
+pelote=cir(0,0,15,'accent')+lin('M-12 -5q12 6 23 -3M-10 6q10 2 20 -8M-3 -13q8 12 2 26','#D9483C',2.5)
+act('griffer','Faire ses griffes','Chat qui fait ses griffes','s\'attaque au griffoir','happy','grin',r=(186,132),l=(132,146),shift=-18,mr=('rot',.36,-16,18),ml=('rot',.36,14,-12),torso=('rot',.72,1,5),P_=box(178,208,60,10,4,'#8A5A3C')+box(197,62,22,148,5,'#D9B98A',sk(WOOD,2))+''.join(lin(f'M198 {y}l20 5',WOOD,2.5) for y in range(70,204,10))+cir(208,54,13,'accent')+A(lin('M200 104l6 22M208 102l6 22M200 140l5 18','#8A5A3C',3),'op',.72,1,.2)+''.join(at(196,130,A(lin('M0 0l6 -3',WOOD,2.5),'drift',.9,-14-i*7,30,d=i*.3)) for i in range(3)))
+act('carton','Dans le carton','Chat dans un carton','surgit de sa boîte préférée','open','smile',r=(166,164),l=(74,164),css='\n@ .rbt-a-fl,@ .rbt-a-fr,@ .rbt-a-ll,@ .rbt-a-lr{opacity:0}',hop=('my',3,20,-2),look=('look',3,-6,6),P_=pth('M46 172L24 156l14 -12l24 24zM194 172l22 -16l-14 -12l-24 24z','#C98F50',sk(WOOD,2)+' stroke-linejoin="round"')+box(46,170,148,48,3,'#D9A860',sk(WOOD,2.5))+box(108,170,24,18,0,'#F0CB8E')+at(170,200,HEARTP,.8))
+act('pelote','Pelote de laine','Chat qui joue avec une pelote','patte levée, la pelote roule','happy','smile',r=(182,134),l=(70,184),shift=-14,mr=('rot',.8,-14,12),head=('rot',1.6,-5,6),P_=A(lin('M200 214q-20 6 -34 0t-30 2','accent',2.5)+at(204,202,A(pelote,'spin',3.2,0,360)),'mx',1.6,-8,6))
+act('ronger','Ronger','Castor qui ronge un rondin','grignote, les copeaux volent','happy','none',r=(162,126),l=(78,126),head=('my',.22,1,-2),front=A(box(62,117,116,22,8,'#9C6B42',sk('#6E452C',2.5))+ell(178,128,6,11,'#E3BE8C',sk('#6E452C',2.5))+lin('M74 125h22M140 131h24M84 133h12','#6E452C',2.2)+pth('M106 115h28l-7 9h-14z','#E3BE8C'),'mx',1.1,-7,7),P_=''.join(at(118+i*4,132,A(box(-3,-2,7,4,1,'#E3BE8C'),'fall',1.1,(-1)**i*(14+i*6),66,d=i*.22)) for i in range(5)))
+rondin=lambda x,y,w:box(x,y,w,16,8,'#9C6B42',sk('#6E452C',2.2))+cir(x+w-8,y+8,5,'#E3BE8C',sk('#6E452C',1.5))+lin(f'M{x+10} {y+6}h{w*.35:.0f}','#6E452C',1.8)
+act('barrage','Construire un barrage','Castor bâtisseur de barrage','empile les rondins face au courant','open','grin',r=(184,146),l=(56,146),pose=LOOKDOWN,mr=('rot',3,-14,10),ml=('rot',3,14,-10),css='\n@ .rbt-shadow{opacity:0}',P_=clip(A(pth(wave,BLUE,'transform="translate(0 -6)"'),'mx',2.4,-26,26)+rondin(28,204,92)+rondin(122,204,92)+rondin(52,188,80)+rondin(136,188,66)+A(rondin(78,172,88),'stack',3)+A(pth(wave,'#4E9AD4','transform="translate(8 14)"'),'mx',2,20,-24)))
 
 # --- Catalogue (page de démo et README) --------------------------------------
 DESC[:0]=[('Attendre', 'attendre', 'respire, cligne des yeux, tape du pied'), ('Dormir', 'dormir', 'assis, tête penchée, « Z »'), ('Interpeller', 'interpeller', 'sautille, fait signe, bulle « ! »'), ('Travailler', 'travailler', 'tape sur un portable'), ('Saluer', 'saluer', 'fait coucou, yeux souriants'), ('Fêter', 'feter', "saute bras en l'air, confettis"), ('Réfléchir', 'reflechir', 'main au menton, bulle « … »'), ('Écouter', 'ecouter', "main à l'oreille, ondes sonores"), ('Parler', 'parler', 'bouche en égaliseur, bulle de texte'), ('Chercher', 'chercher', 'balaie avec une loupe'), ('Danser', 'danser', 'se balance, notes de musique'), ('Pause café', 'pause-cafe', 'boit une tasse fumante'), ('Aimer', 'aimer', 'yeux en cœur'), ('Erreur', 'erreur', 'yeux en croix, fumée, alerte'), ('Triste', 'triste', 'larme, nuage de pluie'), ('Colère', 'colere', 'tape des pieds, vapeur aux oreilles'), ('Surpris', 'surpris', 'sursaute, bouche bée'), ('Valider', 'valider', "pouce levé, clin d'œil, coche"), ('Refuser', 'refuser', 'bras croisés, fait non de la tête'), ('Lire', 'lire', 'lunettes et livre, tourne les pages'), ('Jouer', 'jouer', 'manette de jeu'), ('Recharger', 'recharger', 'branché, batterie qui se remplit'), ('Courir', 'courir', 'court sur place, traits de vitesse'), ('Méditer', 'mediter', 'lévite, halo'), ('Courrier', 'courrier', 'apporte une enveloppe avec pastille'), ('Téléphoner', 'telephoner', 'parle au combiné'), ('Photographier', 'photographier', 'appareil photo et flash'), ('Réparer', 'reparer', 'casque de chantier, coups de marteau'), ('Montrer', 'montrer', 'pointe du doigt vers la droite'), ('Magie', 'magie', 'haut-de-forme, baguette, étoiles'), ('Voler', 'voler', 'jetpack et nuages'), ('Noël', 'noel', 'bonnet, cadeau, neige'), ('Muscler', 'muscler', 'haltères, bandeau, sueur'), ('Rire', 'rire', 'éclate de rire, larmes de joie'), ('Télécharger', 'telecharger', 'écran avec barre de progression'), ('Alarme', 'alarme', 'réveil qui sonne'), ('Protéger', 'proteger', 'bouclier qui repousse des attaques'), ('Présenter', 'presenter', 'graphique au tableau'), ('Cuisiner', 'cuisiner', 'toque, fait sauter une crêpe'), ('Arroser', 'arroser', 'fait pousser une fleur'), ('Guitare', 'guitare', 'joue, notes de musique'), ('Parapluie', 'parapluie', "s'abrite de la pluie"), ('Froid', 'froid', 'écharpe, grelotte sous la neige'), ('Anniversaire', 'anniversaire', 'souffle les bougies, confettis')]
@@ -1496,23 +1504,125 @@ CATS=[('Quotidien','attendre dormir travailler lire ecrire pause-cafe telephoner
 ('Gourmandises','glace pizza jus barbecue sushi soupe biscuit'),
 ('Nature et météo','arroser papillon parapluie froid canicule vent orage arc-en-ciel bonhomme-neige'),
 ('Voyages','voler voyager conduire bateau helice ballon parachute train randonnee'),
-('Fêtes','feter anniversaire noel halloween diplome trophee trinquer feu-artifice')]
+('Fêtes','feter anniversaire noel halloween diplome trophee trinquer feu-artifice'),
+('Exclusivités','griffer carton pelote ronger barrage')]
 CATS=[(c,l.split()) for c,l in CATS]
 _ids=[x for _,l in CATS for x in l]
 assert sorted(_ids)==sorted(STATES),(set(STATES)-set(_ids),set(_ids)-set(STATES),[x for x in _ids if _ids.count(x)>1])
 INFO={k:(l,d) for l,k,d in DESC}
 def readme():
     t=open('README.md',encoding='utf-8').read(); a,b='<!-- actions -->','<!-- /actions -->'
-    o=''.join(f'\n### {c}\n\n| Action | `data-state` | Description |\n| --- | --- | --- |\n'+''.join(f'| {INFO[k][0]} | `{k}` | {INFO[k][1]} |\n' for k in l) for c,l in CATS)
+    o=''.join(f'\n### {c}\n\n| Action | `data-state` | Description |\n| --- | --- | --- |\n'+''.join(f'| {INFO[k][0]} | `{k}` | {INFO[k][1]}{f" ({ONLY[k]} seulement)" if k in ONLY else ""} |\n' for k in l) for c,l in CATS)
     open('README.md','w',encoding='utf-8').write(t[:t.index(a)+len(a)]+'\n'+o+'\n'+t[t.index(b):])
 def uses(s,i,k): return k==USE[s][i] if isinstance(USE[s][i],str) else k in USE[s][i]
-def markup(states):
-    e=''.join(EYES[k] for k in EYES if any(uses(s,0,k) for s in states))
-    m=''.join(M[k] for k in M if any(uses(s,1,k) for s in states))
-    p='\n'.join(P[s] for s in states if s in P)
-    b=''.join(BACK[s] for s in states if s in BACK)
-    hl,hd,tb,ft=(''.join(D[s] for s in states if s in D) for D in (HELD_L,HEAD,TORSO,FRONT))
-    h=''.join(HELD[s] for s in states if s in HELD)
+# --- Personnages ----------------------------------------------------------------
+# Chat et castor réutilisent le squelette, les poses et les accessoires du robot.
+ONLY={'griffer':'chat','carton':'chat','pelote':'chat','ronger':'castor','barrage':'castor'}
+SAUF={'chat':'chat'}   # le chat ne se déguise pas en chat
+def liste(who): return [s for s in STATES if ONLY.get(s,who)==who and SAUF.get(s)!=who]
+def _mini(oreilles,museau): return oreilles+box(-17,-17,34,25,10,'shell',sk('var(--shade)',2))+museau+box(-10,9,20,13,6,'shell',sk('var(--shade)',2))
+def _oeil(x,iris,pr,rx,ry): return f'<ellipse cx="{x}" cy="93" rx="{rx}" ry="{ry}" fill="{iris}"/>'+(f'<ellipse cx="{x}" cy="93" rx="{pr}" ry="{ry-1.5}" class="rbt-ink"/>' if pr else '')+f'<circle cx="{x-2.5}" cy="{93-ry*.4:.1f}" r="2.8" fill="#fff"/>'
+PERSOS={
+'robot':dict(px='rbt',nom='Robot'),
+'chat':dict(px='cht',nom='Chat',shell='#F59B4C',shade='#DB782B',main='#fff',ink='#4A271C',yeux=('#6CC36A',4.6,9,11.5),
+ queue='<path class="rbt-l" stroke="var(--shade)" stroke-width="15" d="M94 188Q50 194 50 162T34 124"/><path class="rbt-l" stroke="var(--shell)" stroke-width="11" d="M94 188Q50 194 50 162T34 124"/><path class="rbt-l" stroke="#fff" stroke-width="11" d="M47.4 140.6Q43.6 127.6 34 124"/>',
+ oreilles='<path fill="var(--shell)" stroke="var(--shade)" stroke-width="3" stroke-linejoin="round" d="M66 88L64 26Q90 36 110 58zM174 88L176 26Q150 36 130 58z"/><path fill="#F7A8B8" d="M73 62L72 40Q84 46 93 56zM167 62L168 40Q156 46 147 56z"/>',
+ tete='<path fill="var(--shell)" d="M63 88l-12 5l10 5l-8 8l14 3zM177 88l12 5l-10 5l8 8l-14 3z"/>',
+ marques='<path class="rbt-l" stroke="var(--shade)" stroke-width="5" d="M108 58v9M120 56v14M132 58v9M66 84l7 1M174 84l-7 1"/>',
+ museau='<ellipse fill="#fff" cx="110" cy="111" rx="15" ry="11"/><ellipse fill="#fff" cx="130" cy="111" rx="15" ry="11"/><ellipse fill="#fff" cx="120" cy="117" rx="13" ry="9"/><path fill="#F0788C" d="M114 98.5h12q1 4 -6 7.5q-7 -3.5 -6 -7.5z"/><path class="rbt-l" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2" d="M92 107L60 102M92 112L61 114M148 107L180 102M148 112L179 114"/>',
+ dents='',
+ corps='<ellipse fill="#fff" cx="120" cy="172" rx="22" ry="20"/><path class="rbt-l" stroke="#4E9AD4" stroke-width="7" d="M94 139Q120 153 146 139"/><circle fill="#FFC93D" stroke="#C98A1A" stroke-width="1.5" cx="120" cy="150" r="6.5"/><circle class="rbt-led" fill="#fff" cx="118" cy="148" r="2"/>',
+ pattes='<path class="rbt-l" stroke="var(--shade)" stroke-width="1.8" d="M{a} 210v4M{b} 210v4"/>',pied='#fff',
+ mini=_mini('<path fill="var(--shell)" stroke="var(--shade)" stroke-width="2" stroke-linejoin="round" d="M-16 -8L-17 -28L-3 -17zM16 -8L17 -28L3 -17z"/>','<ellipse fill="#fff" cx="0" cy="1" rx="8" ry="5"/><circle class="rbt-ink" cx="-7" cy="-6" r="2.5"/><circle class="rbt-ink" cx="7" cy="-6" r="2.5"/><circle fill="#F0788C" cx="0" cy="-2" r="1.8"/>')),
+'castor':dict(px='cst',bouche='translate(-66 -27.8) scale(1.55 1.25)',nom='Castor',shell='#A66C40',shade='#7F4D29',main='#5F3A21',ink='#2C1A10',yeux=('var(--ink)',0,7.5,10),
+ queue='<g transform="rotate(16 92 188)"><rect fill="#5F3A21" stroke="#432715" stroke-width="2.5" x="18" y="170" width="66" height="34" rx="17"/><path class="rbt-l" stroke="#8A5F3F" stroke-width="2" d="M30 176l22 24M44 172l24 28M60 172l18 22M28 192l16 -18M38 200l26 -28M56 202l22 -24"/><rect fill="var(--shade)" x="76" y="178" width="22" height="18" rx="8"/></g>',
+ oreilles='<circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="76" cy="56" r="14"/><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="164" cy="56" r="14"/><circle fill="#D79A7A" cx="75" cy="55" r="7"/><circle fill="#D79A7A" cx="165" cy="55" r="7"/>',
+ tete='',
+ marques='<path class="rbt-l" stroke="var(--shade)" stroke-width="4.5" d="M112 57q2 -9 -2 -14M120 56V40M128 57q-2 -9 3 -14"/>',
+ museau='<ellipse fill="#E0B184" cx="104" cy="112" rx="21" ry="14"/><ellipse fill="#E0B184" cx="136" cy="112" rx="21" ry="14"/><ellipse class="rbt-ink" cx="120" cy="99" rx="8.5" ry="5.8"/><ellipse fill="#fff" opacity=".6" cx="117.5" cy="97" rx="2.5" ry="1.5"/><g fill="var(--shade)"><circle cx="95" cy="111" r="1.7"/><circle cx="101" cy="115" r="1.7"/><circle cx="145" cy="111" r="1.7"/><circle cx="139" cy="115" r="1.7"/></g>',
+ dents='<path fill="#fff" stroke="#C9AE8C" stroke-width="1.3" stroke-linejoin="round" d="M114.5 110h5.5v9.5q-4.5 1 -5.5 -1.5zM120 110h5.5v8q-1 2.5 -5.5 1.5z"/>',
+ corps='<ellipse fill="#E0B184" cx="120" cy="169" rx="24" ry="24"/>',
+ pattes='<path class="rbt-l" stroke="#3E2413" stroke-width="2" d="M{a} 209v5M{b} 209v5"/>',pied='#5F3A21',
+ mini=_mini('<circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="-13" cy="-16" r="5"/><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="13" cy="-16" r="5"/>','<ellipse fill="#E0B184" cx="0" cy="1" rx="10" ry="5"/><circle class="rbt-ink" cx="-7" cy="-6" r="2.5"/><circle class="rbt-ink" cx="7" cy="-6" r="2.5"/><ellipse class="rbt-ink" cx="0" cy="-2" rx="2.8" ry="2"/><rect fill="#fff" x="-2.5" y="1.5" width="5" height="5" rx="1"/>'))}
+def visage(who):
+    k=PERSOS[who]; ink=lambda t:t.replace('rbt-l-glow','rbt-l-ink').replace('rbt-glow','rbt-ink')
+    y={a:ink(b) for a,b in EYES.items()}; o=[_oeil(x,*k['yeux']) for x in(100,140)]
+    y['open']='<g class="rbt-sw rbt-e-open">'+''.join(o)+'</g>'
+    y['wink']='<g class="rbt-sw rbt-e-wink">'+o[0]+'<path class="rbt-l rbt-l-ink" stroke-width="5" d="M131 97q9 -13 18 0"/></g>'
+    larme='<path class="rbt-tear" style="transform-origin:95px 108px" fill="#8CCBF2" d="M95 104q6 8 0 11q-6 -3 0 -11z"/>'
+    for n,d,trait,plus in (('sad','M86 78H113V82L86 98ZM154 78H127V82L154 98Z','M110 83L88 95M130 83L152 95',larme),('angry','M86 78H113V98L86 82ZM154 78H127V98L154 82Z','M89 84L111 96M151 84L129 96',''),('half','M86 78H154V92H86Z','M90 92H110M130 92H150','')):
+        y[n]=f'<g class="rbt-sw rbt-e-{n}">'+''.join(o)+f'<path class="rbt-shell" d="{d}"/><path class="rbt-l rbt-l-ink" stroke-width="3.5" d="{trait}"/>{plus}</g>'
+    y['puppy']=EYES['puppy'].replace('class="rbt-glow"','fill="#fff"').replace('rbt-screen','rbt-ink')
+    m={a:ink(b).replace('class="rbt-accent"','fill="#B23A48"').replace(' rbt-accent"','" fill="#B23A48"').replace('rbt-l-accent','rbt-l-ink') for a,b in M.items()}
+    m['voice']='<g class="rbt-sw rbt-m-voice"><path class="rbt-v rbt-v2" style="transform-origin:120px 107px" fill="#B23A48" d="M111 107h18a9 9 0 0 1-18 0z"/></g>'
+    m['read']=ink(M['read']).replace('<path stroke="#FFF6E3"',('<path transform="scale(.645 .8) translate(66 27.8)"' if 'bouche' in k else '<path')+' stroke="#33406B"')
+    return y,m
+FACES={w:visage(w) for w in PERSOS if w!='robot'}
+_lens='<rect class="rbt-lens-eye rbt-glow" x="138" y="138" width="18" height="32" rx="9"/>'
+assert _lens in HELD['chercher'] and mini in P['echelle']
+def adapte(t,who):
+    """Repeint les accessoires qui montrent le corps du personnage (doigts, loupe, répliques…)."""
+    k=PERSOS[who]; t=t.replace(mini,k['mini'])
+    if _lens in t:
+        i,pr,rx,ry=k['yeux']; g=''.join((f'<ellipse cx="147" cy="154" rx="{rx*1.35:.1f}" ry="{ry*1.5:.1f}" fill="{i}"/>',f'<ellipse class="rbt-ink" cx="147" cy="154" rx="{pr*1.3:.1f}" ry="{ry*1.3:.1f}"/>' if pr else '','<circle cx="143" cy="147" r="4" fill="#fff"/>'))
+        t=t.replace(_lens,f'<g class="rbt-lens-eye">{g}</g>').replace('<circle class="rbt-screen" cx="147" cy="155" r="23"','<circle class="rbt-shell" cx="147" cy="155" r="23"')
+    t=re.sub(r'<rect class="rbt-shell"([^>]*?) stroke="#EE9328" stroke-width="2"/>',r'<rect class="rbt-hand"\1/>',t)
+    t=re.sub(r'(<path class="rbt-l" stroke=)"#(EE9328|FFB43D)"( stroke-width="(?:7|4\.5)" d="M-3 -6L)',lambda m:m[1]+('"var(--shade)"' if m[2]=='EE9328' else '"var(--main)"')+m[3],t)
+    return t.replace('rbt-cf rbt-shell','rbt-cf rbt-dore').replace('rbt-g rbt-g2 rbt-shell','rbt-g rbt-g2 rbt-dore')
+def pieces(states,who):
+    E_,M_=(EYES,M) if who=='robot' else FACES[who]
+    e=''.join(E_[k] for k in E_ if any(uses(s,0,k) for s in states) or (who!='robot' and k=='closed' and 'redemarrer' in states))
+    m=''.join(M_[k] for k in M_ if any(uses(s,1,k) for s in states))
+    j=lambda D,sep='':sep.join(D[s] for s in states if s in D)
+    r=dict(e=e,m=m,p=j(P,'\n'),b=j(BACK),hl=j(HELD_L),hd=j(HEAD),tb=j(TORSO),ft=j(FRONT),h=j(HELD))
+    if who!='robot':
+        for x in('p','b','hl','hd','tb','ft','h'): r[x]=adapte(r[x],who)
+    return r
+def animal(states,who):
+    k=PERSOS[who]; q=pieces(states,who); pied=lambda x,c:f'<g class="{c}"><rect fill="{k["pied"]}" stroke="var(--shade)" stroke-width="2" x="{x}" y="200" width="28" height="16" rx="8"/>'+k['pattes'].format(a=x+10,b=x+18)+'</g>'
+    return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+{q['b']}<g class="rbt-a-hop">
+<g class="rbt-l" stroke="var(--shade)" stroke-width="13"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">{q['tb']}
+<g class="rbt-pose rbt-p-ant rbt-o-ant"><g class="rbt-a-ant rbt-o-ant">{k['queue']}</g></g>
+<rect class="rbt-shade" x="82" y="130" width="76" height="68" rx="28"/>
+<path class="rbt-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+{k['corps']}
+<g class="rbt-pose rbt-p-head rbt-o-head"><g class="rbt-a-head rbt-o-head">
+<g class="rbt-pose rbt-ears">{k['oreilles']}</g>{k['tete']}
+<rect class="rbt-shade" x="62" y="54" width="116" height="80" rx="39"/>
+<path class="rbt-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+{k['marques']}<g class="rbt-a-nez">{k['museau']}</g>
+<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes">{q['e']}</g></g></g>
+<g class="rbt-a-mouth rbt-o-mouth"><g transform="{k.get('bouche','translate(0 0)')}">{q['m']}</g></g><g class="rbt-a-nez">{k['dents']}</g>{q['hd']}
+</g></g>
+{q['ft']}<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-bras" d="M84 150L68 180"/>{q['hl']}<circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-bras" d="M156 150L172 180"/>{q['h']}<circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="rbt-pose rbt-p-fl">{pied(89,'rbt-a-fl rbt-o-fl')}</g>
+<g class="rbt-pose rbt-p-fr">{pied(123,'rbt-a-fr rbt-o-fr')}</g>
+</g>
+{q['p']}'''
+def css_perso(t,who):
+    k=PERSOS[who]
+    t=t.replace('var(--rbt-shell,#FFB43D)',f'var(--rbt-shell,{k["shell"]})').replace('var(--rbt-shade,#EE9328)',f'var(--rbt-shade,{k["shade"]});--main:var(--rbt-main,{k["main"]});--ink:var(--rbt-ink,{k["ink"]})')
+    t=t.replace('.rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}','.rbt-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.rbt-bras{stroke:var(--shade);stroke-width:13}.rbt-ink{fill:var(--ink)}.rbt-l-ink{stroke:var(--ink)}.rbt-dore{fill:#FFC93D}')
+    t=t.replace('.rbt-o-ant{transform-origin:120px 56px}','.rbt-o-ant{transform-origin:92px 190px}').replace('.rbt-p-ant{opacity:0}','.rbt-ears{opacity:0}')
+    baisse=.55 if who=='chat' else -.35   # la queue du chat tombe, celle du castor se relève
+    t=re.sub(r'(\.rbt-p-ant\{transform:rotate\()(-?[\d.]+)deg',lambda m:f'{m[1]}{-abs(float(m[2]))*baisse:.0f}deg',t)
+    # personnage décalé vers la gauche : la queue se replie pour rester dans le cadre
+    for e,d in re.findall(r'\[data-state="([\w-]+)"\] \.rbt-a-hop,\.rbt[^{]*\{transform:translateX\(-(\d+)px\)\}',t):
+        if int(d)>=22: t+=f'.rbt[data-state="{e}"] .rbt-p-ant{{transform:{"rotate(24deg)" if who=="chat" else "scale(.72)"}}}\n'
+    q='.rbt[data-state="redemarrer"] '
+    if q in t:
+        t=re.sub(re.escape(q)+r'\.rbt-a-(look|mouth)\{[^}]*\}\n','',t)
+        t+=f'{q}.rbt-e-open{{animation:rbt-veille 4s linear infinite}}\n{q}.rbt-e-closed{{animation:rbt-veille2 4s linear infinite}}\n@keyframes rbt-veille{{0%,28%,76%,to{{opacity:1}}30%,74%{{opacity:0}}}}\n@keyframes rbt-veille2{{0%,28%,76%,to{{opacity:0}}30%,74%{{opacity:1}}}}\n'
+    q='.rbt[data-state="refuser"] '
+    if q in t: t+=f'{q}.rbt-a-nez{{animation:rbt-no 2.4s ease-in-out infinite}}\n'
+    return t
+def markup(states,who='robot'):
+    if who!='robot': return animal(states,who)
+    e,m,p,b,hl,hd,tb,ft,h=pieces(states,who).values()
     return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
 {b}<g class="rbt-a-hop">
 <g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
@@ -1549,16 +1659,34 @@ def css(states):
             else: l=l.replace('@ ',f'.rbt[data-state="{s}"] ')
             out+=l+'\n'
     return out
-def svg(states,title):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" class="rbt" data-state="{states[0]}" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="{title}">\n<style>{css(states)}</style>\n<g transform="translate(0 14)">\n{markup(states)}\n</g>\n</svg>\n'
+def svg(states,title,who='robot'):
+    k=PERSOS[who]; c=css(states); title=title.replace('Robot',k['nom'],1) if who!='robot' else title
+    if who!='robot': c=css_perso(c,who)
+    t=f'<svg xmlns="http://www.w3.org/2000/svg" class="rbt companion" data-state="{states[0]}" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="{title}">\n<style>{c}</style>\n<g transform="translate(0 14)">\n{markup(states,who)}\n</g>\n</svg>\n'
+    return re.sub(r'\brbt\b',k['px'],t)   # préfixe propre à chaque personnage : ils peuvent cohabiter dans une page
+def chemin(who,nom): return f'svg/robot-{nom}.svg' if who=='robot' else f'svg/{who}/{who}-{nom}.svg'
+def ecrit(f,t):
+    os.makedirs(os.path.dirname(f) or '.',exist_ok=True); open(f,'w',encoding='utf-8').write(t)
 if '--seulement' in sys.argv:
+    who=sys.argv[sys.argv.index('--perso')+1] if '--perso' in sys.argv else 'robot'
+    if who not in PERSOS: sys.exit('Personnages : '+', '.join(PERSOS))
     only=sys.argv[sys.argv.index('--seulement')+1].split(',')
-    bad=[x for x in only if x not in STATES]
-    if bad: sys.exit('Actions inconnues : '+', '.join(bad))
-    open('svg/robot-leger.svg','w',encoding='utf-8').write(svg(only,'Robot companion')); print(f'svg/robot-leger.svg : {len(only)} actions'); sys.exit()
-for s,t in STATES.items(): open(f'svg/robot-{s}.svg','w',encoding='utf-8').write(svg([s],t))
-full=svg(list(STATES),'Robot companion'); open('svg/robot-complet.svg','w',encoding='utf-8').write(full)
-sec=''.join(f'<section><h2>{c} <span>{len(l)}</span></h2><div>'+''.join(f'<button data-s="{k}" title="{INFO[k][1]}" aria-pressed="{str(k=="attendre").lower()}">{LABELS.get(k,k.capitalize())}</button>' for k in l)+'</div></section>' for c,l in CATS)
-page=open('tools/page.html',encoding='utf-8').read()
-for a,b in (('{{SVG}}',full),('{{SECTIONS}}',sec),('{{TOTAL}}',str(len(STATES)))): page=page.replace(a,b)
-open('index.html','w',encoding='utf-8').write(page); readme()
+    bad=[x for x in only if x not in liste(who)]
+    if bad: sys.exit(f'Actions inconnues pour {who} : '+', '.join(bad))
+    f=chemin(who,'leger'); ecrit(f,svg(only,'Robot companion',who)); print(f'{f} : {len(only)} actions'); sys.exit()
+full={}
+for who in PERSOS:
+    for s in liste(who): ecrit(chemin(who,s),svg([s],STATES[s],who))
+    full[who]=svg(liste(who),'Robot companion',who); ecrit(chemin(who,'complet'),full[who])
+def bouton(k):
+    f=(f' data-only="{ONLY[k]}"' if k in ONLY else '')+(f' data-sauf="{SAUF[k]}"' if k in SAUF else '')
+    return f'<button data-s="{k}"{f} title="{INFO[k][1]}" aria-pressed="false">{LABELS.get(k,k.capitalize())}</button>'
+sec=''.join(f'<section><h2>{c} <span></span></h2><div>'+''.join(map(bouton,l))+'</div></section>' for c,l in CATS)
+def page(autres=''):
+    t=open('tools/page.html',encoding='utf-8').read()
+    choix=''.join(f'<button type="button" data-perso="{w}" aria-pressed="{str(w=="robot").lower()}">{k["nom"]}</button>' for w,k in PERSOS.items())
+    for a,b in (('{{SVG}}',full['robot']),('{{PERSOS}}',choix),('{{SECTIONS}}',sec),('{{AUTRES}}',autres),('{{TOTAL}}',str(sum(len(liste(w)) for w in PERSOS)))): t=t.replace(a,b)
+    return t
+ecrit('index.html',page()); readme()
+if '--autonome' in sys.argv:   # page en un seul fichier, sans chargement externe
+    ecrit(sys.argv[sys.argv.index('--autonome')+1],page(''.join(f'<template data-perso="{w}">{full[w]}</template>' for w in PERSOS if w!='robot')))

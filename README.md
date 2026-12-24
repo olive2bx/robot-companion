@@ -1,8 +1,14 @@
 # robot-companion
 
-Petit robot animé en SVG pour une application companion. Fond transparent, animations CSS en boucle, aucune dépendance.
+Trois petits compagnons animés en SVG pour une application : un robot, un chat et un castor. Fond transparent, animations CSS en boucle, aucune dépendance.
 
-Chaque action a son fichier `svg/robot-<data-state>.svg`. `svg/robot-complet.svg` les réunit toutes, avec transitions.
+| Personnage | Un fichier par action | Toutes les actions, avec transitions | Classe CSS |
+| --- | --- | --- | --- |
+| Robot | `svg/robot-<data-state>.svg` | `svg/robot-complet.svg` | `.rbt` |
+| Chat | `svg/chat/chat-<data-state>.svg` | `svg/chat/chat-complet.svg` | `.cht` |
+| Castor | `svg/castor/castor-<data-state>.svg` | `svg/castor/castor-complet.svg` | `.cst` |
+
+Les trois partagent les mêmes `data-state`, sauf la rubrique « Exclusivités ». Chacun a son préfixe CSS : ils peuvent cohabiter dans une même page. Tous portent aussi la classe `.companion`.
 
 Démo en ligne : <https://olive2bx.github.io/robot-companion/> (ou ouvrir `index.html` dans un navigateur).
 
@@ -17,7 +23,7 @@ Un fichier par action :
 Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state` (valeurs dans la liste des actions) :
 
 ```js
-document.querySelector('.rbt').dataset.state = 'travailler';
+document.querySelector('.companion').dataset.state = 'travailler';
 ```
 
 ### .NET
@@ -27,7 +33,7 @@ document.querySelector('.rbt').dataset.state = 'travailler';
 
   ```csharp
   await webView.ExecuteScriptAsync(
-      "document.querySelector('.rbt').dataset.state='dormir'");
+      "document.querySelector('.companion').dataset.state='dormir'");
   ```
 
 - Les moteurs SVG natifs (Svg.Skia, SharpVectors) ne jouent pas les animations CSS.
@@ -36,10 +42,11 @@ document.querySelector('.rbt').dataset.state = 'travailler';
 
 Quand le SVG est intégré dans la page, ces variables CSS changent ses couleurs :
 `--rbt-shell`, `--rbt-shade`, `--rbt-limb`, `--rbt-screen`, `--rbt-glow`, `--rbt-accent`, `--rbt-prop`.
+Pour le chat et le castor, remplacer `rbt` par `cht` ou `cst` ; ils ont en plus `--cht-main` (pattes) et `--cht-ink` (traits du visage).
 
 Les animations sont coupées si `prefers-reduced-motion` est actif.
 
-## Modifier le robot
+## Modifier les personnages
 
 Les SVG, la démo et la liste ci-dessous sont générés : modifier `tools/build.py` (robot et actions) ou `tools/page.html` (page de démo), puis lancer (Python 3, sans paquet) :
 
@@ -55,7 +62,7 @@ python3 tools/build.py
 python3 tools/build.py --seulement attendre,dormir,alarme
 ```
 
-Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
+Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. Ajouter `--perso chat` ou `--perso castor` pour les autres personnages (`svg/chat/chat-leger.svg`, `svg/castor/castor-leger.svg`).
 
 ## Liste des actions
 
@@ -214,8 +221,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Action | `data-state` | Description |
 | --- | --- | --- |
 | Connecter | `connecter` | prise mâle et femelle |
-| Wi-Fi | `wifi` | l'antenne capte le réseau |
-| Hors ligne | `hors-ligne` | nuage barré, antenne éteinte |
+| Wi-Fi | `wifi` | capte le réseau, bras ouverts |
+| Hors ligne | `hors-ligne` | nuage barré, mine déconfite |
 | VPN | `vpn` | globe verrouillé dans un tunnel |
 | Pare-feu | `pare-feu` | mur enflammé qui bloque les intrus |
 | Antivirus | `antivirus` | pulvérise un vilain virus |
@@ -334,7 +341,7 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Parapluie | `parapluie` | s'abrite de la pluie |
 | Froid | `froid` | écharpe, grelotte sous la neige |
 | Canicule | `canicule` | soleil, éventail et sueur |
-| Vent | `vent` | feuilles emportées, antenne pliée |
+| Vent | `vent` | feuilles emportées, écharpe au vent |
 | Orage | `orage` | éclair et gros nuage |
 | Arc-en-ciel | `arc-en-ciel` | l'arc se dessine derrière lui |
 | Bonhomme de neige | `bonhomme-neige` | termine son bonhomme |
@@ -365,5 +372,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet.
 | Trophée | `trophee` | brandit sa coupe |
 | Trinquer | `trinquer` | lève son verre pétillant |
 | Feu d'artifice | `feu-artifice` | bouquets colorés |
+
+### Exclusivités
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Faire ses griffes | `griffer` | s'attaque au griffoir (chat seulement) |
+| Dans le carton | `carton` | surgit de sa boîte préférée (chat seulement) |
+| Pelote de laine | `pelote` | patte levée, la pelote roule (chat seulement) |
+| Ronger | `ronger` | grignote, les copeaux volent (castor seulement) |
+| Construire un barrage | `barrage` | empile les rondins face au courant (castor seulement) |
 
 <!-- /actions -->
