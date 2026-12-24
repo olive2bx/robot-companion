@@ -29,6 +29,20 @@ Ou `robot-complet.svg` collé directement dans la page, piloté par `data-state`
 document.querySelector('.companion').dataset.state = 'travailler';
 ```
 
+### Écrire sur les pancartes
+
+`pancarte` et `grand-panneau` sont vides : le texte s'ajoute dans `.companion-texte`. Le SVG doit être collé dans la page (pas dans une balise `<img>`).
+
+```js
+document.querySelectorAll('.companion-texte').forEach(t => {
+  t.textContent = '+42 %';
+  t.setAttribute('font-size', t.dataset.z);
+  // réduit le texte s'il dépasse (le personnage doit déjà afficher la pancarte)
+  const l = t.getComputedTextLength();
+  if (l > t.dataset.l) t.setAttribute('font-size', t.dataset.z * t.dataset.l / l);
+});
+```
+
 ### .NET
 
 - **Blazor / MAUI Blazor Hybrid** : coller le SVG dans un composant, déplacer le contenu de `<style>` dans un fichier CSS global (Razor interprète `@keyframes`), puis lier `data-state="@State"`.
@@ -59,7 +73,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 720 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 780 Ko). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -130,6 +144,46 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Dab | `dab` | bras tendus, tête baissée |
 | Tope là | `tope-la` | high five |
 | Victoire | `victoire` | double V de la victoire |
+
+### Présentation
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Bienvenue | `bienvenue` | le rideau s'écarte |
+| Sommaire | `sommaire` | les points s'affichent un à un |
+| Conférence | `conference` | au pupitre, micro ouvert |
+| Sous les projecteurs | `projecteurs` | la scène est à lui |
+| Compte à rebours | `compte-a-rebours` | trois, deux, un… |
+| Pancarte | `pancarte` | vide : écris-y ce que tu veux |
+| Grand panneau | `grand-panneau` | vide lui aussi, pour un chiffre ou un mot |
+| Montrer à gauche | `montrer-gauche` | regardez par ici |
+| Montrer en haut | `montrer-haut` | levez les yeux |
+| Montrer en bas | `montrer-bas` | c'est juste en dessous |
+| Des questions ? | `question` | grand point d'interrogation |
+| Sondage | `sondage` | les votes montent en direct |
+| Citation | `citation` | entre deux guillemets |
+| Annonce | `annoncer` | oyez, oyez ! |
+| À retenir | `post-it` | les idées importantes au mur |
+| Démonstration | `demo` | place à la démo |
+| Pause | `pause` | on souffle dix minutes |
+| Merci | `merci` | une banderole et des cœurs |
+| Clap de fin | `clap-de-fin` | et… coupez ! |
+| Comparer | `comparer` | la balance hésite |
+| Avant / après | `avant-apres` | du désordre à l'ordre |
+| Croissance | `croissance` | la flèche grimpe |
+| Baisse | `baisse` | aïe, ça descend |
+| Étape par étape | `escalier` | une marche après l'autre |
+| Feuille de route | `feuille-de-route` | le chemin et ses jalons |
+| Au sommet | `sommet` | drapeau planté, vue imprenable |
+| Stratégie | `strategie` | le plan de jeu se dessine |
+| Rouages | `engrenages` | tout s'entraîne |
+| L'équipe | `equipe` | photo de groupe |
+| Partenariat | `partenariat` | marché conclu |
+| Faire le pont | `pont` | planche après planche |
+| Iceberg | `iceberg` | le plus gros est sous l'eau |
+| Labyrinthe | `labyrinthe` | la sortie finit par se montrer |
+| Effet domino | `dominos` | un seul suffit |
+| Inauguration | `inaugurer` | c'est ouvert ! |
 
 ### États d'application
 
