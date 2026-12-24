@@ -1424,7 +1424,7 @@ act('redemarrer','Redémarrer','Robot qui redémarre','s\'éteint puis se rallum
 
 # --- Dev, suite, et petites catégories ----------------------------------------
 _inf=''.join(f'{k*6.25:g}%{{transform:translate({48*math.sin(k*math.pi/8):.1f}px,{17*math.sin(k*math.pi/4):.1f}px)}}' for k in range(16))+'to{transform:translate(0,0)}'
-KF.update({'inf':_inf,'scroll':'to{transform:translateY(var(--b))}','toggle':'0%,40%,to{transform:none}50%,90%{transform:translateX(var(--b))}','on':'0%,40%,to{opacity:0}50%,90%{opacity:1}'})
+KF.update({'souffle':'0%,16%,90%,to{transform:scale(0);opacity:0}30%,72%{transform:scale(1);opacity:1}82%{transform:scale(1.05,.3);opacity:0}','inf':_inf,'scroll':'to{transform:translateY(var(--b))}','toggle':'0%,40%,to{transform:none}50%,90%{transform:translateX(var(--b))}','on':'0%,40%,to{opacity:0}50%,90%{opacity:1}'})
 UNIT.update({'scroll':'px','toggle':'px'})
 KF['dy']='0%{transform:translateY(var(--a))}70%,92%{transform:translateY(var(--b))}to{transform:translateY(var(--a))}'
 UNIT['dy']='px'
@@ -1486,6 +1486,11 @@ act('ronger','Ronger','Castor qui ronge un rondin','grignote, les copeaux volent
 rondin=lambda x,y,w:box(x,y,w,16,8,'#9C6B42',sk('#6E452C',2.2))+cir(x+w-8,y+8,5,'#E3BE8C',sk('#6E452C',1.5))+lin(f'M{x+10} {y+6}h{w*.35:.0f}','#6E452C',1.8)
 act('barrage','Construire un barrage','Castor bâtisseur de barrage','empile les rondins face au courant','open','grin',r=(184,146),l=(56,146),pose=LOOKDOWN,mr=('rot',3,-14,10),ml=('rot',3,14,-10),css='\n@ .rbt-shadow{opacity:0}',P_=clip(A(pth(wave,BLUE,'transform="translate(0 -6)"'),'mx',2.4,-26,26)+rondin(28,204,92)+rondin(122,204,92)+rondin(52,188,80)+rondin(136,188,66)+A(rondin(78,172,88),'stack',3)+A(pth(wave,'#4E9AD4','transform="translate(8 14)"'),'mx',2,20,-24)))
 
+souffle=pth('M0 0C22 -14 40 -22 62 -20Q56 -13 66 -12Q88 -14 104 -6Q92 -2 100 4Q84 14 62 13Q66 19 54 18Q28 14 0 0Z','accent')+pth('M4 0Q36 -13 74 -5Q64 0 72 5Q38 12 4 0Z','#FFC93D')+pth('M8 0Q30 -6 48 -1Q30 6 8 0Z','#FFF1C2')
+act('cracher-feu','Cracher du feu','Dragon qui crache du feu','un grand jet de flammes','angry','wow',r=(176,176),l=(62,174),shift=-48,pose={'eyes':'translateX(6px)','head':'rotate(4deg)'},torso=('sc',2.4,1,1.05),head=('mx',.16,-1,1),mouth=('sc',2.4,.8,1.3),P_=at(92,122,A(A(souffle,'sc',.18,.94,1.05),'souffle',2.4))+''.join(at(180,118,A(cir(0,0,3,GOLD),'drift',1.2,20+i*8,-30-i*12,d=i*.4)) for i in range(3)))
+act('tresor','Garder son trésor','Dragon qui garde son trésor','veille sur un tas d\'or','star','grin',r=(170,178),l=(70,178),head=('rot',2.4,-5,5),mr=('rot',2.4,-4,6),ml=('rot',2.4,4,-6),P_=pth('M30 216Q44 188 78 186Q96 176 120 180Q146 174 164 186Q198 190 210 216Z',GOLD,sk('#EE9328',2.5))+''.join(ell(x,y,9,5,'#FFDF7A',sk('#EE9328',1.8)) for x,y in((56,206),(80,196),(104,204),(128,192),(152,205),(176,198),(192,210),(100,188)))+pth('M136 196l7 -8l7 8l-7 9z','accent',sk('#fff',1.5))+pth('M70 208l6 -7l6 7l-6 8z','#4E9AD4',sk('#fff',1.5))+''.join(A(at(x,y,STAR,k),'op',1.8,-.2,1,d=d) for x,y,k,d in((44,182,.8,0),(196,178,.9,.6),(120,170,.6,1.2))))
+act('guimauve','Griller une guimauve','Dragon qui grille une guimauve','à la flamme de son propre souffle','happy','o',r=(184,156),l=(62,180),shift=-42,held=lin('M-8 14L20 -22',WOOD,4)+box(13,-39,17,16,5,'#fff',sk(STEEL,2)),mr=('rot',2.4,-3,3),head=('rot',2.4,-2,3),P_=at(92,122,f'<g transform="scale(.62 .7)">{A(A(souffle,"sc",.2,.92,1.06),"souffle",2.4)}</g>')+at(166,100,A(cir(0,0,5,'#B4C1E6'),'drift',2.4,4,-46,d=.8)))
+
 # --- Catalogue (page de démo et README) --------------------------------------
 DESC[:0]=[('Attendre', 'attendre', 'respire, cligne des yeux, tape du pied'), ('Dormir', 'dormir', 'assis, tête penchée, « Z »'), ('Interpeller', 'interpeller', 'sautille, fait signe, bulle « ! »'), ('Travailler', 'travailler', 'tape sur un portable'), ('Saluer', 'saluer', 'fait coucou, yeux souriants'), ('Fêter', 'feter', "saute bras en l'air, confettis"), ('Réfléchir', 'reflechir', 'main au menton, bulle « … »'), ('Écouter', 'ecouter', "main à l'oreille, ondes sonores"), ('Parler', 'parler', 'bouche en égaliseur, bulle de texte'), ('Chercher', 'chercher', 'balaie avec une loupe'), ('Danser', 'danser', 'se balance, notes de musique'), ('Pause café', 'pause-cafe', 'boit une tasse fumante'), ('Aimer', 'aimer', 'yeux en cœur'), ('Erreur', 'erreur', 'yeux en croix, fumée, alerte'), ('Triste', 'triste', 'larme, nuage de pluie'), ('Colère', 'colere', 'tape des pieds, vapeur aux oreilles'), ('Surpris', 'surpris', 'sursaute, bouche bée'), ('Valider', 'valider', "pouce levé, clin d'œil, coche"), ('Refuser', 'refuser', 'bras croisés, fait non de la tête'), ('Lire', 'lire', 'lunettes et livre, tourne les pages'), ('Jouer', 'jouer', 'manette de jeu'), ('Recharger', 'recharger', 'branché, batterie qui se remplit'), ('Courir', 'courir', 'court sur place, traits de vitesse'), ('Méditer', 'mediter', 'lévite, halo'), ('Courrier', 'courrier', 'apporte une enveloppe avec pastille'), ('Téléphoner', 'telephoner', 'parle au combiné'), ('Photographier', 'photographier', 'appareil photo et flash'), ('Réparer', 'reparer', 'casque de chantier, coups de marteau'), ('Montrer', 'montrer', 'pointe du doigt vers la droite'), ('Magie', 'magie', 'haut-de-forme, baguette, étoiles'), ('Voler', 'voler', 'jetpack et nuages'), ('Noël', 'noel', 'bonnet, cadeau, neige'), ('Muscler', 'muscler', 'haltères, bandeau, sueur'), ('Rire', 'rire', 'éclate de rire, larmes de joie'), ('Télécharger', 'telecharger', 'écran avec barre de progression'), ('Alarme', 'alarme', 'réveil qui sonne'), ('Protéger', 'proteger', 'bouclier qui repousse des attaques'), ('Présenter', 'presenter', 'graphique au tableau'), ('Cuisiner', 'cuisiner', 'toque, fait sauter une crêpe'), ('Arroser', 'arroser', 'fait pousser une fleur'), ('Guitare', 'guitare', 'joue, notes de musique'), ('Parapluie', 'parapluie', "s'abrite de la pluie"), ('Froid', 'froid', 'écharpe, grelotte sous la neige'), ('Anniversaire', 'anniversaire', 'souffle les bougies, confettis')]
 CATS=[('Quotidien','attendre dormir travailler lire ecrire pause-cafe telephoner bailler patienter nettoyer bain brosser-dents'),
@@ -1505,7 +1510,7 @@ CATS=[('Quotidien','attendre dormir travailler lire ecrire pause-cafe telephoner
 ('Nature et météo','arroser papillon parapluie froid canicule vent orage arc-en-ciel bonhomme-neige'),
 ('Voyages','voler voyager conduire bateau helice ballon parachute train randonnee'),
 ('Fêtes','feter anniversaire noel halloween diplome trophee trinquer feu-artifice'),
-('Exclusivités','griffer carton pelote ronger barrage')]
+('Exclusivités','griffer carton pelote ronger barrage cracher-feu tresor guimauve')]
 CATS=[(c,l.split()) for c,l in CATS]
 _ids=[x for _,l in CATS for x in l]
 assert sorted(_ids)==sorted(STATES),(set(STATES)-set(_ids),set(_ids)-set(STATES),[x for x in _ids if _ids.count(x)>1])
@@ -1517,7 +1522,7 @@ def readme():
 def uses(s,i,k): return k==USE[s][i] if isinstance(USE[s][i],str) else k in USE[s][i]
 # --- Personnages ----------------------------------------------------------------
 # Chat et castor réutilisent le squelette, les poses et les accessoires du robot.
-ONLY={'griffer':'chat','carton':'chat','pelote':'chat','ronger':'castor','barrage':'castor'}
+ONLY={'griffer':'chat','carton':'chat','pelote':'chat','ronger':'castor','barrage':'castor','cracher-feu':'dragon','tresor':'dragon','guimauve':'dragon'}
 SAUF={'chat':'chat'}   # le chat ne se déguise pas en chat
 def liste(who): return [s for s in STATES if ONLY.get(s,who)==who and SAUF.get(s)!=who]
 def _mini(oreilles,museau): return oreilles+box(-17,-17,34,25,10,'shell',sk('var(--shade)',2))+museau+box(-10,9,20,13,6,'shell',sk('var(--shade)',2))
@@ -1543,7 +1548,18 @@ PERSOS={
  dents='<path fill="#fff" stroke="#C9AE8C" stroke-width="1.3" stroke-linejoin="round" d="M114.5 110h5.5v9.5q-4.5 1 -5.5 -1.5zM120 110h5.5v8q-1 2.5 -5.5 1.5z"/>',
  corps='<ellipse fill="#E0B184" cx="120" cy="169" rx="24" ry="24"/>',
  pattes='<path class="rbt-l" stroke="#3E2413" stroke-width="2" d="M{a} 209v5M{b} 209v5"/>',pied='#5F3A21',
- mini=_mini('<circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="-13" cy="-16" r="5"/><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="13" cy="-16" r="5"/>','<ellipse fill="#E0B184" cx="0" cy="1" rx="10" ry="5"/><circle class="rbt-ink" cx="-7" cy="-6" r="2.5"/><circle class="rbt-ink" cx="7" cy="-6" r="2.5"/><ellipse class="rbt-ink" cx="0" cy="-2" rx="2.8" ry="2"/><rect fill="#fff" x="-2.5" y="1.5" width="5" height="5" rx="1"/>'))}
+ mini=_mini('<circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="-13" cy="-16" r="5"/><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="2" cx="13" cy="-16" r="5"/>','<ellipse fill="#E0B184" cx="0" cy="1" rx="10" ry="5"/><circle class="rbt-ink" cx="-7" cy="-6" r="2.5"/><circle class="rbt-ink" cx="7" cy="-6" r="2.5"/><ellipse class="rbt-ink" cx="0" cy="-2" rx="2.8" ry="2"/><rect fill="#fff" x="-2.5" y="1.5" width="5" height="5" rx="1"/>')),
+'dragon':dict(px='drg',coeur='#C4163F',nom='Dragon',shell='#DE6F9E',shade='#AE4675',main='#F3A3C3',ink='#3B1B33',yeux=('#FFC93D',3.6,8.5,11),
+ dos='<g transform="translate(26 42) scale(.72)"><g class="rbt-aile-g"><path fill="#F7BFA0" stroke="var(--shade)" stroke-width="3.5" stroke-linejoin="round" d="M92 152Q70 112 26 108Q38 122 32 136Q46 136 48 150Q62 146 70 160Q82 156 92 164Z"/><path class="rbt-l" stroke="var(--shade)" stroke-width="2.5" d="M90 154Q62 134 33 135M90 156Q70 146 49 149"/></g></g><g transform="translate(41 42) scale(.72)"><g class="rbt-aile-d"><path fill="#F7BFA0" stroke="var(--shade)" stroke-width="3.5" stroke-linejoin="round" d="M148 152Q170 112 214 108Q202 122 208 136Q194 136 192 150Q178 146 170 160Q158 156 148 164Z"/><path class="rbt-l" stroke="var(--shade)" stroke-width="2.5" d="M150 154Q178 134 207 135M150 156Q170 146 191 149"/></g></g>',
+ queue='<path fill="#FFC93D" stroke="#C98A1A" stroke-width="2.5" stroke-linejoin="round" d="M36 168L16 160L24 146L20 128L40 140L52 156z"/><path class="rbt-l" stroke="var(--shade)" stroke-width="19" d="M98 190Q58 200 40 158"/><path class="rbt-l" stroke="var(--shell)" stroke-width="14" d="M98 190Q58 200 40 158"/>',
+ oreilles='<path fill="#FFC93D" stroke="#C98A1A" stroke-width="2.5" stroke-linejoin="round" d="M76 64Q58 46 66 18Q84 28 98 56zM164 64Q182 46 174 18Q156 28 142 56z"/><path class="rbt-l" stroke="#C98A1A" stroke-width="2.2" d="M68 37l11 -4M73 49l13 -5M172 37l-11 -4M167 49l-13 -5"/>',
+ tete='<path fill="#F7BFA0" stroke="var(--shade)" stroke-width="2.5" stroke-linejoin="round" d="M66 82L44 76L52 90L42 100L56 104L54 118L70 112zM174 82L196 76L188 90L198 100L184 104L186 118L170 112z"/>',
+ marques='<path fill="#FFC93D" stroke="#C98A1A" stroke-width="2" stroke-linejoin="round" d="M106 58L111 42L118 57zM116 57L124 36L132 57zM129 57L136 44L140 59z"/>',
+ museau='<ellipse fill="#F3A3C3" cx="120" cy="110" rx="27" ry="15"/><ellipse class="rbt-ink" cx="111" cy="100" rx="2.8" ry="2"/><ellipse class="rbt-ink" cx="129" cy="100" rx="2.8" ry="2"/>',
+ dents='<path fill="#fff" stroke="var(--shade)" stroke-width="1" stroke-linejoin="round" d="M104 109h6l-3 7zM130 109h6l-3 7z"/>',
+ corps='<ellipse fill="#FCE3C8" cx="120" cy="168" rx="23" ry="25"/><path class="rbt-l" stroke="#E9BE97" stroke-width="2.5" d="M101 157q19 6 38 0M98 168q22 7 44 0M101 179q19 6 38 0"/>',
+ pattes='<path class="rbt-l" stroke="#fff" stroke-width="3" d="M{a} 212v1.5M{b} 212v1.5"/>',pied='#F3A3C3',
+ mini=_mini('<path fill="#FFC93D" stroke="#C98A1A" stroke-width="1.5" stroke-linejoin="round" d="M-13 -14Q-19 -20 -15 -28Q-8 -24 -6 -16zM13 -14Q19 -20 15 -28Q8 -24 6 -16z"/>','<ellipse fill="#F3A3C3" cx="0" cy="1" rx="9" ry="5"/><circle class="rbt-ink" cx="-7" cy="-7" r="2.5"/><circle class="rbt-ink" cx="7" cy="-7" r="2.5"/><circle class="rbt-ink" cx="-2.5" cy="-1.5" r="1"/><circle class="rbt-ink" cx="2.5" cy="-1.5" r="1"/>'))}
 def visage(who):
     k=PERSOS[who]; ink=lambda t:t.replace('rbt-l-glow','rbt-l-ink').replace('rbt-glow','rbt-ink')
     y={a:ink(b) for a,b in EYES.items()}; o=[_oeil(x,*k['yeux']) for x in(100,140)]
@@ -1552,6 +1568,7 @@ def visage(who):
     larme='<path class="rbt-tear" style="transform-origin:95px 108px" fill="#8CCBF2" d="M95 104q6 8 0 11q-6 -3 0 -11z"/>'
     for n,d,trait,plus in (('sad','M86 78H113V82L86 98ZM154 78H127V82L154 98Z','M110 83L88 95M130 83L152 95',larme),('angry','M86 78H113V98L86 82ZM154 78H127V98L154 82Z','M89 84L111 96M151 84L129 96',''),('half','M86 78H154V92H86Z','M90 92H110M130 92H150','')):
         y[n]=f'<g class="rbt-sw rbt-e-{n}">'+''.join(o)+f'<path class="rbt-shell" d="{d}"/><path class="rbt-l rbt-l-ink" stroke-width="3.5" d="{trait}"/>{plus}</g>'
+    if 'coeur' in k: y['heart']=EYES['heart'].replace('class="rbt-sw rbt-e-heart rbt-accent"',f'class="rbt-sw rbt-e-heart" fill="{k["coeur"]}"')
     y['puppy']=EYES['puppy'].replace('class="rbt-glow"','fill="#fff"').replace('rbt-screen','rbt-ink')
     m={a:ink(b).replace('class="rbt-accent"','fill="#B23A48"').replace(' rbt-accent"','" fill="#B23A48"').replace('rbt-l-accent','rbt-l-ink') for a,b in M.items()}
     m['voice']='<g class="rbt-sw rbt-m-voice"><path class="rbt-v rbt-v2" style="transform-origin:120px 107px" fill="#B23A48" d="M111 107h18a9 9 0 0 1-18 0z"/></g>'
@@ -1583,7 +1600,7 @@ def animal(states,who):
     return f'''<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
 {q['b']}<g class="rbt-a-hop">
 <g class="rbt-l" stroke="var(--shade)" stroke-width="13"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
-<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">{q['tb']}
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">{k.get('dos','')}{q['tb']}
 <g class="rbt-pose rbt-p-ant rbt-o-ant"><g class="rbt-a-ant rbt-o-ant">{k['queue']}</g></g>
 <rect class="rbt-shade" x="82" y="130" width="76" height="68" rx="28"/>
 <path class="rbt-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
@@ -1608,11 +1625,12 @@ def css_perso(t,who):
     t=t.replace('var(--rbt-shell,#FFB43D)',f'var(--rbt-shell,{k["shell"]})').replace('var(--rbt-shade,#EE9328)',f'var(--rbt-shade,{k["shade"]});--main:var(--rbt-main,{k["main"]});--ink:var(--rbt-ink,{k["ink"]})')
     t=t.replace('.rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}','.rbt-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.rbt-bras{stroke:var(--shade);stroke-width:13}.rbt-ink{fill:var(--ink)}.rbt-l-ink{stroke:var(--ink)}.rbt-dore{fill:#FFC93D}')
     t=t.replace('.rbt-o-ant{transform-origin:120px 56px}','.rbt-o-ant{transform-origin:92px 190px}').replace('.rbt-p-ant{opacity:0}','.rbt-ears{opacity:0}')
-    baisse=.55 if who=='chat' else -.35   # la queue du chat tombe, celle du castor se relève
+    baisse=-.35 if who=='castor' else .55   # la queue du chat tombe, celle du castor se relève
     t=re.sub(r'(\.rbt-p-ant\{transform:rotate\()(-?[\d.]+)deg',lambda m:f'{m[1]}{-abs(float(m[2]))*baisse:.0f}deg',t)
     # personnage décalé vers la gauche : la queue se replie pour rester dans le cadre
     for e,d in re.findall(r'\[data-state="([\w-]+)"\] \.rbt-a-hop,\.rbt[^{]*\{transform:translateX\(-(\d+)px\)\}',t):
-        if int(d)>=22: t+=f'.rbt[data-state="{e}"] .rbt-p-ant{{transform:{"rotate(24deg)" if who=="chat" else "scale(.72)"}}}\n'
+        if int(d)>=22: t+=f'.rbt[data-state="{e}"] .rbt-p-ant{{transform:{"scale(.72)" if who=="castor" else "rotate(24deg)"}}}\n'
+    if 'dos' in k: t+='.rbt-aile-g{transform-origin:92px 158px;animation:rbt-aile-g 1.6s ease-in-out infinite}.rbt-aile-d{transform-origin:148px 158px;animation:rbt-aile-d 1.6s ease-in-out infinite}\n@keyframes rbt-aile-g{0%,to{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}\n@keyframes rbt-aile-d{0%,to{transform:rotate(5deg)}50%{transform:rotate(-9deg)}}\n'
     q='.rbt[data-state="redemarrer"] '
     if q in t:
         t=re.sub(re.escape(q)+r'\.rbt-a-(look|mouth)\{[^}]*\}\n','',t)

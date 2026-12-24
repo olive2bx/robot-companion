@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="drg companion" data-state="camping" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Dragon en camping">
+<style>
+.drg{--shell:var(--drg-shell,#DE6F9E);--shade:var(--drg-shade,#AE4675);--main:var(--drg-main,#F3A3C3);--ink:var(--drg-ink,#3B1B33);--limb:var(--drg-limb,#5B6A97);--screen:var(--drg-screen,#1E2943);--glow:var(--drg-glow,#7DF3E1);--accent:var(--drg-accent,#FF6B5E);--prop:var(--drg-prop,#7F8FD0);overflow:visible}
+.drg g,.drg path,.drg rect,.drg circle,.drg ellipse{transform-box:view-box}
+.drg-shell{fill:var(--shell)}.drg-shade{fill:var(--shade)}.drg-limb{fill:var(--limb)}.drg-screen{fill:var(--screen)}.drg-glow{fill:var(--glow)}.drg-accent{fill:var(--accent)}.drg-prop-f{fill:var(--prop)}.drg-light{fill:#FFF6E3}
+.drg-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.drg-l-limb{stroke:var(--limb)}.drg-l-glow{stroke:var(--glow)}.drg-l-prop{stroke:var(--prop)}.drg-l-accent{stroke:var(--accent)}
+.drg-pose,.drg-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.drg-sw{opacity:0}
+.drg-a-hop,.drg-shadow{transition:transform .45s}
+.drg-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.drg-bras{stroke:var(--shade);stroke-width:13}.drg-ink{fill:var(--ink)}.drg-l-ink{stroke:var(--ink)}.drg-dore{fill:#FFC93D}.drg-o-fr{transform-origin:148px 214px}
+.drg-o-torso,.drg-p-torso{transform-origin:120px 198px}.drg-o-head{transform-origin:120px 134px}.drg-o-ant{transform-origin:92px 190px}
+.drg-o-al{transform-origin:84px 150px}.drg-o-ar{transform-origin:156px 150px}.drg-o-eyes{transform-origin:120px 93px}
+.drg-o-fl{transform-origin:92px 214px}.drg-o-shadow{transform-origin:120px 217px}.drg-o-bulb{transform-origin:130px 27px}
+.drg-o-mouth{transform-origin:120px 111px}.drg-o-gear{transform-origin:38px 62px}.drg-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.drg *{animation:none!important;transition:none!important}}
+.drg[data-state="camping"] .drg-e-happy,.drg[data-state="camping"] .drg-m-smile,.drg[data-state="camping"] .drg-x-camping{opacity:1}
+.drg[data-state="camping"] .drg-a-hop,.drg[data-state="camping"] .drg-shadow{transform:translateX(-40px)}
+.drg[data-state="camping"] .drg-p-ar{transform:rotate(-0.7deg) scale(0.65)}
+.drg[data-state="camping"] .drg-p-al{transform:rotate(-1.3deg) scale(1.05)}
+.drg[data-state="camping"] .drg-p-torso{transform:translateY(11px)}
+.drg[data-state="camping"] .drg-p-fl{transform:translateX(-9px)}
+.drg[data-state="camping"] .drg-p-fr{transform:translateX(9px)}
+.drg[data-state="camping"] .drg-a-torso{animation:drg-breathe 2.8s ease-in-out infinite both}
+.drg[data-state="camping"] .drg-a-ant{animation:drg-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.drg[data-state="camping"] .drg-camping-0{animation:drg-k-op 2.4s ease-in-out infinite both;--a:0.2;--b:1}
+.drg[data-state="camping"] .drg-camping-1{animation:drg-k-op 2.4s ease-in-out -0.8s infinite both;--a:0.2;--b:1}
+.drg[data-state="camping"] .drg-camping-2{animation:drg-k-op 2.4s ease-in-out -1.4s infinite both;--a:0.2;--b:1}
+.drg[data-state="camping"] .drg-camping-3{animation:drg-k-sc 0.4s ease-in-out infinite both;--a:0.9;--b:1.1}
+.drg[data-state="camping"] .drg-a-ar{animation:drg-k-rot 3s ease-in-out infinite both;--a:-3deg;--b:3deg}
+@keyframes drg-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes drg-k-sc{0%,to{transform:scale(var(--a))}50%{transform:scale(var(--b))}}
+@keyframes drg-k-op{0%,to{opacity:var(--a)}50%{opacity:var(--b)}}
+@keyframes drg-breathe{50%{transform:scale(1.015,.98)}}
+.drg[data-state="camping"] .drg-p-ant{transform:rotate(24deg)}
+.drg-aile-g{transform-origin:92px 158px;animation:drg-aile-g 1.6s ease-in-out infinite}.drg-aile-d{transform-origin:148px 158px;animation:drg-aile-d 1.6s ease-in-out infinite}
+@keyframes drg-aile-g{0%,to{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes drg-aile-d{0%,to{transform:rotate(5deg)}50%{transform:rotate(-9deg)}}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="drg-shadow drg-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="drg-sw drg-x-camping"><path fill="#FFE27A" d="M210 4a17 17 0 1 0 14 27a14 14 0 0 1 -14 -27z" /><g class="drg-camping-0"><g transform="translate(180 20) scale(0.45)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="drg-camping-1"><g transform="translate(222 66) scale(0.4)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g><g class="drg-camping-2"><g transform="translate(24 20) scale(0.5)"><path fill="#FFC93D" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g><g class="drg-a-hop">
+<g class="drg-l" stroke="var(--shade)" stroke-width="13"><path class="drg-a-ll" d="M105 190v14"/><path class="drg-a-lr" d="M135 190v14"/></g>
+<g class="drg-pose drg-p-torso"><g class="drg-a-torso drg-o-torso"><g transform="translate(26 42) scale(.72)"><g class="drg-aile-g"><path fill="#F7BFA0" stroke="var(--shade)" stroke-width="3.5" stroke-linejoin="round" d="M92 152Q70 112 26 108Q38 122 32 136Q46 136 48 150Q62 146 70 160Q82 156 92 164Z"/><path class="drg-l" stroke="var(--shade)" stroke-width="2.5" d="M90 154Q62 134 33 135M90 156Q70 146 49 149"/></g></g><g transform="translate(41 42) scale(.72)"><g class="drg-aile-d"><path fill="#F7BFA0" stroke="var(--shade)" stroke-width="3.5" stroke-linejoin="round" d="M148 152Q170 112 214 108Q202 122 208 136Q194 136 192 150Q178 146 170 160Q158 156 148 164Z"/><path class="drg-l" stroke="var(--shade)" stroke-width="2.5" d="M150 154Q178 134 207 135M150 156Q170 146 191 149"/></g></g>
+<g class="drg-pose drg-p-ant drg-o-ant"><g class="drg-a-ant drg-o-ant"><path fill="#FFC93D" stroke="#C98A1A" stroke-width="2.5" stroke-linejoin="round" d="M36 168L16 160L24 146L20 128L40 140L52 156z"/><path class="drg-l" stroke="var(--shade)" stroke-width="19" d="M98 190Q58 200 40 158"/><path class="drg-l" stroke="var(--shell)" stroke-width="14" d="M98 190Q58 200 40 158"/></g></g>
+<rect class="drg-shade" x="82" y="130" width="76" height="68" rx="28"/>
+<path class="drg-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<ellipse fill="#FCE3C8" cx="120" cy="168" rx="23" ry="25"/><path class="drg-l" stroke="#E9BE97" stroke-width="2.5" d="M101 157q19 6 38 0M98 168q22 7 44 0M101 179q19 6 38 0"/>
+<g class="drg-pose drg-p-head drg-o-head"><g class="drg-a-head drg-o-head">
+<g class="drg-pose drg-ears"><path fill="#FFC93D" stroke="#C98A1A" stroke-width="2.5" stroke-linejoin="round" d="M76 64Q58 46 66 18Q84 28 98 56zM164 64Q182 46 174 18Q156 28 142 56z"/><path class="drg-l" stroke="#C98A1A" stroke-width="2.2" d="M68 37l11 -4M73 49l13 -5M172 37l-11 -4M167 49l-13 -5"/></g><path fill="#F7BFA0" stroke="var(--shade)" stroke-width="2.5" stroke-linejoin="round" d="M66 82L44 76L52 90L42 100L56 104L54 118L70 112zM174 82L196 76L188 90L198 100L184 104L186 118L170 112z"/>
+<rect class="drg-shade" x="62" y="54" width="116" height="80" rx="39"/>
+<path class="drg-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<path fill="#FFC93D" stroke="#C98A1A" stroke-width="2" stroke-linejoin="round" d="M106 58L111 42L118 57zM116 57L124 36L132 57zM129 57L136 44L140 59z"/><g class="drg-a-nez"><ellipse fill="#F3A3C3" cx="120" cy="110" rx="27" ry="15"/><ellipse class="drg-ink" cx="111" cy="100" rx="2.8" ry="2"/><ellipse class="drg-ink" cx="129" cy="100" rx="2.8" ry="2"/></g>
+<g class="drg-pose drg-p-eyes drg-o-eyes"><g class="drg-a-look"><g class="drg-a-blink drg-o-eyes"><path class="drg-sw drg-e-happy drg-l drg-l-ink" stroke-width="5.5" d="M91 98q9 -14 18 0M131 98q9 -14 18 0"/></g></g></g>
+<g class="drg-a-mouth drg-o-mouth"><g transform="translate(0 0)"><path class="drg-sw drg-m-smile drg-l drg-l-ink" stroke-width="3.5" d="M114 109q6 5 12 0"/></g></g><g class="drg-a-nez"><path fill="#fff" stroke="var(--shade)" stroke-width="1" stroke-linejoin="round" d="M104 109h6l-3 7zM130 109h6l-3 7z"/></g>
+</g></g>
+<g class="drg-pose drg-p-al drg-o-al"><g class="drg-a-al drg-o-al"><path class="drg-l drg-bras" d="M84 150L68 180"/><circle class="drg-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="drg-pose drg-p-ar drg-o-ar"><g class="drg-a-ar drg-o-ar"><path class="drg-l drg-bras" d="M156 150L172 180"/><g class="drg-sw drg-x-camping"><g transform="translate(174 184) rotate(0.7) scale(1.54)"><path class="drg-l" stroke="#B98352" stroke-width="4" d="M-6 4L44 0" /><rect fill="#fff" x="38" y="-7" width="15" height="13" rx="4" stroke="#A9B5DA" stroke-width="2"/></g></g><circle class="drg-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="drg-pose drg-p-fl"><g class="drg-a-fl drg-o-fl"><rect fill="#F3A3C3" stroke="var(--shade)" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="drg-l" stroke="#fff" stroke-width="3" d="M99 212v1.5M107 212v1.5"/></g></g>
+<g class="drg-pose drg-p-fr"><g class="drg-a-fr drg-o-fr"><rect fill="#F3A3C3" stroke="var(--shade)" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="drg-l" stroke="#fff" stroke-width="3" d="M133 212v1.5M141 212v1.5"/></g></g>
+</g>
+<g class="drg-sw drg-x-camping"><path class="drg-l" stroke="#B98352" stroke-width="8" d="M186 218L220 208M186 208L220 218" /><g transform="translate(203 210) scale(0.95)"><g class="drg-camping-3"><path class="drg-accent" d="M0 0q-17 -3 -15 -19q2 -11 9 -18q0 7 5 9q0 -14 9 -21q-1 12 7 21q7 12 0 21q-5 8 -15 7z" /><path fill="#FFC93D" d="M1 -1q-9 -2 -8 -12q3 -7 8 -13q8 9 8 16q-1 8 -8 9z" /></g></g></g>
+</g>
+</svg>
