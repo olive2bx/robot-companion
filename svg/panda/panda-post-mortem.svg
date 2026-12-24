@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pnd companion" data-state="post-mortem" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Panda qui rend hommage à un serveur">
+<style>
+.pnd{--shell:var(--pnd-shell,#FAFAF6);--shade:var(--pnd-shade,#AEB8CC);--main:var(--pnd-main,#3D4256);--ink:var(--pnd-ink,#262A36);--limb:var(--pnd-limb,#5B6A97);--screen:var(--pnd-screen,#1E2943);--glow:var(--pnd-glow,#7DF3E1);--accent:var(--pnd-accent,#FF6B5E);--prop:var(--pnd-prop,#7F8FD0);overflow:visible}
+.pnd g,.pnd path,.pnd rect,.pnd circle,.pnd ellipse{transform-box:view-box}
+.pnd-shell{fill:var(--shell)}.pnd-shade{fill:var(--shade)}.pnd-limb{fill:var(--limb)}.pnd-screen{fill:var(--screen)}.pnd-glow{fill:var(--glow)}.pnd-accent{fill:var(--accent)}.pnd-prop-f{fill:var(--prop)}.pnd-light{fill:#FFF6E3}
+.pnd-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pnd-l-limb{stroke:var(--limb)}.pnd-l-glow{stroke:var(--glow)}.pnd-l-prop{stroke:var(--prop)}.pnd-l-accent{stroke:var(--accent)}
+.pnd-pose,.pnd-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.pnd-sw{opacity:0}
+.pnd-a-hop,.pnd-shadow{transition:transform .45s}
+.pnd-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.pnd-bras{stroke:#3D4256;stroke-width:13}.pnd-hand{stroke:#6C748C}.pnd-clair{fill:#fff}.pnd-l-clair{stroke:#fff}.pnd-ink{fill:var(--ink)}.pnd-l-ink{stroke:var(--ink)}.pnd-dore{fill:#FFC93D}.pnd-o-fr{transform-origin:148px 214px}
+.pnd-o-torso,.pnd-p-torso{transform-origin:120px 198px}.pnd-o-head{transform-origin:120px 134px}.pnd-o-ant{transform-origin:92px 190px}
+.pnd-o-al{transform-origin:84px 150px}.pnd-o-ar{transform-origin:156px 150px}.pnd-o-eyes{transform-origin:120px 93px}
+.pnd-o-fl{transform-origin:92px 214px}.pnd-o-shadow{transform-origin:120px 217px}.pnd-o-bulb{transform-origin:130px 27px}
+.pnd-o-mouth{transform-origin:120px 111px}.pnd-o-gear{transform-origin:38px 62px}.pnd-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.pnd *{animation:none!important;transition:none!important}}
+.pnd[data-state="post-mortem"] .pnd-e-closed,.pnd[data-state="post-mortem"] .pnd-m-frown,.pnd[data-state="post-mortem"] .pnd-x-post-mortem{opacity:1}
+.pnd[data-state="post-mortem"] .pnd-a-hop,.pnd[data-state="post-mortem"] .pnd-shadow{transform:translateX(-36px)}
+.pnd[data-state="post-mortem"] .pnd-p-ar{transform:rotate(-6.8deg) scale(0.82)}
+.pnd[data-state="post-mortem"] .pnd-p-al{transform:rotate(-72.9deg) scale(0.96)}
+.pnd[data-state="post-mortem"] .pnd-p-head{transform:translateY(7px)}
+.pnd[data-state="post-mortem"] .pnd-a-head{animation:pnd-k-rot 4s ease-in-out infinite both;--a:-2deg;--b:2deg}
+.pnd[data-state="post-mortem"] .pnd-a-torso{animation:pnd-breathe 2.8s ease-in-out infinite both}
+.pnd[data-state="post-mortem"] .pnd-a-ant{animation:pnd-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.pnd[data-state="post-mortem"] .pnd-post-mortem-0{animation:pnd-k-my 2.8s ease-in-out infinite both;--a:4px;--b:-10px}
+@keyframes pnd-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes pnd-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+@keyframes pnd-breathe{50%{transform:scale(1.015,.98)}}
+.pnd[data-state="post-mortem"] .pnd-p-ant{transform:rotate(24deg)}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="pnd-shadow pnd-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="pnd-a-hop">
+<g class="pnd-l" stroke="#3D4256" stroke-width="13"><path class="pnd-a-ll" d="M105 190v14"/><path class="pnd-a-lr" d="M135 190v14"/></g>
+<g class="pnd-pose pnd-p-torso"><g class="pnd-a-torso pnd-o-torso">
+<g class="pnd-pose pnd-p-ant pnd-o-ant"><g class="pnd-a-ant pnd-o-ant"><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="80" cy="184" r="12"/></g></g>
+<rect class="pnd-shade" x="82" y="130" width="76" height="68" rx="28" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<path fill="#3D4256" d="M109 130h22a27 27 0 0 1 27 27v3Q120 146 82 160v-3a27 27 0 0 1 27-27z"/><path fill="#2FB3A3" stroke="#1F8377" stroke-width="2" stroke-linejoin="round" d="M88 135Q120 149 152 135L148 145L122 168Q120 170 118 168L92 145z"/><path fill="#DFF5EF" d="M120 159q-9 -5 -5 -13q8 3 5 13zM121 159q9 -4 6 -12q-8 2 -6 12z"/>
+<g class="pnd-pose pnd-p-head pnd-o-head"><g class="pnd-a-head pnd-o-head">
+<g class="pnd-pose pnd-ears"><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="73" cy="57" r="16"/><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="167" cy="57" r="16"/><circle fill="#6C748C" cx="74" cy="58" r="7.5"/><circle fill="#6C748C" cx="166" cy="58" r="7.5"/></g>
+<rect class="pnd-shade" x="62" y="54" width="116" height="80" rx="39" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<g class="pnd-a-nez"><ellipse fill="#3D4256" cx="97" cy="93" rx="17" ry="20" transform="rotate(24 97 93)"/><ellipse fill="#3D4256" cx="143" cy="93" rx="17" ry="20" transform="rotate(-24 143 93)"/><ellipse fill="#fff" cx="120" cy="111" rx="18" ry="12"/><ellipse class="pnd-ink" cx="120" cy="102" rx="7" ry="4.8"/><ellipse fill="#fff" opacity=".55" cx="118" cy="100.5" rx="2.2" ry="1.3"/></g>
+<g class="pnd-pose pnd-p-eyes pnd-o-eyes"><g class="pnd-a-look"><g class="pnd-a-blink pnd-o-eyes"><path class="pnd-sw pnd-e-closed pnd-l pnd-l-clair" stroke-width="4.5" d="M91 92q9 8 18 0M131 92q9 8 18 0"/></g></g></g>
+<g class="pnd-a-mouth pnd-o-mouth"><g transform="translate(0 0)"><path class="pnd-sw pnd-m-frown pnd-l pnd-l-ink" stroke-width="3.5" d="M112 114q8 -7 16 0"/></g></g><g class="pnd-a-nez"></g>
+</g></g>
+<g class="pnd-pose pnd-p-al pnd-o-al"><g class="pnd-a-al pnd-o-al"><path class="pnd-l pnd-bras" d="M84 150L68 180"/><circle class="pnd-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="pnd-pose pnd-p-ar pnd-o-ar"><g class="pnd-a-ar pnd-o-ar"><path class="pnd-l pnd-bras" d="M156 150L172 180"/><g class="pnd-sw pnd-x-post-mortem"><g transform="translate(174 184) rotate(6.8) scale(1.22)"><path class="pnd-l" stroke="#2FBF8A" stroke-width="3.5" d="M0 10V-20" /><circle fill="#fff" cx="7.0" cy="-24.0" r="5" stroke="#A9B5DA" stroke-width="1"/><circle fill="#fff" cx="2.2" cy="-17.3" r="5" stroke="#A9B5DA" stroke-width="1"/><circle fill="#fff" cx="-5.7" cy="-19.9" r="5" stroke="#A9B5DA" stroke-width="1"/><circle fill="#fff" cx="-5.7" cy="-28.1" r="5" stroke="#A9B5DA" stroke-width="1"/><circle fill="#fff" cx="2.2" cy="-30.7" r="5" stroke="#A9B5DA" stroke-width="1"/><circle fill="#FFC93D" cx="0" cy="-24" r="4" /></g></g><circle class="pnd-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="pnd-pose pnd-p-fl"><g class="pnd-a-fl pnd-o-fl"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M99 210v4M107 210v4"/></g></g>
+<g class="pnd-pose pnd-p-fr"><g class="pnd-a-fr pnd-o-fr"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M133 210v4M141 210v4"/></g></g>
+</g>
+<g class="pnd-sw pnd-x-post-mortem"><path fill="#A9B0C4" d="M172 214V150a31 31 0 0 1 62 0v64z" stroke="#7C849C" stroke-width="3"/><text x="203" y="154" font-family="system-ui,sans-serif" font-weight="800" font-size="17" text-anchor="middle" fill="#5B6385">RIP</text><text x="203" y="172" font-family="system-ui,sans-serif" font-weight="800" font-size="12" text-anchor="middle" fill="#5B6385">srv-01</text><path class="pnd-l" stroke="#7C849C" stroke-width="3" d="M190 184h26" /><ellipse fill="#2FBF8A" cx="203" cy="215" rx="42" ry="6" /><path class="pnd-l" stroke="#27A677" stroke-width="3" d="M176 212l-3 -9M182 212l1 -8M226 212l4 -9" /><g class="pnd-post-mortem-0"><g transform="translate(203 122)"><circle fill="#fff" cx="0" cy="0" r="5" stroke="#A9B5DA" stroke-width="1.5"/><ellipse fill="none" cx="0" cy="-13" rx="9" ry="3" stroke="#FFC93D" stroke-width="2.5"/><path fill="#fff" d="M-5 1q-9 -8 -13 0q6 5 13 3zM5 1q9 -8 13 0q-6 5 -13 3z" stroke="#A9B5DA" stroke-width="1.5"/></g></g></g>
+</g>
+</svg>

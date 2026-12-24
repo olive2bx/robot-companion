@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pnd companion" data-state="trophee" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Panda champion">
+<style>
+.pnd{--shell:var(--pnd-shell,#FAFAF6);--shade:var(--pnd-shade,#AEB8CC);--main:var(--pnd-main,#3D4256);--ink:var(--pnd-ink,#262A36);--limb:var(--pnd-limb,#5B6A97);--screen:var(--pnd-screen,#1E2943);--glow:var(--pnd-glow,#7DF3E1);--accent:var(--pnd-accent,#FF6B5E);--prop:var(--pnd-prop,#7F8FD0);overflow:visible}
+.pnd g,.pnd path,.pnd rect,.pnd circle,.pnd ellipse{transform-box:view-box}
+.pnd-shell{fill:var(--shell)}.pnd-shade{fill:var(--shade)}.pnd-limb{fill:var(--limb)}.pnd-screen{fill:var(--screen)}.pnd-glow{fill:var(--glow)}.pnd-accent{fill:var(--accent)}.pnd-prop-f{fill:var(--prop)}.pnd-light{fill:#FFF6E3}
+.pnd-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pnd-l-limb{stroke:var(--limb)}.pnd-l-glow{stroke:var(--glow)}.pnd-l-prop{stroke:var(--prop)}.pnd-l-accent{stroke:var(--accent)}
+.pnd-pose,.pnd-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.pnd-sw{opacity:0}
+.pnd-a-hop,.pnd-shadow{transition:transform .45s}
+.pnd-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.pnd-bras{stroke:#3D4256;stroke-width:13}.pnd-hand{stroke:#6C748C}.pnd-clair{fill:#fff}.pnd-l-clair{stroke:#fff}.pnd-ink{fill:var(--ink)}.pnd-l-ink{stroke:var(--ink)}.pnd-dore{fill:#FFC93D}.pnd-o-fr{transform-origin:148px 214px}
+.pnd-o-torso,.pnd-p-torso{transform-origin:120px 198px}.pnd-o-head{transform-origin:120px 134px}.pnd-o-ant{transform-origin:92px 190px}
+.pnd-o-al{transform-origin:84px 150px}.pnd-o-ar{transform-origin:156px 150px}.pnd-o-eyes{transform-origin:120px 93px}
+.pnd-o-fl{transform-origin:92px 214px}.pnd-o-shadow{transform-origin:120px 217px}.pnd-o-bulb{transform-origin:130px 27px}
+.pnd-o-mouth{transform-origin:120px 111px}.pnd-o-gear{transform-origin:38px 62px}.pnd-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.pnd *{animation:none!important;transition:none!important}}
+.pnd[data-state="trophee"] .pnd-e-star,.pnd[data-state="trophee"] .pnd-m-laugh,.pnd[data-state="trophee"] .pnd-x-trophee{opacity:1}
+.pnd[data-state="trophee"] .pnd-a-hop,.pnd[data-state="trophee"] .pnd-shadow{transform:translateX(-12px)}
+.pnd[data-state="trophee"] .pnd-p-ar{transform:rotate(-85.7deg) scale(0.91)}
+.pnd[data-state="trophee"] .pnd-p-al{transform:rotate(81.8deg) scale(0.77)}
+.pnd[data-state="trophee"] .pnd-a-hop{animation:pnd-k-my 0.8s ease-in-out infinite both;--a:0px;--b:-8px}
+.pnd[data-state="trophee"] .pnd-a-head{animation:pnd-k-rot 0.8s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.pnd[data-state="trophee"] .pnd-a-torso{animation:pnd-breathe 2.8s ease-in-out infinite both}
+.pnd[data-state="trophee"] .pnd-a-ant{animation:pnd-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.pnd[data-state="trophee"] .pnd-trophee-0{animation:pnd-k-fall 2.4s linear infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-1{animation:pnd-k-fall 2.4s linear -0.9s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-2{animation:pnd-k-fall 2.4s linear -1.6s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-3{animation:pnd-k-fall 2.4s linear -2.1s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-4{animation:pnd-k-fall 2.4s linear -0.4s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-5{animation:pnd-k-fall 2.4s linear -1.3s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-6{animation:pnd-k-fall 2.4s linear -1.9s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-7{animation:pnd-k-fall 2.4s linear -0.7s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-8{animation:pnd-k-fall 2.4s linear -1.1s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-trophee-9{animation:pnd-k-fall 2.4s linear -2.2s infinite both;--a:8px;--b:205px}
+.pnd[data-state="trophee"] .pnd-a-ar{animation:pnd-k-rot 0.8s ease-in-out infinite both;--a:-8deg;--b:8deg}
+.pnd[data-state="trophee"] .pnd-a-al{animation:pnd-k-rot 0.8s ease-in-out infinite both;--a:10deg;--b:-10deg}
+@keyframes pnd-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes pnd-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+@keyframes pnd-k-fall{0%{transform:translateY(-10px);opacity:0}10%,85%{opacity:1}to{transform:translate(var(--a),var(--b)) rotate(500deg);opacity:0}}
+@keyframes pnd-breathe{50%{transform:scale(1.015,.98)}}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="pnd-shadow pnd-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="pnd-a-hop">
+<g class="pnd-l" stroke="#3D4256" stroke-width="13"><path class="pnd-a-ll" d="M105 190v14"/><path class="pnd-a-lr" d="M135 190v14"/></g>
+<g class="pnd-pose pnd-p-torso"><g class="pnd-a-torso pnd-o-torso">
+<g class="pnd-pose pnd-p-ant pnd-o-ant"><g class="pnd-a-ant pnd-o-ant"><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="80" cy="184" r="12"/></g></g>
+<rect class="pnd-shade" x="82" y="130" width="76" height="68" rx="28" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<path fill="#3D4256" d="M109 130h22a27 27 0 0 1 27 27v3Q120 146 82 160v-3a27 27 0 0 1 27-27z"/><path fill="#2FB3A3" stroke="#1F8377" stroke-width="2" stroke-linejoin="round" d="M88 135Q120 149 152 135L148 145L122 168Q120 170 118 168L92 145z"/><path fill="#DFF5EF" d="M120 159q-9 -5 -5 -13q8 3 5 13zM121 159q9 -4 6 -12q-8 2 -6 12z"/>
+<g class="pnd-pose pnd-p-head pnd-o-head"><g class="pnd-a-head pnd-o-head">
+<g class="pnd-pose pnd-ears"><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="73" cy="57" r="16"/><circle fill="#3D4256" stroke="#6C748C" stroke-width="2.5" cx="167" cy="57" r="16"/><circle fill="#6C748C" cx="74" cy="58" r="7.5"/><circle fill="#6C748C" cx="166" cy="58" r="7.5"/></g>
+<rect class="pnd-shade" x="62" y="54" width="116" height="80" rx="39" stroke="var(--shade)" stroke-width="3.5"/>
+<path class="pnd-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<g class="pnd-a-nez"><ellipse fill="#3D4256" cx="97" cy="93" rx="17" ry="20" transform="rotate(24 97 93)"/><ellipse fill="#3D4256" cx="143" cy="93" rx="17" ry="20" transform="rotate(-24 143 93)"/><ellipse fill="#fff" cx="120" cy="111" rx="18" ry="12"/><ellipse class="pnd-ink" cx="120" cy="102" rx="7" ry="4.8"/><ellipse fill="#fff" opacity=".55" cx="118" cy="100.5" rx="2.2" ry="1.3"/></g>
+<g class="pnd-pose pnd-p-eyes pnd-o-eyes"><g class="pnd-a-look"><g class="pnd-a-blink pnd-o-eyes"><g class="pnd-sw pnd-e-star pnd-clair"><path transform="translate(99 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/><path transform="translate(141 93)" d="M0 -13L3.8 -4.5L13 -3.8L6 2.2L8 11.5L0 6.5L-8 11.5L-6 2.2L-13 -3.8L-3.8 -4.5Z"/></g></g></g></g>
+<g class="pnd-a-mouth pnd-o-mouth"><g transform="translate(0 0)"><g class="pnd-sw pnd-m-laugh"><path class="pnd-light" d="M104 100h32a16 16 0 0 1-32 0z"/><path fill="#B23A48" d="M108.5 109a11.5 8 0 0 1 23 0a16 16 0 0 1-23 0z"/></g></g></g><g class="pnd-a-nez"></g>
+</g></g>
+<g class="pnd-pose pnd-p-al pnd-o-al"><g class="pnd-a-al pnd-o-al"><path class="pnd-l pnd-bras" d="M84 150L68 180"/><circle class="pnd-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="pnd-pose pnd-p-ar pnd-o-ar"><g class="pnd-a-ar pnd-o-ar"><path class="pnd-l pnd-bras" d="M156 150L172 180"/><g class="pnd-sw pnd-x-trophee"><g transform="translate(174 184) rotate(85.7) scale(1.10)"><g transform="translate(0 -4) scale(.68) translate(-120 -208)"><path class="pnd-l" stroke="#FFC93D" stroke-width="5.5" d="M94 162h-10q0 22 18 22M146 162h10q0 22 -18 22" /><path fill="#FFC93D" d="M94 154h52q2 34 -26 38q-28 -4 -26 -38z" stroke="#EE9328" stroke-width="2.5"/><rect fill="#EE9328" x="115" y="190" width="10" height="9" rx="0" /><rect fill="#8A5A3C" x="100" y="198" width="40" height="10" rx="3" /><g transform="translate(120 170) scale(0.8)"><path fill="#fff" stroke="#EE9328" stroke-width="1.5" stroke-linejoin="round" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z"/></g></g></g></g><circle class="pnd-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="pnd-pose pnd-p-fl"><g class="pnd-a-fl pnd-o-fl"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M99 210v4M107 210v4"/></g></g>
+<g class="pnd-pose pnd-p-fr"><g class="pnd-a-fr pnd-o-fr"><rect fill="#3D4256" stroke="#6C748C" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="pnd-l" stroke="#6C748C" stroke-width="2" d="M133 210v4M141 210v4"/></g></g>
+</g>
+<g class="pnd-sw pnd-x-trophee"><g transform="translate(14 0)"><g class="pnd-trophee-0"><rect class="pnd-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(34 0)"><g class="pnd-trophee-1"><rect class="pnd-glow" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(52 0)"><g class="pnd-trophee-2"><rect class="pnd-prop-f" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(24 0)"><g class="pnd-trophee-3"><rect class="pnd-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(188 0)"><g class="pnd-trophee-4"><rect class="pnd-glow" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(206 0)"><g class="pnd-trophee-5"><rect class="pnd-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(222 0)"><g class="pnd-trophee-6"><rect class="pnd-prop-f" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(226 0)"><g class="pnd-trophee-7"><rect class="pnd-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(74 0)"><g class="pnd-trophee-8"><rect class="pnd-shell" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g><g transform="translate(166 0)"><g class="pnd-trophee-9"><rect class="pnd-accent" x="-4" y="-2.5" width="8" height="5" rx="1.5" /></g></g></g>
+</g>
+</svg>
