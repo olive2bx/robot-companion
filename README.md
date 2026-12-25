@@ -73,7 +73,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 900 Ko). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 1,2 Mo). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -101,6 +101,17 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Nettoyer | `nettoyer` | passe le balai |
 | Bain | `bain` | mousse, canard et bonnet |
 | Brosse à dents | `brosser-dents` | mousse et sourire éclatant |
+| Douche | `douche` | le concert du matin |
+| Lessive | `lessive` | il manquera une chaussette |
+| Repasser | `repasser` | un pli de fait, deux de défaits |
+| Vaisselle | `vaisselle` | qui essuie, au fait ? |
+| Aspirateur | `aspirateur` | il a mangé une chaussette |
+| Faire les courses | `courses` | juste du lait, avait-il dit |
+| Se coiffer | `se-coiffer` | une mèche résiste |
+| Se regarder | `miroir` | oh, bonjour toi |
+| Bricoler | `bricoler` | il reste toujours une vis |
+| Canapé | `canape` | encore un épisode |
+| Faire sa valise | `valise` | si on s'assoit dessus, ça passe |
 
 ### Émotions
 
@@ -122,6 +133,14 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Cool | `cool` | lunettes de soleil, bras croisés |
 | Câlin | `calin` | ouvre grand les bras |
 | Bisou | `bisou` | souffle un cœur |
+| Soulagé | `soulage` | ouf… |
+| Gêné | `gene` | petit rire, grosse goutte |
+| Déterminé | `determine` | cette fois, c'est la bonne |
+| Concentré | `concentre` | ne pas déranger |
+| Épuisé | `epuise` | plus une goutte d'énergie |
+| Sceptique | `sceptique` | mouais… |
+| Curieux | `curieux` | c'est quoi, ça ? |
+| Impatient | `impatient` | ça vient ? |
 
 ### Gestes et réactions
 
@@ -144,6 +163,9 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Dab | `dab` | bras tendus, tête baissée |
 | Tope là | `tope-la` | high five |
 | Victoire | `victoire` | double V de la victoire |
+| Clin d'œil | `clin-oeil` | entre nous |
+| Compter | `compter` | un, deux, trois… |
+| Croiser les doigts | `croiser-les-doigts` | pourvu que ça passe |
 
 ### Présentation
 
@@ -270,6 +292,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Heisenbug | `heisenbug` | il file dès qu'on le regarde |
 | Complexité | `complexite` | celle-là, il vaut mieux l'éviter |
 | Accessibilité | `accessibilite` | utilisable par tout le monde |
+| Regrouper les commits | `squash` | douze « wip » deviennent un seul commit |
+| Cueillir un commit | `cherry-pick` | juste celui-là, merci |
+| Remiser | `stash` | ni vu ni connu |
+| Forker un projet | `fork` | une copie, trois chemins |
+| Sous-modules | `sous-modules` | un dépôt dans un dépôt dans un dépôt |
+| Test instable | `test-instable` | vert, rouge, vert… on relance ? |
+| Doublure de test | `mock` | je suis tout à fait la vraie API |
+| Encodage | `encodage` | les accents ont mal voyagé |
+| Fuseaux horaires | `fuseaux` | quelle heure est-il chez eux ? |
 
 ### DevOps et infrastructure
 
@@ -309,6 +340,13 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Processus zombie | `zombie` | il refuse de mourir |
 | Fuite de mémoire | `fuite-memoire` | les octets s'échappent goutte à goutte |
 | /dev/null | `dev-null` | tout ce qui entre disparaît |
+| Réconciliation | `reconciliation` | il en manque un ? Il revient |
+| Side-car | `sidecar` | un petit compagnon collé au grand |
+| Vider un nœud | `vider-noeud` | tout le monde déménage avant la maintenance |
+| Sonde de santé | `sonde-sante` | respirez… ne respirez plus |
+| Disjoncteur | `disjoncteur` | on coupe avant que tout saute |
+| Réessayer | `reessayer` | raté, raté… réussi |
+| Test de charge | `test-charge` | encore, encore, encore |
 
 ### Intelligence artificielle
 
@@ -345,6 +383,9 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Boîte noire | `boite-noire` | ça marche, mais comment ? |
 | IA locale | `ia-locale` | elle tourne à la maison, sans nuage |
 | Coder au feeling | `vibe-coding` | casque sur les oreilles, le code s'écrit tout seul |
+| Distiller un modèle | `distillation` | l'essentiel du grand, dans un petit |
+| Apprentissage par récompense | `recompense` | bien joué, un biscuit ! |
+| Résumer | `resumer` | douze pages en trois lignes |
 
 ### Données
 
@@ -357,6 +398,10 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Filtrer | `filtrer` | entonnoir qui trie des données |
 | ETL | `etl` | du vrac entre, du propre ressort |
 | Big data | `big-data` | une montagne de données |
+| Partitionner | `partitionner` | A à H ici, le reste là |
+| Réplication | `repliquer` | trois copies valent mieux qu'une |
+| Transaction | `transaction` | les deux, ou rien du tout |
+| Lac de données | `lac-donnees` | tout y est… quelque part |
 
 ### Réseau, sécurité et matériel
 
@@ -394,6 +439,11 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Écrans multiples | `ecrans-multiples` | il en manque sûrement un |
 | Liaison satellite | `satellite` | la parabole accroche le signal |
 | Informatique quantique | `quantique` | ici et là à la fois |
+| Secret exposé | `fuite-secret` | la clé était dans le dépôt |
+| Pot de miel | `pot-de-miel` | venez, c'est grand ouvert… |
+| Moindre privilège | `moindre-privilege` | cette clé, et pas une de plus |
+| Maison connectée | `domotique` | lumière, volets, chauffage : tout répond |
+| Batterie faible | `batterie-faible` | plus que 2 %… |
 
 ### Équipe et design
 
@@ -411,6 +461,8 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Bandeau de cookies | `cookies` | accepter ? refuser ? grignoter ! |
 | Test anti-robot | `captcha` | moment de malaise |
 | Pixel art | `pixel-art` | un cœur, carré par carré |
+| Backlog | `backlog` | et un petit dernier par-dessus |
+| Rétrospective | `retro` | ce qui va, ce qu'on change |
 
 ### Métiers
 
@@ -425,6 +477,18 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Mineur | `mineur` | pioche, casque et cristaux |
 | Astronaute | `astronaute` | flotte en apesanteur |
 | Photographier | `photographier` | appareil photo et flash |
+| Facteur | `facteur` | une lettre pour vous ! |
+| Professeur | `professeur` | deux et deux font quatre |
+| Juge | `juge` | silence dans la salle ! |
+| Plombier | `plombier` | ça goutte encore un peu |
+| Électricien | `electricien` | le courant est revenu |
+| Coiffeur | `coiffeur` | on rafraîchit un peu ? |
+| Architecte | `architecte` | le plan est presque droit |
+| Journaliste | `journaliste` | une petite question ! |
+| Fermier | `fermier` | bonne récolte cette année |
+| Apiculteur | `apiculteur` | doucement, elles travaillent |
+| Archéologue | `archeologue` | un os ! Peut-être un très vieil os |
+| Boulanger | `boulanger` | tout juste sorties du four |
 
 ### Personnages et costumes
 
@@ -442,6 +506,13 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Vampire | `vampire` | cape, crocs et chauves-souris |
 | Chat | `chat` | oreilles, moustaches et pelote |
 | Fantôme | `fantome` | drap blanc, « bouh » |
+| Extraterrestre | `extraterrestre` | nous venons en paix |
+| Mousquetaire | `mousquetaire` | en garde, et avec panache |
+| Momie | `momie` | trois mille ans, et mal coiffé |
+| Pharaon | `pharaon` | la pyramide avance bien |
+| Licorne | `licorne` | une corne, des paillettes |
+| Dinosaure | `dinosaure` | un rugissement très poli |
+| Explorateur | `explorateur` | la jungle, à la machette |
 
 ### Sports
 
@@ -463,6 +534,16 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Hula-hoop | `hula-hoop` | cerceau autour de la taille |
 | Corde à sauter | `corde` | bondit en rythme |
 | Viser | `viser` | fléchette au centre de la cible |
+| Vélo | `velo` | ça monte un peu, là |
+| Trottinette | `trottinette` | cheveux au vent, enfin presque |
+| Patiner | `patiner` | une grande courbe sur la glace |
+| Escalade | `escalade` | la prise verte, puis la bleue |
+| Ping-pong | `ping-pong` | ping… pong… ping… |
+| Bowling | `bowling` | strike ! |
+| Baseball | `baseball` | elle est partie très loin |
+| Plongée | `plongee` | bonjour les poissons |
+| Karaté | `karate` | la planche n'a rien vu venir |
+| Planche à neige | `snowboard` | virage à gauche, poudreuse à droite |
 
 ### Musique et arts
 
@@ -478,6 +559,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Musique | `casque` | casque audio, égaliseur |
 | DJ | `dj` | platines et projecteurs |
 | Peindre | `peindre` | béret, palette et chevalet |
+| Violon | `violon` | une corde un peu sensible |
+| Accordéon | `accordeon` | une valse sur le trottoir |
+| Xylophone | `xylophone` | do, ré, mi… oups |
+| Saxophone | `saxophone` | du jazz, tard le soir |
+| Chef d'orchestre | `chef-orchestre` | et… tous ensemble ! |
+| Poterie | `poterie` | ça devait être un bol |
+| Théâtre | `theatre` | tantôt rire, tantôt pleurer |
+| Origami | `origami` | un pli, puis un autre |
+| Coudre | `coudre` | un point à la fois |
 
 ### Loisirs
 
@@ -493,6 +583,14 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Bulles | `bulles` | bulles de savon |
 | Puzzle | `puzzle` | les deux pièces s'emboîtent |
 | Échecs | `echecs` | avance sa dame, mûrement réfléchie |
+| Yoyo | `yoyo` | descend, remonte, recommence |
+| Observer les étoiles | `telescope` | celle-là n'est pas sur la carte |
+| Jouer aux cartes | `cartes` | visage impassible… ou presque |
+| Marionnettes | `marionnettes` | tout tient à un fil |
+| Balançoire | `balancoire` | plus haut ! |
+| Billard | `billard` | la huit dans le coin… en théorie |
+| Petit train | `petit-train` | tchou tchou, il fait le tour |
+| Lancer les dés | `des` | un double six, s'il vous plaît |
 
 ### Gourmandises
 
@@ -505,6 +603,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Sushi | `sushi` | baguettes et plateau |
 | Soupe | `soupe` | bol fumant et cuillère |
 | Biscuit | `biscuit` | croque et fait des miettes |
+| Hamburger | `hamburger` | plus haut que la bouche |
+| Pastèque | `pasteque` | et on compte les pépins |
+| Barbe à papa | `barbe-a-papa` | un nuage, mais en sucre |
+| Chocolat chaud | `chocolat-chaud` | avec trois guimauves, minimum |
+| Beigne | `donut` | le trou ne compte pas |
+| Sucette | `sucette` | elle durera bien l'après-midi |
+| Poutine | `poutine` | frites, fromage en grains, sauce brune |
+| Taco | `taco` | penche la tête, pas le taco |
+| Œuf au plat | `oeuf-au-plat` | et hop, côté soleil |
 
 ### Nature et météo
 
@@ -519,6 +626,15 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Orage | `orage` | éclair et gros nuage |
 | Arc-en-ciel | `arc-en-ciel` | l'arc se dessine derrière lui |
 | Bonhomme de neige | `bonhomme-neige` | termine son bonhomme |
+| Étoile filante | `etoile-filante` | vite, un vœu ! |
+| Pelleter la neige | `pelleter` | il en retombe déjà |
+| Tornade | `tornade` | accroche-toi ! |
+| Planter un arbre | `planter` | rendez-vous dans vingt ans |
+| Bouquet | `bouquet` | c'est pour toi |
+| Champignons | `champignons` | celui-là, on le laisse |
+| Feuilles mortes | `feuilles-mortes` | elles choisissent toujours la terrasse |
+| Volcan | `volcan` | il ronfle un peu fort |
+| Recycler | `recycler` | le verre avec le verre |
 
 ### Voyages
 
@@ -533,6 +649,13 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Parachute | `parachute` | descend doucement |
 | Train | `train` | locomotive qui fume |
 | Randonnée | `randonnee` | sac à dos, bâton et montagnes |
+| Moto | `moto` | le vent, la route, le phare |
+| Sous-marin | `sous-marin` | tout au fond, il y a un câble |
+| Montagnes russes | `montagnes-russes` | les mains en l'air ! |
+| Hamac | `hamac` | la réunion ? Quelle réunion ? |
+| Tapis volant | `tapis-volant` | prochaine escale : la lune |
+| Boussole | `boussole` | le nord est… par là-bas |
+| Fusée | `fusee` | cinq, quatre, trois… oups, déjà |
 
 ### Fêtes
 
@@ -546,11 +669,20 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Trophée | `trophee` | brandit sa coupe |
 | Trinquer | `trinquer` | lève son verre pétillant |
 | Feu d'artifice | `feu-artifice` | bouquets colorés |
+| Ouvrir un cadeau | `cadeau` | ce n'est pas une chaussette ! |
+| Pâques | `paques` | ils sont cachés… pas très bien |
+| Saint-Valentin | `saint-valentin` | une lettre, un ballon, un cœur qui bat |
+| Poisson d'avril | `poisson-avril` | pourquoi tout le monde rit ? |
+| Nouvel An | `nouvel-an` | cinq, quatre, trois… bonne année ! |
+| Piñata | `pinata` | un peu plus à droite… non, l'autre droite |
+| Traîneau | `traineau` | livraison en cours |
 
 ### Exclusivités
 
 | Action | `data-state` | Description |
 | --- | --- | --- |
+| Danse du robot | `danse-robot` | des gestes carrés, évidemment (robot seulement) |
+| Poisson rouge | `poisson-rouge` | il regarde, c'est tout. Promis (chat seulement) |
 | Faire ses griffes | `griffer` | s'attaque au griffoir (chat seulement) |
 | Dans le carton | `carton` | surgit de sa boîte préférée (chat seulement) |
 | Pelote de laine | `pelote` | patte levée, la pelote roule (chat seulement) |

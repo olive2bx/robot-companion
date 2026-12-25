@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="rbt companion" data-state="plongee" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Robot plongeur">
+<style>
+.rbt{--shell:var(--rbt-shell,#FFB43D);--shade:var(--rbt-shade,#EE9328);--limb:var(--rbt-limb,#5B6A97);--screen:var(--rbt-screen,#1E2943);--glow:var(--rbt-glow,#7DF3E1);--accent:var(--rbt-accent,#FF6B5E);--prop:var(--rbt-prop,#7F8FD0);overflow:visible}
+.rbt g,.rbt path,.rbt rect,.rbt circle,.rbt ellipse{transform-box:view-box}
+.rbt-shell{fill:var(--shell)}.rbt-shade{fill:var(--shade)}.rbt-limb{fill:var(--limb)}.rbt-screen{fill:var(--screen)}.rbt-glow{fill:var(--glow)}.rbt-accent{fill:var(--accent)}.rbt-prop-f{fill:var(--prop)}.rbt-light{fill:#FFF6E3}
+.rbt-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rbt-l-limb{stroke:var(--limb)}.rbt-l-glow{stroke:var(--glow)}.rbt-l-prop{stroke:var(--prop)}.rbt-l-accent{stroke:var(--accent)}
+.rbt-pose,.rbt-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.rbt-sw{opacity:0}
+.rbt-a-hop,.rbt-shadow{transition:transform .45s}
+.rbt-hand{fill:var(--shell);stroke:var(--shade);stroke-width:2}.rbt-o-fr{transform-origin:148px 214px}
+.rbt-o-torso,.rbt-p-torso{transform-origin:120px 198px}.rbt-o-head{transform-origin:120px 134px}.rbt-o-ant{transform-origin:120px 56px}
+.rbt-o-al{transform-origin:84px 150px}.rbt-o-ar{transform-origin:156px 150px}.rbt-o-eyes{transform-origin:120px 93px}
+.rbt-o-fl{transform-origin:92px 214px}.rbt-o-shadow{transform-origin:120px 217px}.rbt-o-bulb{transform-origin:130px 27px}
+.rbt-o-mouth{transform-origin:120px 111px}.rbt-o-gear{transform-origin:38px 62px}.rbt-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.rbt *{animation:none!important;transition:none!important}}
+.rbt[data-state="plongee"] .rbt-e-open,.rbt[data-state="plongee"] .rbt-m-o,.rbt[data-state="plongee"] .rbt-x-plongee{opacity:1}
+.rbt[data-state="plongee"] .rbt-p-ar{transform:rotate(-72.1deg) scale(0.9)}
+.rbt[data-state="plongee"] .rbt-p-al{transform:rotate(72.1deg) scale(0.9)}
+.rbt[data-state="plongee"] .rbt-a-hop{animation:rbt-k-my 3s ease-in-out infinite both;--a:-6px;--b:6px}
+.rbt[data-state="plongee"] .rbt-a-torso{animation:rbt-k-rot 3s ease-in-out infinite both;--a:-6deg;--b:6deg}
+.rbt[data-state="plongee"] .rbt-a-fl{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:-14deg;--b:14deg}
+.rbt[data-state="plongee"] .rbt-a-fr{animation:rbt-k-rot 0.8s ease-in-out infinite both;--a:14deg;--b:-14deg}
+.rbt[data-state="plongee"] .rbt-a-ant{animation:rbt-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.rbt[data-state="plongee"] .rbt-a-blink{animation:rbt-blink 3.4s linear infinite both}
+.rbt[data-state="plongee"] .rbt-plongee-0{animation:rbt-k-rot 2.4s ease-in-out infinite both;--a:-7deg;--b:7deg}
+.rbt[data-state="plongee"] .rbt-plongee-1{animation:rbt-k-rot 2.4s ease-in-out -0.6s infinite both;--a:-7deg;--b:7deg}
+.rbt[data-state="plongee"] .rbt-plongee-2{animation:rbt-k-rot 2.4s ease-in-out -0.3s infinite both;--a:-7deg;--b:7deg}
+.rbt[data-state="plongee"] .rbt-plongee-3{animation:rbt-k-drift 2.1s linear infinite both;--a:6px;--b:-40px}
+.rbt[data-state="plongee"] .rbt-plongee-4{animation:rbt-k-drift 2.1s linear -0.7s infinite both;--a:9px;--b:-40px}
+.rbt[data-state="plongee"] .rbt-plongee-5{animation:rbt-k-drift 2.1s linear -1.4s infinite both;--a:12px;--b:-40px}
+.rbt[data-state="plongee"] .rbt-plongee-6{animation:rbt-k-passe 5s linear infinite both;--a:-60px;--b:70px}
+.rbt[data-state="plongee"] .rbt-plongee-7{animation:rbt-k-mx 3s ease-in-out infinite both;--a:-8px;--b:10px}
+.rbt[data-state="plongee"] .rbt-shadow{opacity:0}
+.rbt[data-state="plongee"] .rbt-a-ar{animation:rbt-k-rot 1.5s ease-in-out infinite both;--a:-16deg;--b:14deg}
+.rbt[data-state="plongee"] .rbt-a-al{animation:rbt-k-rot 1.5s ease-in-out infinite both;--a:16deg;--b:-14deg}
+@keyframes rbt-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes rbt-k-mx{0%,to{transform:translateX(var(--a))}50%{transform:translateX(var(--b))}}
+@keyframes rbt-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+@keyframes rbt-k-drift{0%{transform:scale(.4);opacity:0}20%,65%{opacity:1}to{transform:translate(var(--a),var(--b)) scale(1.1);opacity:0}}
+@keyframes rbt-blink{0%,91%,to{transform:none}95%{transform:scaleY(.08)}}
+@keyframes rbt-k-passe{0%{transform:translateX(var(--a));opacity:0}15%,85%{opacity:1}to{transform:translateX(var(--b));opacity:0}}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="rbt-shadow rbt-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="rbt-sw rbt-x-plongee"><svg x="0" y="-14" width="240" height="240" viewBox="0 -14 240 240"><rect fill="#8FD3F2" x="-4" y="-14" width="250" height="240" rx="0" /><path fill="#E9D29B" d="M-4 206q30 -12 60 0t60 0t60 0t70 0V230H-4z" /><g transform="translate(26 204)"><g class="rbt-plongee-0"><path class="rbt-l" stroke="#2FBF8A" stroke-width="6" d="M0 0q-8 -14 0 -26t0 -24" /></g></g><g transform="translate(40 204)"><g class="rbt-plongee-1"><path class="rbt-l" stroke="#1E9468" stroke-width="6" d="M0 0q-8 -14 0 -26t0 -24" /></g></g><g transform="translate(214 204)"><g class="rbt-plongee-2"><path class="rbt-l" stroke="#F7A8B8" stroke-width="6" d="M0 0q-8 -14 0 -26t0 -24" /></g></g></svg></g><g class="rbt-a-hop">
+<g class="rbt-l rbt-l-limb" stroke-width="10"><path class="rbt-a-ll" d="M105 190v14"/><path class="rbt-a-lr" d="M135 190v14"/></g>
+<g class="rbt-pose rbt-p-torso"><g class="rbt-a-torso rbt-o-torso">
+<rect class="rbt-limb" x="108" y="122" width="24" height="20" rx="4"/>
+<rect class="rbt-shade" x="82" y="134" width="76" height="64" rx="27"/>
+<path class="rbt-shell" d="M109 134h22a27 27 0 0 1 27 27v4a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-4a27 27 0 0 1 27-27z"/>
+<rect class="rbt-light" x="103" y="152" width="34" height="26" rx="11"/><circle class="rbt-led rbt-accent" cx="120" cy="165" r="5.5"/>
+<g class="rbt-pose rbt-p-head rbt-o-head"><g class="rbt-a-head rbt-o-head">
+<g class="rbt-pose rbt-p-ant rbt-o-ant"><g class="rbt-a-ant rbt-o-ant"><path class="rbt-l rbt-l-limb" stroke-width="5" d="M120 58q-1-16 9-28"/><circle class="rbt-bulb rbt-accent rbt-o-bulb" cx="130" cy="27" r="8"/></g></g>
+<rect class="rbt-limb" x="52" y="80" width="22" height="28" rx="9"/><rect class="rbt-limb" x="166" y="80" width="22" height="28" rx="9"/>
+<rect class="rbt-shade" x="62" y="54" width="116" height="80" rx="35"/>
+<path class="rbt-shell" d="M97 54h46a35 35 0 0 1 35 35v4a35 35 0 0 1-35 35H97a35 35 0 0 1-35-35v-4a35 35 0 0 1 35-35z"/>
+<rect class="rbt-screen" x="74" y="67" width="92" height="54" rx="25"/>
+<g class="rbt-pose rbt-p-eyes rbt-o-eyes"><g class="rbt-a-look"><g class="rbt-a-blink rbt-o-eyes"><g class="rbt-sw rbt-e-open rbt-glow"><rect x="93" y="82" width="14" height="22" rx="7"/><rect x="133" y="82" width="14" height="22" rx="7"/></g></g></g></g>
+<g class="rbt-a-mouth rbt-o-mouth"><circle class="rbt-sw rbt-m-o rbt-glow" cx="120" cy="110" r="4"/></g><g class="rbt-sw rbt-x-plongee"><path fill="#4E9AD4" fill-opacity=".35" stroke="#FFC93D" stroke-width="6" d="M88 70h64a14 14 0 0 1 14 14v14a14 14 0 0 1 -14 14H88a14 14 0 0 1 -14 -14V84a14 14 0 0 1 14 -14z"/><path class="rbt-l" stroke="#E8702A" stroke-width="8" d="M170 112h12q8 0 8 -10V34" /></g>
+</g></g>
+<g class="rbt-pose rbt-p-al rbt-o-al"><g class="rbt-a-al rbt-o-al"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M84 150L68 180"/><circle class="rbt-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="rbt-pose rbt-p-ar rbt-o-ar"><g class="rbt-a-ar rbt-o-ar"><path class="rbt-l rbt-l-limb" stroke-width="11" d="M156 150L172 180"/><circle class="rbt-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="rbt-pose rbt-p-fl"><rect class="rbt-a-fl rbt-o-fl rbt-shade" x="89" y="199" width="28" height="17" rx="8.5"/></g>
+<g class="rbt-pose rbt-p-fr"><rect class="rbt-a-fr rbt-o-fr rbt-shade" x="123" y="199" width="28" height="17" rx="8.5"/></g>
+</g>
+<g class="rbt-sw rbt-x-plongee"><g transform="translate(192 30)"><g class="rbt-plongee-3"><circle fill="none" cx="0" cy="0" r="5" stroke="#fff" stroke-width="2.5"/></g></g><g transform="translate(192 30)"><g class="rbt-plongee-4"><circle fill="none" cx="0" cy="0" r="5" stroke="#fff" stroke-width="2.5"/></g></g><g transform="translate(192 30)"><g class="rbt-plongee-5"><circle fill="none" cx="0" cy="0" r="5" stroke="#fff" stroke-width="2.5"/></g></g><g transform="translate(40 60) scale(1.1)"><g class="rbt-plongee-6"><path fill="#E8702A" d="M-12 0q10 -11 22 0l8 -7v14l-8 -7q-12 11 -22 0z" /><circle class="rbt-screen" cx="-5" cy="-2" r="1.8" /></g></g><g transform="translate(206 176) scale(0.9)"><g class="rbt-plongee-7"><path fill="#9A6BE0" d="M-12 0q10 -11 22 0l8 -7v14l-8 -7q-12 11 -22 0z" /><circle class="rbt-screen" cx="-5" cy="-2" r="1.8" /></g></g></g>
+</g>
+</svg>
