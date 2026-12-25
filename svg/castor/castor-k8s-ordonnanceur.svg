@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cst companion" data-state="k8s-ordonnanceur" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Castor qui place les pods">
+<style>
+.cst{--shell:var(--cst-shell,#A66C40);--shade:var(--cst-shade,#7F4D29);--main:var(--cst-main,#5F3A21);--ink:var(--cst-ink,#2C1A10);--limb:var(--cst-limb,#5B6A97);--screen:var(--cst-screen,#1E2943);--glow:var(--cst-glow,#7DF3E1);--accent:var(--cst-accent,#FF6B5E);--prop:var(--cst-prop,#7F8FD0);overflow:visible}
+.cst g,.cst path,.cst rect,.cst circle,.cst ellipse{transform-box:view-box}
+.cst-shell{fill:var(--shell)}.cst-shade{fill:var(--shade)}.cst-limb{fill:var(--limb)}.cst-screen{fill:var(--screen)}.cst-glow{fill:var(--glow)}.cst-accent{fill:var(--accent)}.cst-prop-f{fill:var(--prop)}.cst-light{fill:#FFF6E3}
+.cst-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cst-l-limb{stroke:var(--limb)}.cst-l-glow{stroke:var(--glow)}.cst-l-prop{stroke:var(--prop)}.cst-l-accent{stroke:var(--accent)}
+.cst-pose,.cst-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.cst-sw{opacity:0}
+.cst-a-hop,.cst-shadow{transition:transform .45s}
+.cst-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.cst-bras{stroke:var(--shade);stroke-width:13}.cst-ink{fill:var(--ink)}.cst-l-ink{stroke:var(--ink)}.cst-dore{fill:#FFC93D}.cst-o-fr{transform-origin:148px 214px}
+.cst-o-torso,.cst-p-torso{transform-origin:120px 198px}.cst-o-head{transform-origin:120px 134px}.cst-o-ant{transform-origin:92px 190px}
+.cst-o-al{transform-origin:84px 150px}.cst-o-ar{transform-origin:156px 150px}.cst-o-eyes{transform-origin:120px 93px}
+.cst-o-fl{transform-origin:92px 214px}.cst-o-shadow{transform-origin:120px 217px}.cst-o-bulb{transform-origin:130px 27px}
+.cst-o-mouth{transform-origin:120px 111px}.cst-o-gear{transform-origin:38px 62px}.cst-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.cst *{animation:none!important;transition:none!important}}
+.cst[data-state="k8s-ordonnanceur"] .cst-e-open,.cst[data-state="k8s-ordonnanceur"] .cst-m-tongue,.cst[data-state="k8s-ordonnanceur"] .cst-x-k8s-ordonnanceur{opacity:1}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-hop,.cst[data-state="k8s-ordonnanceur"] .cst-shadow{transform:translateX(-38px)}
+.cst[data-state="k8s-ordonnanceur"] .cst-p-ar{transform:rotate(-62.1deg) scale(0.68)}
+.cst[data-state="k8s-ordonnanceur"] .cst-p-al{transform:rotate(10.3deg) scale(0.93)}
+.cst[data-state="k8s-ordonnanceur"] .cst-p-eyes{transform:translateX(6px)}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-head{animation:cst-k-rot 2.8s ease-in-out infinite both;--a:-3deg;--b:4deg}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-look{animation:cst-k-my 3s ease-in-out infinite both;--a:-6px;--b:5px}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-torso{animation:cst-breathe 2.8s ease-in-out infinite both}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-ant{animation:cst-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-blink{animation:cst-blink 3.4s linear infinite both}
+.cst[data-state="k8s-ordonnanceur"] .cst-k8s-ordonnanceur-0{animation:cst-k-dy 3s ease-in-out infinite both;--a:-96px;--b:14px}
+.cst[data-state="k8s-ordonnanceur"] .cst-a-ar{animation:cst-k-rot 1.8s ease-in-out infinite both;--a:-9deg;--b:9deg}
+@keyframes cst-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes cst-k-my{0%,to{transform:translateY(var(--a))}50%{transform:translateY(var(--b))}}
+@keyframes cst-breathe{50%{transform:scale(1.015,.98)}}
+@keyframes cst-blink{0%,91%,to{transform:none}95%{transform:scaleY(.08)}}
+@keyframes cst-k-dy{0%{transform:translateY(var(--a))}70%,92%{transform:translateY(var(--b))}to{transform:translateY(var(--a))}}
+.cst[data-state="k8s-ordonnanceur"] .cst-p-ant{transform:scale(.72)}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="cst-shadow cst-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="cst-a-hop">
+<g class="cst-l" stroke="var(--shade)" stroke-width="13"><path class="cst-a-ll" d="M105 190v14"/><path class="cst-a-lr" d="M135 190v14"/></g>
+<g class="cst-pose cst-p-torso"><g class="cst-a-torso cst-o-torso">
+<g class="cst-pose cst-p-ant cst-o-ant"><g class="cst-a-ant cst-o-ant"><g transform="rotate(16 92 188)"><rect fill="#5F3A21" stroke="#432715" stroke-width="2.5" x="18" y="170" width="66" height="34" rx="17"/><path class="cst-l" stroke="#8A5F3F" stroke-width="2" d="M30 176l22 24M44 172l24 28M60 172l18 22M28 192l16 -18M38 200l26 -28M56 202l22 -24"/><rect fill="var(--shade)" x="76" y="178" width="22" height="18" rx="8"/></g></g></g>
+<rect class="cst-shade" x="82" y="130" width="76" height="68" rx="28"/>
+<path class="cst-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<ellipse fill="#E0B184" cx="120" cy="169" rx="24" ry="24"/>
+<g class="cst-pose cst-p-head cst-o-head"><g class="cst-a-head cst-o-head">
+<g class="cst-pose cst-ears"><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="76" cy="56" r="14"/><circle fill="var(--shell)" stroke="var(--shade)" stroke-width="3" cx="164" cy="56" r="14"/><circle fill="#D79A7A" cx="75" cy="55" r="7"/><circle fill="#D79A7A" cx="165" cy="55" r="7"/></g>
+<rect class="cst-shade" x="62" y="54" width="116" height="80" rx="39"/>
+<path class="cst-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<path class="cst-l" stroke="var(--shade)" stroke-width="4.5" d="M112 57q2 -9 -2 -14M120 56V40M128 57q-2 -9 3 -14"/><g class="cst-a-nez"><ellipse fill="#E0B184" cx="104" cy="112" rx="21" ry="14"/><ellipse fill="#E0B184" cx="136" cy="112" rx="21" ry="14"/><ellipse class="cst-ink" cx="120" cy="99" rx="8.5" ry="5.8"/><ellipse fill="#fff" opacity=".6" cx="117.5" cy="97" rx="2.5" ry="1.5"/><g fill="var(--shade)"><circle cx="95" cy="111" r="1.7"/><circle cx="101" cy="115" r="1.7"/><circle cx="145" cy="111" r="1.7"/><circle cx="139" cy="115" r="1.7"/></g></g>
+<g class="cst-pose cst-p-eyes cst-o-eyes"><g class="cst-a-look"><g class="cst-a-blink cst-o-eyes"><g class="cst-sw cst-e-open"><ellipse cx="100" cy="93" rx="7.5" ry="10" fill="var(--ink)"/><circle cx="97.5" cy="89.0" r="2.8" fill="#fff"/><ellipse cx="140" cy="93" rx="7.5" ry="10" fill="var(--ink)"/><circle cx="137.5" cy="89.0" r="2.8" fill="#fff"/></g></g></g></g>
+<g class="cst-a-mouth cst-o-mouth"><g transform="translate(-66 -27.8) scale(1.55 1.25)"><g class="cst-sw cst-m-tongue"><path class="cst-l cst-l-ink" stroke-width="3.5" d="M111 106q9 6 18 0"/><path fill="#B23A48" d="M119 109.5h9v4a4.5 4.5 0 0 1 -9 0z"/></g></g></g><g class="cst-a-nez"><path fill="#fff" stroke="#C9AE8C" stroke-width="1.3" stroke-linejoin="round" d="M114.5 110h5.5v9.5q-4.5 1 -5.5 -1.5zM120 110h5.5v8q-1 2.5 -5.5 1.5z"/></g>
+</g></g>
+<g class="cst-pose cst-p-al cst-o-al"><g class="cst-a-al cst-o-al"><path class="cst-l cst-bras" d="M84 150L68 180"/><circle class="cst-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="cst-pose cst-p-ar cst-o-ar"><g class="cst-a-ar cst-o-ar"><path class="cst-l cst-bras" d="M156 150L172 180"/><circle class="cst-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="cst-pose cst-p-fl"><g class="cst-a-fl cst-o-fl"><rect fill="#5F3A21" stroke="var(--shade)" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="cst-l" stroke="#3E2413" stroke-width="2" d="M99 209v5M107 209v5"/></g></g>
+<g class="cst-pose cst-p-fr"><g class="cst-a-fr cst-o-fr"><rect fill="#5F3A21" stroke="var(--shade)" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="cst-l" stroke="#3E2413" stroke-width="2" d="M133 209v5M141 209v5"/></g></g>
+</g>
+<g class="cst-sw cst-x-k8s-ordonnanceur"><rect fill="none" x="160" y="150" width="36" height="64" rx="5" stroke="#8794C2" stroke-width="3.5"/><rect fill="none" x="202" y="150" width="36" height="64" rx="5" stroke="#8794C2" stroke-width="3.5"/><rect fill="#4E9AD4" x="164" y="192" width="28" height="18" rx="3" /><rect fill="#2FBF8A" x="206" y="170" width="28" height="40" rx="3" /><rect fill="#FFC93D" x="164" y="176" width="13" height="13" rx="3" /><g class="cst-k8s-ordonnanceur-0"><g transform="translate(178 164)"><rect class="cst-accent" x="-14" y="-9" width="28" height="18" rx="3" stroke="#fff" stroke-width="2"/></g></g></g>
+</g>
+</svg>

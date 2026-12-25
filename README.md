@@ -73,7 +73,7 @@ python3 tools/build.py
 
 ### Fichier allégé
 
-`robot-complet.svg` contient toutes les actions (environ 1,2 Mo). Pour ne garder que celles de l'application :
+`robot-complet.svg` contient toutes les actions (environ 1,5 Mo). Pour ne garder que celles de l'application :
 
 ```sh
 python3 tools/build.py --seulement attendre,dormir,alarme
@@ -82,6 +82,8 @@ python3 tools/build.py --seulement attendre,dormir,alarme
 Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. Ajouter `--perso chat`, `castor`, `dragon`, `orignal` ou `panda` pour les autres personnages (`svg/chat/chat-leger.svg`, `svg/castor/castor-leger.svg`, `svg/dragon/dragon-leger.svg`, `svg/orignal/orignal-leger.svg`).
 
 ## Liste des actions
+
+Les animations Docker, Kubernetes, Azure et AWS citent le nom des services, qui appartiennent à leurs propriétaires. Aucun logo officiel n'est reproduit.
 
 <!-- actions -->
 
@@ -347,6 +349,126 @@ Le résultat est `svg/robot-leger.svg`, qui s'utilise comme le fichier complet. 
 | Disjoncteur | `disjoncteur` | on coupe avant que tout saute |
 | Réessayer | `reessayer` | raté, raté… réussi |
 | Test de charge | `test-charge` | encore, encore, encore |
+
+### Docker
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Image Docker | `docker-image` | une couche après l'autre |
+| Construire une image | `docker-build` | cuisson : quarante secondes, sans cache |
+| Dockerfile | `docker-dockerfile` | la recette de l'image |
+| Lancer un conteneur | `docker-run` | et il part en courant |
+| Arrêter un conteneur | `docker-stop` | dix secondes pour sortir proprement |
+| Entrer dans un conteneur | `docker-exec` | juste pour regarder, promis |
+| Docker Compose | `docker-compose` | web, api et base jouent ensemble |
+| Volume | `docker-volume` | le conteneur passe, les données restent |
+| Publier un port | `docker-port` | 8080 dehors, 80 dedans |
+| Réseau de conteneurs | `docker-reseau` | ils s'appellent par leur nom |
+| Registre d'images | `docker-registre` | chaque image à sa place, ou presque |
+| Pousser une image | `docker-push` | vers le registre, couche par couche |
+| Tirer une image | `docker-pull` | déjà là, déjà là, téléchargement… |
+| Étiqueter une image | `docker-tag` | v1.4.2, clair et net |
+| Le tag latest | `docker-latest` | laquelle, au juste ? |
+| Build multi-étapes | `docker-multi-etape` | on garde le binaire, pas l'atelier |
+| Cache des couches | `docker-couches-cache` | trois couches sur quatre déjà prêtes |
+| Faire le ménage | `docker-prune` | douze gigaoctets de libérés |
+| Image trop lourde | `docker-image-lourde` | qui a mis tout un système là-dedans ? |
+| Dockerignore | `docker-ignore` | ça, ça reste dehors |
+| Sans root | `docker-sans-root` | pas besoin d'être roi pour servir une page |
+| Scanner une image | `docker-scan` | deux critiques, douze moyennes |
+| Signer une image | `docker-signature` | authentique, cachet faisant foi |
+| Conteneur orphelin | `docker-orphelin` | personne ne se souvient de lui |
+| Image multi-architecture | `docker-multi-arch` | la même, pour les deux puces |
+
+### Kubernetes
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Pod | `k8s-pod` | deux conteneurs dans la même cosse |
+| Deployment | `k8s-deployment` | trois demandés, trois livrés |
+| Mise à l'échelle automatique | `k8s-autoscaling` | la charge monte, les pods aussi |
+| Service | `k8s-service` | une seule adresse, trois pods derrière |
+| Ingress | `k8s-ingress` | /api à gauche, /web à droite |
+| Namespace | `k8s-namespace` | chacun chez soi |
+| Nœud | `k8s-noeud` | encore une petite place ? |
+| Plan de contrôle | `k8s-plan-controle` | tout le trafic passe par elle |
+| etcd | `k8s-etcd` | s'il l'oublie, tout le monde oublie |
+| Ordonnanceur | `k8s-ordonnanceur` | ça rentre, si on tourne un peu |
+| ConfigMap | `k8s-configmap` | changer le réglage, pas l'image |
+| Secret Kubernetes | `k8s-secret` | encodé, pas chiffré… |
+| YAML sans fin | `k8s-yaml` | deux espaces, pas trois |
+| kubectl | `k8s-kubectl` | get pods, encore et encore |
+| CrashLoopBackOff | `k8s-crashloop` | tombé, relevé, tombé… |
+| ImagePullBackOff | `k8s-image-pull` | le nom est bon ? Vraiment ? |
+| OOMKilled | `k8s-oomkilled` | un peu trop gourmand en mémoire |
+| Pod en attente | `k8s-pending` | plus de place nulle part |
+| Pod évincé | `k8s-evince` | le nœud manquait d'air |
+| Mise à jour progressive | `k8s-mise-a-jour-continue` | personne ne remarque rien |
+| Chart Helm | `k8s-helm` | un seul coup de barre pour tout installer |
+| Opérateur | `k8s-operateur` | il s'en occupe jour et nuit |
+| Ressource personnalisée | `k8s-crd` | le cluster apprend un nouveau mot |
+| DaemonSet | `k8s-daemonset` | un petit gardien sur chaque machine |
+| StatefulSet | `k8s-statefulset` | chacun son numéro, chacun son disque |
+| CronJob | `k8s-cronjob` | trois heures du matin, pile |
+| Demande de volume | `k8s-pvc` | dix gigas, s'il vous plaît |
+| Politique réseau | `k8s-network-policy` | toi oui, toi non |
+| Contrôle d'accès RBAC | `k8s-rbac` | puis-je supprimer ? Non. |
+| Maillage de services | `k8s-service-mesh` | chaque appel passe par un petit filtre |
+| Taints et tolérances | `k8s-taint` | réservé à ceux qui supportent |
+| Affinité | `k8s-affinite` | toujours sur le même nœud |
+| Redirection de port | `k8s-port-forward` | le cluster, comme en local |
+| Mise à niveau du cluster | `k8s-version` | une version à la fois, en serrant les dents |
+| GitOps | `k8s-gitops` | le dépôt a toujours raison |
+
+### Azure
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| Portail Azure | `azure-portail` | un panneau en ouvre un autre, qui en ouvre un autre |
+| AKS | `azure-aks` | Kubernetes, le plan de contrôle en moins |
+| Azure Container Registry | `azure-acr` | la porte se lève, l'image sort |
+| Azure DevOps | `azure-devops` | tableau, dépôt, pipeline, livraison |
+| Entra ID | `azure-entra-id` | c'est bien vous, sur la photo ? |
+| Key Vault | `azure-key-vault` | secrets, clés, certificats : tout est là |
+| Azure Functions | `azure-functions` | elle dort, un événement, et hop |
+| Stockage Blob | `azure-blob` | il avale tous les fichiers |
+| Cosmos DB | `azure-cosmos-db` | répliqué dans toute la galaxie |
+| Bicep | `azure-bicep` | l'infrastructure en pleine forme |
+| Requête KQL | `azure-monitor-kql` | une barre verticale après l'autre |
+| Groupe de ressources | `azure-groupe-ressources` | supprimer le groupe, c'est tout supprimer |
+| Abonnements Azure | `azure-abonnement` | qui dépend de qui, et qui paie |
+| Azure Policy | `azure-policy` | pas d'étiquette, pas de création |
+| App Service | `azure-app-service` | le site est ouvert, entrez |
+| Service Bus | `azure-service-bus` | les messages montent, dans l'ordre |
+| Front Door | `azure-front-door` | le monde entier passe par ici |
+| Identité managée | `azure-identite-geree` | plus aucun secret à retenir |
+| Facture cloud | `azure-facture` | et ce n'est que la première page |
+| Régions jumelées | `azure-regions` | si l'une tousse, l'autre prend le relais |
+
+### AWS
+
+| Action | `data-state` | Description |
+| --- | --- | --- |
+| EC2 | `aws-ec2` | petite, moyenne ou déraisonnable ? |
+| S3 | `aws-s3` | onze neuf de durabilité |
+| Lambda | `aws-lambda` | elle vit trois cents millisecondes |
+| EKS | `aws-eks` | les nœuds arrivent, le cluster grandit |
+| Fargate | `aws-fargate` | aucun serveur en vue. Ils flottent. |
+| Politique IAM | `aws-iam` | autoriser peu, refuser le reste |
+| Endosser un rôle | `aws-role` | une casquette pour une heure |
+| VPC | `aws-vpc` | un jardin public, un jardin privé |
+| CloudWatch | `aws-cloudwatch` | il ne cligne presque jamais |
+| DynamoDB | `aws-dynamodb` | des millisecondes, même en plein pic |
+| SQS | `aws-sqs` | chacun son tour, sans se bousculer |
+| SNS | `aws-sns` | un message, trois destinataires |
+| Route 53 | `aws-route-53` | à cette adresse, tournez à droite |
+| CloudFormation | `aws-cloudformation` | CREATE_COMPLETE, enfin |
+| Instance Spot | `aws-spot` | pas chère, mais on peut la reprendre |
+| Glacier | `aws-glacier` | comptez quelques heures pour les revoir |
+| Bedrock | `aws-bedrock` | une fondation, et plusieurs modèles dessus |
+| Passerelle NAT | `aws-nat` | chaque gigaoctet laisse une pièce |
+| Zones de disponibilité | `aws-zones` | une zone tombe, les deux autres tiennent |
+| us-east-1 | `aws-us-east-1` | la moitié d'Internet vient d'éternuer |
 
 ### Intelligence artificielle
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ong companion" data-state="azure-monitor-kql" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Orignal qui interroge ses journaux">
+<style>
+.ong{--shell:var(--ong-shell,#8C6650);--shade:var(--ong-shade,#64463A);--main:var(--ong-main,#4A342B);--ink:var(--ong-ink,#2B1C17);--limb:var(--ong-limb,#5B6A97);--screen:var(--ong-screen,#1E2943);--glow:var(--ong-glow,#7DF3E1);--accent:var(--ong-accent,#FF6B5E);--prop:var(--ong-prop,#7F8FD0);overflow:visible}
+.ong g,.ong path,.ong rect,.ong circle,.ong ellipse{transform-box:view-box}
+.ong-shell{fill:var(--shell)}.ong-shade{fill:var(--shade)}.ong-limb{fill:var(--limb)}.ong-screen{fill:var(--screen)}.ong-glow{fill:var(--glow)}.ong-accent{fill:var(--accent)}.ong-prop-f{fill:var(--prop)}.ong-light{fill:#FFF6E3}
+.ong-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ong-l-limb{stroke:var(--limb)}.ong-l-glow{stroke:var(--glow)}.ong-l-prop{stroke:var(--prop)}.ong-l-accent{stroke:var(--accent)}
+.ong-pose,.ong-sw{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.ong-sw{opacity:0}
+.ong-a-hop,.ong-shadow{transition:transform .45s}
+.ong-hand{fill:var(--main);stroke:var(--shade);stroke-width:2}.ong-bras{stroke:var(--shade);stroke-width:13}.ong-ink{fill:var(--ink)}.ong-l-ink{stroke:var(--ink)}.ong-dore{fill:#FFC93D}.ong-o-fr{transform-origin:148px 214px}
+.ong-o-torso,.ong-p-torso{transform-origin:120px 198px}.ong-o-head{transform-origin:120px 134px}.ong-o-ant{transform-origin:92px 190px}
+.ong-o-al{transform-origin:84px 150px}.ong-o-ar{transform-origin:156px 150px}.ong-o-eyes{transform-origin:120px 93px}
+.ong-o-fl{transform-origin:92px 214px}.ong-o-shadow{transform-origin:120px 217px}.ong-o-bulb{transform-origin:130px 27px}
+.ong-o-mouth{transform-origin:120px 111px}.ong-o-gear{transform-origin:38px 62px}.ong-o-bubble{transform-origin:192px 70px}
+@media (prefers-reduced-motion:reduce){.ong *{animation:none!important;transition:none!important}}
+.ong[data-state="azure-monitor-kql"] .ong-e-open,.ong[data-state="azure-monitor-kql"] .ong-m-smile,.ong[data-state="azure-monitor-kql"] .ong-x-azure-monitor-kql{opacity:1}
+.ong[data-state="azure-monitor-kql"] .ong-a-hop,.ong[data-state="azure-monitor-kql"] .ong-shadow{transform:translateX(-36px)}
+.ong[data-state="azure-monitor-kql"] .ong-p-ar{transform:rotate(-81.8deg) scale(0.77)}
+.ong[data-state="azure-monitor-kql"] .ong-p-al{transform:rotate(8.4deg) scale(0.97)}
+.ong[data-state="azure-monitor-kql"] .ong-p-eyes{transform:translate(7px,-3px)}
+.ong[data-state="azure-monitor-kql"] .ong-a-torso{animation:ong-breathe 2.8s ease-in-out infinite both}
+.ong[data-state="azure-monitor-kql"] .ong-a-ant{animation:ong-k-rot 2.8s ease-in-out infinite both;--a:-4deg;--b:5deg}
+.ong[data-state="azure-monitor-kql"] .ong-a-blink{animation:ong-blink 3.4s linear infinite both}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-0{animation:ong-k-sx 4s ease-in-out infinite both;--a:0.03;--b:1;transform-origin:162px 48px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-1{animation:ong-k-sx 4s ease-in-out 0.3s infinite both;--a:0.03;--b:1;transform-origin:162px 60px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-2{animation:ong-k-eq 4s ease-in-out infinite both;--a:0.1;--b:1;transform-origin:170px 98px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-3{animation:ong-k-eq 4s ease-in-out -0.2s infinite both;--a:0.1;--b:1;transform-origin:183px 98px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-4{animation:ong-k-eq 4s ease-in-out -0.4s infinite both;--a:0.1;--b:1;transform-origin:196px 98px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-5{animation:ong-k-eq 4s ease-in-out -0.6000000000000001s infinite both;--a:0.1;--b:1;transform-origin:209px 98px}
+.ong[data-state="azure-monitor-kql"] .ong-azure-monitor-kql-6{animation:ong-k-eq 4s ease-in-out -0.8s infinite both;--a:0.1;--b:1;transform-origin:222px 98px}
+.ong[data-state="azure-monitor-kql"] .ong-a-ar{animation:ong-k-rot 2.4s ease-in-out infinite both;--a:6deg;--b:-8deg}
+@keyframes ong-k-rot{0%,to{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes ong-k-sx{0%,to{transform:scaleX(var(--a))}85%{transform:scaleX(var(--b))}}
+@keyframes ong-breathe{50%{transform:scale(1.015,.98)}}
+@keyframes ong-blink{0%,91%,to{transform:none}95%{transform:scaleY(.08)}}
+@keyframes ong-k-eq{0%,to{transform:scaleY(var(--a))}50%{transform:scaleY(var(--b))}}
+.ong[data-state="azure-monitor-kql"] .ong-p-ant{transform:rotate(24deg)}
+</style>
+<g transform="translate(0 14)">
+<ellipse class="ong-shadow ong-o-shadow" cx="120" cy="217" rx="54" ry="6" fill="#0B1230" opacity=".16"/>
+<g class="ong-a-hop">
+<g class="ong-l" stroke="var(--shade)" stroke-width="13"><path class="ong-a-ll" d="M105 190v14"/><path class="ong-a-lr" d="M135 190v14"/></g>
+<g class="ong-pose ong-p-torso"><g class="ong-a-torso ong-o-torso">
+<g class="ong-pose ong-p-ant ong-o-ant"><g class="ong-a-ant ong-o-ant"><path class="ong-l" stroke="var(--shade)" stroke-width="15" d="M94 184Q78 182 72 168"/><path class="ong-l" stroke="#D9BFA3" stroke-width="7" d="M80 179Q74 175 72 169"/></g></g>
+<rect class="ong-shade" x="82" y="130" width="76" height="68" rx="28"/>
+<path class="ong-shell" d="M109 130h22a27 27 0 0 1 27 27v9a27 27 0 0 1-27 27h-22a27 27 0 0 1-27-27v-9a27 27 0 0 1 27-27z"/>
+<ellipse fill="#D9BFA3" cx="120" cy="174" rx="21" ry="19"/><path fill="#D9483C" stroke="#A8332A" stroke-width="2" stroke-linejoin="round" d="M92 142l20 2l-3 30l-19 -3z"/><path fill="none" stroke="#33211C" stroke-opacity=".55" stroke-width="2.5" d="M98 144l-3 27M91 157l19 2"/><rect fill="#D9483C" stroke="#A8332A" stroke-width="2" x="83" y="130" width="74" height="17" rx="8"/><path fill="none" stroke="#33211C" stroke-opacity=".55" stroke-width="2.5" d="M100 131v15M120 131v15M140 131v15M85 140h70"/>
+<g class="ong-pose ong-p-head ong-o-head"><g class="ong-a-head ong-o-head">
+<g class="ong-pose ong-ears"><path fill="#E6C892" stroke="#B08A50" stroke-width="3" stroke-linejoin="round" d="M94 62Q84 53 72 53Q54 55 46 41Q39 28 42 11Q51 14 55 27Q54 12 62 1Q70 10 69 27Q73 12 83 7Q87 19 81 33Q91 29 98 35Q96 46 87 47Q98 50 104 60z M146 62 Q156 53 168 53 Q186 55 194 41 Q201 28 198 11 Q189 14 185 27 Q186 12 178 1 Q170 10 171 27 Q167 12 157 7 Q153 19 159 33 Q149 29 142 35 Q144 46 153 47 Q142 50 136 60 z"/></g><path fill="var(--shell)" stroke="var(--shade)" stroke-width="3" stroke-linejoin="round" d="M74 72Q50 58 36 74Q46 92 70 90zM166 72Q190 58 204 74Q194 92 170 90z"/><path fill="#D9A58C" d="M68 76Q54 68 44 75Q52 85 68 84zM172 76Q186 68 196 75Q188 85 172 84z"/>
+<rect class="ong-shade" x="62" y="54" width="116" height="80" rx="39"/>
+<path class="ong-shell" d="M101 54h38a39 39 0 0 1 39 38a39 37 0 0 1-39 38h-38a39 37 0 0 1-39-38a39 39 0 0 1 39-38z"/>
+<path fill="var(--shade)" d="M104 55Q112 72 120 62Q128 74 136 55Q120 50 104 55z"/><g class="ong-a-nez"><path fill="var(--shade)" d="M112 128h16q0 10 -8 16q-8 -6 -8 -16z"/><ellipse fill="#D9BFA3" cx="120" cy="112" rx="33" ry="20"/><ellipse class="ong-ink" cx="113" cy="104" rx="3.4" ry="2.5"/><ellipse class="ong-ink" cx="127" cy="104" rx="3.4" ry="2.5"/></g>
+<g class="ong-pose ong-p-eyes ong-o-eyes"><g class="ong-a-look"><g class="ong-a-blink ong-o-eyes"><g class="ong-sw ong-e-open"><ellipse cx="100" cy="93" rx="7.5" ry="10" fill="var(--ink)"/><circle cx="97.5" cy="89.0" r="2.8" fill="#fff"/><ellipse cx="140" cy="93" rx="7.5" ry="10" fill="var(--ink)"/><circle cx="137.5" cy="89.0" r="2.8" fill="#fff"/></g></g></g></g>
+<g class="ong-a-mouth ong-o-mouth"><g transform="translate(-42 -29) scale(1.35 1.3)"><path class="ong-sw ong-m-smile ong-l ong-l-ink" stroke-width="3.5" d="M114 109q6 5 12 0"/></g></g><g class="ong-a-nez"></g>
+</g></g>
+<g class="ong-pose ong-p-al ong-o-al"><g class="ong-a-al ong-o-al"><path class="ong-l ong-bras" d="M84 150L68 180"/><circle class="ong-hand" cx="66" cy="184" r="10"/></g></g>
+<g class="ong-pose ong-p-ar ong-o-ar"><g class="ong-a-ar ong-o-ar"><path class="ong-l ong-bras" d="M156 150L172 180"/><circle class="ong-hand" cx="174" cy="184" r="10"/></g></g>
+</g></g>
+<g class="ong-pose ong-p-fl"><g class="ong-a-fl ong-o-fl"><rect fill="#4A342B" stroke="var(--shade)" stroke-width="2" x="89" y="200" width="28" height="16" rx="8"/><path class="ong-l" stroke="#8C6650" stroke-width="2.5" d="M99 209m4 0v6"/></g></g>
+<g class="ong-pose ong-p-fr"><g class="ong-a-fr ong-o-fr"><rect fill="#4A342B" stroke="var(--shade)" stroke-width="2" x="123" y="200" width="28" height="16" rx="8"/><path class="ong-l" stroke="#8C6650" stroke-width="2.5" d="M133 209m4 0v6"/></g></g>
+</g>
+<g class="ong-sw ong-x-azure-monitor-kql"><rect fill="#fff" x="156" y="18" width="80" height="88" rx="6" stroke="#8794C2" stroke-width="3"/><text x="162" y="37" font-family="system-ui,sans-serif" font-weight="800" font-size="11" text-anchor="start" fill="#2F7FD0">Logs</text><g class="ong-azure-monitor-kql-0"><text x="162" y="51" font-family="system-ui,sans-serif" font-weight="800" font-size="8.6" text-anchor="start" fill="#33406B">| where err</text></g><g class="ong-azure-monitor-kql-1"><text x="162" y="63" font-family="system-ui,sans-serif" font-weight="800" font-size="8.6" text-anchor="start" fill="#33406B">| summarize</text></g><g class="ong-azure-monitor-kql-2"><rect fill="#4E9AD4" x="166" y="88" width="9" height="10" rx="1.5" /></g><g class="ong-azure-monitor-kql-3"><rect fill="#4E9AD4" x="179" y="80" width="9" height="18" rx="1.5" /></g><g class="ong-azure-monitor-kql-4"><rect class="ong-accent" x="192" y="70" width="9" height="28" rx="1.5" /></g><g class="ong-azure-monitor-kql-5"><rect fill="#4E9AD4" x="205" y="84" width="9" height="14" rx="1.5" /></g><g class="ong-azure-monitor-kql-6"><rect fill="#4E9AD4" x="218" y="90" width="9" height="8" rx="1.5" /></g></g>
+</g>
+</svg>
